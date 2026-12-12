@@ -1,0 +1,557 @@
+---
+// src/components/barra-lateral.astro
+// Barra lateral de navegació. Es plega/desplega fent clic a qualsevol zona
+// buida de la barra (no a icones ni pestanyes) o amb el botó del peu.
+// L'estat inicial el posa un script a <head> del Layout (atribut data-barra a <html>).
+import { Icon } from "astro-icon/components";
+import { sanityClient } from "sanity:client";
+
+// 🚧 Interruptors de bloqueig temporal (src/config/bloqueig.ts)
+import { bloqueig } from "@/config/bloqueig";
+
+const equipsBaseDeDades = await sanityClient.fetch(
+  `*[_type == "equip"] | order(posicio asc){ nom, posicio, "slug": slug.current }`
+);
+
+const esdevenimentsBaseDeDades = await sanityClient.fetch(
+  `*[_type == "activitat"] | order(titol asc){ titol, "slug": slug.current }`
+);
+
+const menuitems = [
+  {
+    title: "Equips",
+    path: "/equips",
+    icon: "uil:basketball",
+    children: equipsBaseDeDades.map((equip) => ({
+      title: equip.nom,
+      path: `/equips/${equip.slug}`,
+    })),
+  },
+  {
+    title: "Club",
+    path: "/club",
+    icon: "uil:shield",
+    children: [
+      { title: "Qui som", path: "/club/quisom" },
+      { title: "Equipaments", path: "/club/equipaments", bloquejat: bloqueig.equipaments },
+    ],
+  },
+  {
+    title: "Esdeveniments",
+    path: "/esdeveniments",
+    icon: "uil:calendar-alt",
+    children: esdevenimentsBaseDeDades.map((activitat) => ({
+      title: activitat.titol,
+      path: `/esdeveniments/${activitat.slug}`,
+    })),
+    bloquejat: bloqueig.esdeveniments,
+  },
+  { title: "Inscripcions", path: "/inscripcio", icon: "uil:file-edit-alt" },
+  { title: "Botiga", path: "/botiga", icon: "uil:shopping-bag" },
+  { title: "Contacte", path: "/contact", icon: "uil:envelope" },
+  { title: "Patrocinadors", path: "/patrocinadors", icon: "uil:award" },
+];
+
+const xarxes = [
+  { title: "Instagram", href: "https://instagram.com/aeblapalma", icon: "uil:instagram", color: "#ec4899" },
+  { title: "Facebook", href: "https://facebook.com/AEBLaPalma/", icon: "uil:facebook", color: "#3b82f6" },
+  { title: "TikTok", href: "https://tiktok.com/@aeblapalma", icon: "simple-icons:tiktok", color: "#FE2C55" },
+  {
+    title: "WhatsApp",
+    href: "https://api.whatsapp.com/send/?phone=34644279680&text&type=phone_number&app_absent=0",
+    icon: "uil:whatsapp",
+    color: "#22c55e",
+  },
+];
+
+// Pàgina actual, per marcar la pestanya activa i obrir el seu submenú
+const rutaActual = Astro.url.pathname.replace(/\/$/, "") || "/";
+const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "/");
+---
+
+<aside id="barra-lateral" class="barra-lateral" aria-label="Menú principal">
+  {/* LOGO */}
+  <a href="/" class="bl-logo" title="AEB La Palma · Inici" aria-label="AEB La Palma · Inici">
+    <img src="/logo.png" alt="" class="bl-logo-img" />
+    <span class="bl-text font-black uppercase tracking-tight text-white text-lg">AEB La Palma</span>
+  </a>
+
+  {/* PESTANYES */}
+  <nav class="bl-nav" aria-label="Seccions">
+    <ul class="flex flex-col gap-1">
+      {menuitems.map((item, index) => {
+        const teFills = !item.bloquejat && item.children && item.children.length > 0;
+        const obert = teFills && esActiva(item.path);
+        const idSub = `bl-sub-${index}`;
+
+        if (item.bloquejat) {
+          return (
+            <li data-no-toggle>
+              <span class="bl-item bloquejat" aria-disabled="true">
+                <Icon name={item.icon} class="bl-icona" />
+                <span class="bl-text">{item.title}</span>
+              </span>
+            </li>
+          );
+        }
+
+        return (
+          <li class="bl-grup" data-obert={obert ? "" : undefined}>
+            <div class="bl-fila">
+              <a
+                href={item.path}
+                class:list={["bl-item", esActiva(item.path) && "bl-actiu"]}
+                title={item.title}
+                aria-current={rutaActual === item.path ? "page" : undefined}
+              >
+                <Icon name={item.icon} class="bl-icona" />
+                <span class="bl-text">{item.title}</span>
+              </a>
+              {teFills && (
+                <button
+                  type="button"
+                  class="bl-desplegar"
+                  aria-expanded={obert ? "true" : "false"}
+                  aria-controls={idSub}
+                  aria-label={`Mostrar apartats de ${item.title}`}
+                >
+                  <Icon name="uil:angle-down" class="w-5 h-5" />
+                </button>
+              )}
+            </div>
+
+            {teFills && (
+              <div id={idSub} class="bl-sub">
+                <ul class="bl-sub-llista">
+                  {item.children.map((child) =>
+                    child.bloquejat ? (
+                      <li data-no-toggle>
+                        <span class="bl-subitem bloquejat" aria-disabled="true">{child.title}</span>
+                      </li>
+                    ) : (
+                      <li>
+                        <a
+                          href={child.path}
+                          class:list={["bl-subitem", rutaActual === child.path && "bl-actiu"]}
+                          aria-current={rutaActual === child.path ? "page" : undefined}
+                        >
+                          {child.title}
+                        </a>
+                      </li>
+                    )
+                  )}
+                </ul>
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+
+  {/* XARXES SOCIALS + BOTÓ DE PLEGAR */}
+  <div class="bl-peu">
+    <ul class="bl-xarxes">
+      {xarxes.map((xarxa) => (
+        <li>
+          <a
+            href={xarxa.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bl-item bl-item-petit"
+            style={`--color-xarxa:${xarxa.color}`}
+            title={xarxa.title}
+          >
+            <Icon name={xarxa.icon} class="bl-icona" />
+            <span class="sr-only">{xarxa.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <button type="button" id="bl-commutar" class="bl-item bl-commutar" aria-controls="barra-lateral" aria-expanded="true">
+      <Icon name="uil:angle-double-left" class="bl-icona bl-fletxa" />
+      <span class="bl-text">Plegar menú</span>
+    </button>
+  </div>
+</aside>
+
+{/* Fons fosc per a mòbil quan la barra està desplegada per sobre del contingut */}
+<div id="bl-fons" class="bl-fons" aria-hidden="true"></div>
+
+<script>
+  const html = document.documentElement;
+  const barra = document.getElementById("barra-lateral");
+  const fons = document.getElementById("bl-fons");
+  const commutar = document.getElementById("bl-commutar");
+  // "Escriptori" = prou ample perquè la barra desplegada empenyi el contingut
+  const escriptori = window.matchMedia("(min-width: 1280px)");
+  const CLAU = "aeb-barra";
+
+  const estaDesplegada = () => html.dataset.barra === "desplegada";
+
+  function posar(estat: "desplegada" | "plegada", guardar = true) {
+    html.dataset.barra = estat;
+    const oberta = estat === "desplegada";
+    commutar?.setAttribute("aria-expanded", String(oberta));
+    commutar?.setAttribute("aria-label", oberta ? "Plegar menú" : "Desplegar menú");
+    const text = commutar?.querySelector(".bl-text");
+    if (text) text.textContent = oberta ? "Plegar menú" : "Desplegar menú";
+    // Només recordem la preferència a escriptori (per sota de 1280px sempre comença plegada)
+    if (guardar && escriptori.matches) {
+      try { localStorage.setItem(CLAU, estat); } catch {}
+    }
+  }
+
+  const alternar = () => posar(estaDesplegada() ? "plegada" : "desplegada");
+
+  // Sincronitzem els atributs amb l'estat inicial que ha posat el <head>
+  posar(estaDesplegada() ? "desplegada" : "plegada", false);
+
+  // Clic a qualsevol zona buida de la barra: ni enllaços, ni botons, ni pestanyes bloquejades
+  barra?.addEventListener("click", (e) => {
+    const objectiu = e.target as HTMLElement;
+    if (objectiu.closest("a, button, [data-no-toggle]")) return;
+    if (window.getSelection()?.toString()) return;
+    alternar();
+  });
+
+  commutar?.addEventListener("click", alternar);
+  fons?.addEventListener("click", () => posar("plegada", false));
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && estaDesplegada() && !escriptori.matches) posar("plegada", false);
+  });
+
+  // En passar de pantalla estreta a escriptori (o al revés) recuperem l'estat que toca
+  escriptori.addEventListener("change", (e) => {
+    if (!e.matches) return posar("plegada", false);
+    let guardat = null;
+    try { guardat = localStorage.getItem(CLAU); } catch {}
+    posar(guardat === "plegada" ? "plegada" : "desplegada", false);
+  });
+
+  // Submenús (acordió)
+  document.querySelectorAll<HTMLButtonElement>(".bl-desplegar").forEach((boto) => {
+    boto.addEventListener("click", () => {
+      const grup = boto.closest(".bl-grup") as HTMLElement | null;
+      if (!grup) return;
+      const obert = grup.hasAttribute("data-obert");
+      grup.toggleAttribute("data-obert", !obert);
+      boto.setAttribute("aria-expanded", String(!obert));
+    });
+  });
+
+  // Activem les transicions després del primer pintat (així no s'anima en carregar la pàgina)
+  requestAnimationFrame(() => requestAnimationFrame(() => html.classList.add("bl-animable")));
+</script>
+
+<style is:global>
+  :root {
+    --bl-ample: 16rem;   /* amplada desplegada */
+    --bl-rail: 3.5rem;   /* amplada plegada (mòbil) */
+    --bl-pad: 0.5rem;    /* marge interior lateral */
+    --bl-marge: 0px;     /* separació respecte a la vora de la finestra */
+    --bl-icona: 1.25rem;
+    --bl-durada: 320ms;
+    --bl-corba: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  @media (min-width: 1024px) {
+    :root {
+      --bl-rail: 4.5rem;
+      --bl-pad: 0.75rem;
+      --bl-marge: 0.75rem;
+    }
+  }
+
+  /* Espai per al contingut. Per sota de 1280px la barra desplegada passa per sobre
+     del contingut (amb fons fosc); a partir de 1280px l'empeny. */
+  .bl-contingut {
+    padding-left: var(--bl-rail);
+  }
+  @media (min-width: 1024px) {
+    .bl-contingut {
+      padding-left: calc(var(--bl-rail) + var(--bl-marge));
+    }
+  }
+  @media (min-width: 1280px) {
+    html[data-barra="desplegada"] .bl-contingut {
+      padding-left: calc(var(--bl-ample) + var(--bl-marge));
+    }
+  }
+
+  .barra-lateral {
+    position: fixed;
+    z-index: 45; /* per sota dels visors d'imatges (z-50) */
+    top: var(--bl-marge);
+    bottom: var(--bl-marge);
+    left: var(--bl-marge);
+    width: var(--bl-rail);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem var(--bl-pad);
+    overflow: hidden;
+    white-space: nowrap;
+    cursor: pointer;
+    background: rgb(15 23 42 / 0.96); /* slate-900 */
+    backdrop-filter: blur(12px);
+    border: 1px solid rgb(30 41 59); /* slate-800 */
+    border-left-width: 0;
+    border-radius: 0 1.5rem 1.5rem 0;
+    box-shadow: 0 20px 40px rgb(2 6 23 / 0.35);
+  }
+  @media (min-width: 1024px) {
+    .barra-lateral {
+      border-left-width: 1px;
+      border-radius: 1.5rem;
+    }
+  }
+  .barra-lateral:hover {
+    border-color: rgb(51 65 85); /* slate-700 */
+  }
+  html[data-barra="desplegada"] .barra-lateral {
+    width: var(--bl-ample);
+  }
+
+  /* Logo */
+  .bl-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+    padding-inline: calc((var(--bl-rail) - 2 * var(--bl-pad) - 2.5rem) / 2);
+    border-radius: 0.875rem;
+    transition: opacity 200ms;
+  }
+  .bl-logo:hover { opacity: 0.85; }
+  .bl-logo-img {
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    object-fit: contain;
+    border-radius: 0.5rem;
+  }
+  @media (max-width: 1023px) {
+    .bl-logo { padding-inline: 0.125rem; }
+    .bl-logo-img { width: 2.25rem; height: 2.25rem; }
+  }
+
+  /* Zones */
+  .bl-nav {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+  }
+  .bl-nav::-webkit-scrollbar { display: none; }
+  .bl-peu {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgb(30 41 59);
+  }
+
+  /* Pestanya */
+  .bl-fila {
+    display: flex;
+    align-items: center;
+  }
+  .bl-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 2.75rem;
+    padding-inline: calc((var(--bl-rail) - 2 * var(--bl-pad) - var(--bl-icona)) / 2);
+    border-radius: 0.875rem;
+    color: rgb(203 213 225); /* slate-300 */
+    font-weight: 600;
+    transition: color 200ms, background-color 200ms;
+  }
+  .bl-item-petit {
+    height: 2.25rem;
+    color: rgb(148 163 184); /* slate-400 */
+    font-weight: 500;
+    font-size: 0.875rem;
+  }
+  a.bl-item:hover,
+  button.bl-item:hover {
+    background: rgb(30 41 59 / 0.7);
+    color: #fff;
+  }
+  .bl-item.bl-actiu,
+  a.bl-item.bl-actiu:hover {
+    background: rgb(251 191 36 / 0.12); /* amarilloClub tenue */
+    color: var(--color-amarilloClub);
+  }
+  a.bl-item-petit:hover { color: var(--color-xarxa, #fff); }
+
+  /* Xarxes: en fila amb la barra desplegada, en columna amb la barra plegada */
+  .bl-xarxes {
+    display: flex;
+    flex-direction: row;
+    gap: 0.25rem;
+  }
+  html[data-barra="plegada"] .bl-xarxes {
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+  .bl-xarxes .bl-item-petit {
+    flex: none;
+    width: calc(var(--bl-rail) - 2 * var(--bl-pad));
+    justify-content: center;
+    padding-inline: 0;
+  }
+  .bl-icona {
+    width: var(--bl-icona);
+    height: var(--bl-icona);
+    flex-shrink: 0;
+  }
+  .bl-commutar {
+    width: 100%;
+    cursor: pointer;
+    color: rgb(148 163 184);
+    font-weight: 500;
+    font-size: 0.875rem;
+  }
+  .bl-fletxa {
+    transition: transform var(--bl-durada) var(--bl-corba);
+  }
+  html[data-barra="plegada"] .bl-fletxa {
+    transform: rotate(180deg);
+  }
+
+  /* Text de les pestanyes: s'esvaeix en plegar */
+  .bl-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 1;
+    transition: opacity 180ms ease 120ms;
+  }
+  html[data-barra="plegada"] .bl-text {
+    opacity: 0;
+    transition-delay: 0ms;
+    transition-duration: 120ms;
+  }
+
+  /* Botó del submenú */
+  .bl-desplegar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-left: 0.25rem;
+    border-radius: 0.75rem;
+    color: rgb(148 163 184);
+    cursor: pointer;
+    transition: color 200ms, background-color 200ms, opacity 180ms ease 120ms;
+  }
+  .bl-desplegar:hover {
+    background: rgb(30 41 59 / 0.7);
+    color: #fff;
+  }
+  .bl-desplegar svg {
+    transition: transform 250ms var(--bl-corba);
+  }
+  .bl-grup[data-obert] .bl-desplegar svg {
+    transform: rotate(180deg);
+  }
+  html[data-barra="plegada"] .bl-desplegar {
+    opacity: 0;
+    pointer-events: none;
+    width: 0;
+    margin-left: 0;
+    transition-delay: 0ms;
+  }
+
+  /* Submenú (acordió amb grid-template-rows) */
+  .bl-sub {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 280ms var(--bl-corba), opacity 200ms;
+  }
+  .bl-grup[data-obert] .bl-sub {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  html[data-barra="plegada"] .bl-sub {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  .bl-sub-llista {
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    margin-left: calc((var(--bl-rail) - 2 * var(--bl-pad)) / 2);
+    padding-left: 0.75rem;
+    border-left: 1px solid rgb(51 65 85);
+  }
+  /* Marges dins de la llista (i no padding) perquè amb 0fr no quedi cap buit */
+  .bl-sub-llista > li:first-child { margin-top: 0.25rem; }
+  .bl-sub-llista > li:last-child { margin-bottom: 0.25rem; }
+  .bl-subitem {
+    display: block;
+    padding: 0.4rem 0.75rem;
+    border-radius: 0.625rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: rgb(148 163 184);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 200ms, background-color 200ms;
+  }
+  a.bl-subitem:hover {
+    color: #fff;
+    background: rgb(30 41 59 / 0.7);
+  }
+  .bl-subitem.bl-actiu {
+    color: var(--color-amarilloClub);
+  }
+
+  /* Fons fosc (per sota de 1280px, amb la barra desplegada per sobre del contingut) */
+  .bl-fons {
+    position: fixed;
+    inset: 0;
+    z-index: 44;
+    background: rgb(2 6 23 / 0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--bl-durada) ease;
+  }
+  @media (max-width: 1279px) {
+    html[data-barra="desplegada"] .bl-fons {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  /* Animacions: només un cop carregada la pàgina */
+  html.bl-animable .barra-lateral {
+    transition: width var(--bl-durada) var(--bl-corba), border-color 200ms;
+  }
+  html.bl-animable .bl-contingut {
+    transition: padding-left var(--bl-durada) var(--bl-corba);
+  }
+  html:not(.bl-animable) .barra-lateral * {
+    transition: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.bl-animable .barra-lateral,
+    html.bl-animable .bl-contingut,
+    .barra-lateral *,
+    .bl-fons {
+      transition: none !important;
+    }
+  }
+</style>

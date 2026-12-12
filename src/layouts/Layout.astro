@@ -2,7 +2,7 @@
 // src/layouts/Layout.astro
 import { SEO } from "astro-seo";
 import Footer from "@/components/footer.astro";
-import Navbar from "@/components/navbar/navbar.astro";
+import BarraLateral from "@/components/barra-lateral.astro";
 
 // 📊 1. Importem Vercel Analytics
 import Analytics from "@vercel/analytics/astro";
@@ -64,6 +64,19 @@ const makeTitle = title
       }}
     />
 
+    <!-- Estat inicial de la barra lateral abans de pintar (evita salts): per sota de 1280px sempre plegada -->
+    <script is:inline>
+      (function () {
+        var estat = "plegada";
+        if (window.matchMedia("(min-width: 1280px)").matches) {
+          var guardat = null;
+          try { guardat = localStorage.getItem("aeb-barra"); } catch (e) {}
+          estat = guardat === "plegada" ? "plegada" : "desplegada";
+        }
+        document.documentElement.dataset.barra = estat;
+      })();
+    </script>
+
     <!-- 📊 Component de Vercel Analytics -->
     <Analytics />
   </head>
@@ -81,9 +94,9 @@ const makeTitle = title
       <div class="absolute inset-0 bg-slate-950/90"></div>
     </div>
 
-    <div class="relative z-10 flex flex-col min-h-screen justify-between">
-      <Navbar />
-      <main class="flex-grow">
+    <div class="bl-contingut relative z-10 flex flex-col min-h-screen justify-between">
+      <BarraLateral />
+      <main class="flex-grow pt-6">
         <slot />
       </main>
       <Footer />
