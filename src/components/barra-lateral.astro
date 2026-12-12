@@ -73,7 +73,7 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
   {/* LOGO */}
   <a href="/" class="bl-logo" title="AEB La Palma · Inici" aria-label="AEB La Palma · Inici">
     <img src="/logo.png" alt="" class="bl-logo-img" />
-    <span class="bl-text font-black uppercase tracking-tight text-white text-lg">AEB La Palma</span>
+    <span class="bl-text font-display font-extrabold uppercase text-white text-xl">AEB La Palma</span>
   </a>
 
   {/* PESTANYES */}
@@ -149,7 +149,7 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     </ul>
   </nav>
 
-  {/* XARXES SOCIALS + BOTÓ DE PLEGAR */}
+  {/* XARXES SOCIALS */}
   <div class="bl-peu">
     <ul class="bl-xarxes">
       {xarxes.map((xarxa) => (
@@ -168,13 +168,21 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
         </li>
       ))}
     </ul>
-
-    <button type="button" id="bl-commutar" class="bl-item bl-commutar" aria-controls="barra-lateral" aria-expanded="true">
-      <Icon name="uil:angle-double-left" class="bl-icona bl-fletxa" />
-      <span class="bl-text">Plegar menú</span>
-    </button>
   </div>
 </aside>
+
+{/* Indicador a la vora de la barra: apareix en passar el ratolí per sobre (o amb el teclat) */}
+<button
+  type="button"
+  id="bl-commutar"
+  class="bl-nansa"
+  aria-controls="barra-lateral"
+  aria-expanded="true"
+  aria-label="Plegar menú"
+  title="Plegar menú"
+>
+  <Icon name="uil:angle-left" class="w-4 h-4" />
+</button>
 
 {/* Fons fosc per a mòbil quan la barra està desplegada per sobre del contingut */}
 <div id="bl-fons" class="bl-fons" aria-hidden="true"></div>
@@ -194,9 +202,9 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     html.dataset.barra = estat;
     const oberta = estat === "desplegada";
     commutar?.setAttribute("aria-expanded", String(oberta));
-    commutar?.setAttribute("aria-label", oberta ? "Plegar menú" : "Desplegar menú");
-    const text = commutar?.querySelector(".bl-text");
-    if (text) text.textContent = oberta ? "Plegar menú" : "Desplegar menú";
+    const etiqueta = oberta ? "Plegar menú" : "Desplegar menú";
+    commutar?.setAttribute("aria-label", etiqueta);
+    commutar?.setAttribute("title", etiqueta);
     // Només recordem la preferència a escriptori (per sota de 1280px sempre comença plegada)
     if (guardar && escriptori.matches) {
       try { localStorage.setItem(CLAU, estat); } catch {}
@@ -251,7 +259,6 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     --bl-ample: 16rem;   /* amplada desplegada */
     --bl-rail: 3.5rem;   /* amplada plegada (mòbil) */
     --bl-pad: 0.5rem;    /* marge interior lateral */
-    --bl-marge: 0px;     /* separació respecte a la vora de la finestra */
     --bl-icona: 1.25rem;
     --bl-durada: 320ms;
     --bl-corba: cubic-bezier(0.32, 0.72, 0, 1);
@@ -260,7 +267,6 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     :root {
       --bl-rail: 4.5rem;
       --bl-pad: 0.75rem;
-      --bl-marge: 0.75rem;
     }
   }
 
@@ -269,23 +275,19 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
   .bl-contingut {
     padding-left: var(--bl-rail);
   }
-  @media (min-width: 1024px) {
-    .bl-contingut {
-      padding-left: calc(var(--bl-rail) + var(--bl-marge));
-    }
-  }
   @media (min-width: 1280px) {
     html[data-barra="desplegada"] .bl-contingut {
-      padding-left: calc(var(--bl-ample) + var(--bl-marge));
+      padding-left: var(--bl-ample);
     }
   }
 
   .barra-lateral {
     position: fixed;
     z-index: 45; /* per sota dels visors d'imatges (z-50) */
-    top: var(--bl-marge);
-    bottom: var(--bl-marge);
-    left: var(--bl-marge);
+    /* De dalt a baix de la finestra, enganxada a l'esquerra */
+    top: 0;
+    bottom: 0;
+    left: 0;
     width: var(--bl-rail);
     display: flex;
     flex-direction: column;
@@ -296,16 +298,8 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     cursor: pointer;
     background: rgb(15 23 42 / 0.96); /* slate-900 */
     backdrop-filter: blur(12px);
-    border: 1px solid rgb(30 41 59); /* slate-800 */
-    border-left-width: 0;
-    border-radius: 0 1.5rem 1.5rem 0;
-    box-shadow: 0 20px 40px rgb(2 6 23 / 0.35);
-  }
-  @media (min-width: 1024px) {
-    .barra-lateral {
-      border-left-width: 1px;
-      border-radius: 1.5rem;
-    }
+    border-right: 1px solid rgb(30 41 59); /* slate-800 */
+    box-shadow: 4px 0 24px rgb(2 6 23 / 0.35);
   }
   .barra-lateral:hover {
     border-color: rgb(51 65 85); /* slate-700 */
@@ -374,6 +368,14 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     font-weight: 600;
     transition: color 200ms, background-color 200ms;
   }
+  /* Pestanyes principals: condensada, gruixuda i en majúscules (com el menú del FC Barcelona) */
+  .bl-nav .bl-item {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
   .bl-item-petit {
     height: 2.25rem;
     color: rgb(148 163 184); /* slate-400 */
@@ -413,17 +415,54 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     height: var(--bl-icona);
     flex-shrink: 0;
   }
-  .bl-commutar {
-    width: 100%;
+  /* Indicador de plegar/desplegar, centrat sobre la vora dreta de la barra */
+  .bl-nansa {
+    position: fixed;
+    z-index: 46;
+    top: 50%;
+    left: calc(var(--bl-rail) - 0.75rem);
+    width: 1.5rem;
+    height: 1.5rem;
+    display: grid;
+    place-items: center;
+    border-radius: 9999px;
+    background: rgb(30 41 59); /* slate-800 */
+    border: 1px solid rgb(51 65 85); /* slate-700 */
+    color: rgb(203 213 225); /* slate-300 */
+    box-shadow: 0 4px 12px rgb(2 6 23 / 0.4);
     cursor: pointer;
-    color: rgb(148 163 184);
-    font-weight: 500;
-    font-size: 0.875rem;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%) scale(0.85);
+    transition: opacity 150ms ease, transform 150ms ease, color 150ms, background-color 150ms;
   }
-  .bl-fletxa {
+  html[data-barra="desplegada"] .bl-nansa {
+    left: calc(var(--bl-ample) - 0.75rem);
+  }
+  @media (hover: hover) {
+    .barra-lateral:hover + .bl-nansa,
+    .bl-nansa:hover {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-50%) scale(1);
+    }
+  }
+  .bl-nansa:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-50%) scale(1);
+    outline: 2px solid var(--color-amarilloClub);
+    outline-offset: 2px;
+  }
+  .bl-nansa:hover {
+    background: var(--color-amarilloClub);
+    border-color: var(--color-amarilloClub);
+    color: rgb(15 23 42);
+  }
+  .bl-nansa svg {
     transition: transform var(--bl-durada) var(--bl-corba);
   }
-  html[data-barra="plegada"] .bl-fletxa {
+  html[data-barra="plegada"] .bl-nansa svg {
     transform: rotate(180deg);
   }
 
@@ -539,6 +578,10 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
   html.bl-animable .barra-lateral {
     transition: width var(--bl-durada) var(--bl-corba), border-color 200ms;
   }
+  html.bl-animable .bl-nansa {
+    transition: left var(--bl-durada) var(--bl-corba), opacity 150ms ease, transform 150ms ease,
+      color 150ms, background-color 150ms;
+  }
   html.bl-animable .bl-contingut {
     transition: padding-left var(--bl-durada) var(--bl-corba);
   }
@@ -550,6 +593,8 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     html.bl-animable .barra-lateral,
     html.bl-animable .bl-contingut,
     .barra-lateral *,
+    .bl-nansa,
+    .bl-nansa svg,
     .bl-fons {
       transition: none !important;
     }
