@@ -10,3 +10,9 @@ export const bloqueig = {
 };
 
 export const missatgeImatges = "Imatges no disponibles actualment";
+
+// Avisos de "Última hora" que no es mostren encara que estiguin actius a Sanity (per _id).
+// Treu l'_id de la llista (o desactiva l'avís a Sanity) quan ja no calgui amagar-lo.
+export const avisosAmagats = [
+  "bddfc3ba-da0c-4e41-9117-5d4d9eff7b9e", // PÀGINA WEB EN PROVES
+];

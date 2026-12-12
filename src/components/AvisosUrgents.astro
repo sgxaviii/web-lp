@@ -1,13 +1,16 @@
 ---
 import { sanityClient } from "sanity:client";
+import { avisosAmagats } from "@/config/bloqueig";
 
 // 🏀 Demanem només els avisos que estan actius ordenats pels més recents
-const avisos = await sanityClient.fetch(`
-  *[_type == "avis" && actiu == true] | order(_createdAt desc){
+// (menys els amagats temporalment des de src/config/bloqueig.ts)
+const avisos = await sanityClient.fetch(
+  `*[_type == "avis" && actiu == true && !(_id in $amagats)] | order(_createdAt desc){
     titol,
     detall
-  }
-`);
+  }`,
+  { amagats: avisosAmagats }
+);
 
 // Si no hi ha cap avís urgent, Astro no renderitzarà absolutament res
 const hiHaAvisos = avisos && avisos.length > 0;
