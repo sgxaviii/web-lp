@@ -92,7 +92,7 @@ const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1400&fit=max
 ---
 
 {/* 🌟 SECCIÓ DE GALERIA EN FONS FOSC */}
-<section class="relative bg-slate-950 rounded-none py-16 my-20 border border-slate-900 overflow-hidden shadow-2xl">
+<section class="relative bg-slate-950 rounded-none py-16 my-20 max-sm:py-8 max-sm:my-10 border border-slate-900 overflow-hidden shadow-2xl">
 
   {/* 🎨 LLUMS DE FONS (Efecte "Glow" amb els colors del club) */}
   <div class="absolute -top-40 -left-40 w-96 h-96 bg-azulElectrico/10 rounded-full blur-[120px] pointer-events-none"></div>
@@ -101,14 +101,14 @@ const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1400&fit=max
   <div class="relative z-10">
 
     {!senseCapcalera && (
-      <div class="max-w-3xl mx-auto text-center mb-12 px-8 md:px-12">
+      <div class="max-w-3xl mx-auto text-center mb-12 px-8 md:px-12 max-sm:mb-6 max-sm:px-4">
         <span class="inline-block bg-slate-900 border border-slate-800 text-azulClaro uppercase tracking-wider text-xs font-black px-4 py-1.5 rounded-none shadow-inner">
           {T.etiqueta}
         </span>
-        <h2 class="text-4xl lg:text-5xl font-black text-white mt-4 uppercase tracking-tight">
+        <h2 class="text-4xl max-sm:text-[1.7rem] lg:text-5xl font-black text-white mt-4 max-sm:mt-3 uppercase tracking-tight">
           {T.titol[0]}<span class="text-azulClaro">{T.titol[1]}</span>
         </h2>
-        <p class="text-lg mt-4 text-slate-400 leading-relaxed">
+        <p class="text-lg mt-4 max-sm:text-sm max-sm:mt-2 text-slate-400 leading-relaxed">
           {T.text}
         </p>
       </div>

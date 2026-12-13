@@ -59,7 +59,7 @@ const mida = (url, w) => (url.includes("cdn.sanity.io") ? `${url}?w=${w}&fit=max
 const proporcio = (foto) => Math.min(2.4, Math.max(0.5, Number(foto.proporcio) || 1.5)).toFixed(3);
 ---
 
-<section class="mosaic-seccio relative bg-slate-950 my-20 border border-slate-900 overflow-hidden shadow-2xl">
+<section class="mosaic-seccio relative bg-slate-950 my-20 max-sm:my-8 border border-slate-900 overflow-hidden shadow-2xl">
   {/* Llums de fons amb els colors del club */}
   <div class="absolute -top-40 -left-40 w-96 h-96 bg-azulElectrico/10 rounded-full blur-[120px] pointer-events-none"></div>
   <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-amarilloClub/5 rounded-full blur-[120px] pointer-events-none"></div>

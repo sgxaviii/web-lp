@@ -24,7 +24,7 @@ const T = {
 ---
 
 <div
-  class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 border-2 border-amarilloClub/80 hover:border-amarilloClub p-8 md:px-20 md:py-16 mt-20 mx-auto max-w-5xl rounded-3xl flex flex-col items-center text-center shadow-2xl hover:shadow-amarilloClub/10 relative overflow-hidden group transition-all duration-500"
+  class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 border-2 border-amarilloClub/80 hover:border-amarilloClub p-8 max-sm:px-4 max-sm:py-6 md:px-20 md:py-16 mt-20 max-sm:mt-10 mx-auto max-w-5xl rounded-3xl flex flex-col items-center text-center shadow-2xl hover:shadow-amarilloClub/10 relative overflow-hidden group transition-all duration-500"
 >
   
   {/* Efectes ambientals de fons millorats */}
@@ -32,23 +32,23 @@ const T = {
   <div class="absolute -bottom-12 -left-12 w-64 h-64 bg-amarilloClub/5 rounded-full blur-3xl pointer-events-none group-hover:bg-amarilloClub/10 transition-colors duration-500"></div>
 
   {/* Títol Principal */}
-  <h2 class="text-white text-3xl md:text-5xl font-black tracking-tight uppercase max-w-3xl leading-tight">
+  <h2 class="text-white text-3xl max-sm:text-[1.6rem] md:text-5xl font-black tracking-tight uppercase max-w-3xl leading-tight">
     {T.titol[0]}<span class="text-amarilloClub">{T.titol[1]}</span>
   </h2>
   
   {/* Descripció */}
-  <p class="text-slate-300 mt-5 text-base md:text-lg max-w-2xl font-medium leading-relaxed">
+  <p class="text-slate-300 mt-5 max-sm:mt-3 text-base max-sm:text-sm md:text-lg max-w-2xl font-medium leading-relaxed">
     {T.text}
   </p>
   
   {/* Botons d'Acció amb efectes Hover Premium */}
-  <div class="flex flex-col sm:flex-row gap-4 mt-8 w-full justify-center items-center relative z-10">
+  <div class="flex flex-row gap-4 max-sm:gap-2 mt-8 max-sm:mt-5 w-full justify-center items-center relative z-10">
     
     {/* 🌟 Botó Principal (Contacte): Groc club que brilla i s'eleva en fer hover */}
     <Link 
       href={ruta(idioma, "/contact")} 
       style="primary" 
-      class="boto boto-groc w-full sm:w-auto px-8 py-3.5 bg-amarilloClub hover:bg-amarilloBrillante text-slate-950 font-black uppercase tracking-wider rounded-xl shadow-lg hover:shadow-xl hover:shadow-amarilloClub/20 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 text-center text-sm"
+      class="boto boto-groc w-full max-sm:flex-1 max-sm:px-3 max-sm:text-xs sm:w-auto px-8 py-3.5 bg-amarilloClub hover:bg-amarilloBrillante text-slate-950 font-black uppercase tracking-wider rounded-xl shadow-lg hover:shadow-xl hover:shadow-amarilloClub/20 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 text-center text-sm"
     >
       <Icon name="uil:phone" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5" />{T.contacte}
     </Link>
@@ -57,7 +57,7 @@ const T = {
     <Link 
       href={ruta(idioma, "/equips")} 
       style="primary" 
-      class="boto boto-fosc w-full sm:w-auto px-8 py-3.5 bg-slate-950/65 hover:bg-azulElectrico/5 text-slate-300 hover:text-white font-bold rounded-xl border border-slate-800 hover:border-azulElectrico/50 hover:-translate-y-0.5 active:translate-y-0 hover:shadow-lg hover:shadow-azulElectrico/5 transition-all duration-300 text-center text-sm"
+      class="boto boto-fosc w-full max-sm:flex-1 max-sm:px-3 max-sm:text-xs sm:w-auto px-8 py-3.5 bg-slate-950/65 hover:bg-azulElectrico/5 text-slate-300 hover:text-white font-bold rounded-xl border border-slate-800 hover:border-azulElectrico/50 hover:-translate-y-0.5 active:translate-y-0 hover:shadow-lg hover:shadow-azulElectrico/5 transition-all duration-300 text-center text-sm"
     >
       <Icon name="uil:clock" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5" />{T.horaris}
     </Link>

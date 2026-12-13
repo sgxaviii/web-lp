@@ -27,14 +27,14 @@ const T = {
 
 <Layout title={T.pagina}>
   <Container>
-    <div class="mt-14 relative z-10">
+    <div class="mt-14 max-sm:mt-10 relative z-10">
 
-      <div class="text-center max-w-3xl mx-auto pt-8">
+      <div class="text-center max-w-3xl mx-auto pt-8 max-sm:pt-2">
         <span class="inline-block bg-amarilloClub text-azulOscuro uppercase tracking-wider text-xs font-black px-3 py-1">{T.etiqueta}</span>
-        <h1 class="text-5xl lg:text-6xl font-black text-slate-50 mt-4 uppercase tracking-tight leading-none">
+        <h1 class="text-5xl max-sm:text-4xl lg:text-6xl font-black text-slate-50 mt-4 uppercase tracking-tight leading-none">
           {T.titol[0]}<span class="text-azulClaro">{T.titol[1]}</span>
         </h1>
-        <p class="text-lg mt-6 text-slate-300 leading-relaxed">{T.text}</p>
+        <p class="text-lg max-sm:text-base mt-6 max-sm:mt-3 text-slate-300 leading-relaxed">{T.text}</p>
       </div>
 
       {/* Totes les fotos en mosaic, amb scroll propi i visor (la portada fa servir el carrusel) */}

@@ -85,7 +85,7 @@ const petits = [
 ---
 
 {/* 🌟 CONTENIDOR PRINCIPAL FOSC I DINÀMIC */}
-<section class="relative bg-slate-950 rounded-none py-16 px-6 md:px-12 mt-4 mb-20 border border-slate-900 overflow-hidden shadow-2xl">
+<section class="relative bg-slate-950 rounded-none py-16 px-6 md:px-12 mt-4 mb-20 max-sm:py-7 max-sm:px-4 max-sm:mb-10 border border-slate-900 overflow-hidden shadow-2xl">
 
   {/* 🎨 LLUMS DE FONS DE COLOR (Efecte "Glow" molt subtil per donar vida) */}
   <div class="absolute -top-40 -right-40 w-96 h-96 bg-azulElectrico/10 rounded-full blur-[120px] pointer-events-none"></div>
@@ -96,16 +96,16 @@ const petits = [
 
     {/* Capçalera de la secció adaptada per a fons fosc */}
     <div class="max-w-2xl">
-      <h2 class="text-4xl lg:text-5xl font-black lg:tracking-tight uppercase text-white">
+      <h2 class="text-4xl max-sm:text-[1.7rem] lg:text-5xl font-black lg:tracking-tight uppercase text-white">
         {T.titol[0]}<span class="text-azulClaro">{T.titol[1]}</span>{T.titol[2]}
       </h2>
-      <p class="text-lg mt-4 text-slate-400">
+      <p class="text-lg mt-4 max-sm:text-sm max-sm:mt-2 text-slate-400">
         {T.intro}
       </p>
     </div>
 
     {/* Dos botons grans */}
-    <div class="grid md:grid-cols-2 gap-4 mt-14">
+    <div class="grid grid-cols-2 gap-4 mt-14 max-sm:gap-2.5 max-sm:mt-6">
       <a href={ruta(idioma, "/equips")} class="gran gran-blau">
         <span class="gran-icona" aria-hidden="true"><Icon name="uil:basketball" class="w-7 h-7" /></span>
         <span class="gran-titol">{T.equips.titol}</span>
@@ -122,7 +122,7 @@ const petits = [
     </div>
 
     {/* Quatre botons més petits, en fila */}
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-4 max-sm:gap-2.5 max-sm:mt-2.5">
       {petits.map((item) => (
         <a href={ruta(idioma, item.link)} class="targeta">
           <span class="targeta-icona" aria-hidden="true">
@@ -335,6 +335,21 @@ const petits = [
   .targeta:active .targeta-icona {
     background: var(--color-azulElectrico);
     color: #fff;
+  }
+  /* ── Mòbil: botons en dues columnes, més petits i sense la descripció llarga ── */
+  @media (max-width: 639.98px) {
+    .gran { gap: 0.5rem; padding: 0.875rem; }
+    .gran-icona { width: 2.25rem; height: 2.25rem; }
+    .gran-icona :global(svg) { width: 1.25rem; height: 1.25rem; }
+    .gran-titol { font-size: 1.15rem; }
+    .gran-text { display: none; }
+    .gran-cta { font-size: 0.8rem; gap: 0.25rem; padding-top: 0.25rem; }
+    .gran-cta :global(svg) { width: 1rem; height: 1rem; }
+    .targeta { gap: 0.5rem; padding: 0.75rem; }
+    .targeta-icona { width: 2rem; height: 2rem; }
+    .targeta-icona :global(svg) { width: 1rem; height: 1rem; }
+    .targeta-titol { font-size: 0.78rem; line-height: 1.25; }
+    .targeta-text { display: none; }
   }
   .targeta:focus-visible {
     outline: 2px solid var(--color-amarilloClub);

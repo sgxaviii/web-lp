@@ -47,17 +47,17 @@ albums.sort((a, b) =>
 );
 ---
 
-<section id="albums" class="mb-20 scroll-mt-24">
-  <div class="text-center max-w-2xl mx-auto mb-10">
+<section id="albums" class="mb-20 max-sm:mb-10 scroll-mt-24">
+  <div class="text-center max-w-2xl mx-auto mb-10 max-sm:mb-5">
     <span class="inline-block bg-slate-950/95 border border-slate-800 text-amarilloClub uppercase tracking-wider text-xs font-black px-4 py-1.5">{T.etiqueta}</span>
-    <h2 class="text-3xl lg:text-4xl font-black text-white mt-4 uppercase tracking-tight">
+    <h2 class="text-3xl max-sm:text-2xl lg:text-4xl font-black text-white mt-4 max-sm:mt-3 uppercase tracking-tight">
       {T.titol[0]}<span class="text-azulClaro">{T.titol[1]}</span>
     </h2>
-    <p class="text-slate-300 mt-3 leading-relaxed">{T.text}</p>
+    <p class="text-slate-300 mt-3 max-sm:mt-2 max-sm:text-sm leading-relaxed">{T.text}</p>
   </div>
 
   {albums.length > 0 ? (
-    <div class="flex flex-wrap justify-center gap-6 lg:gap-8">
+    <div class="flex flex-wrap justify-center gap-6 max-sm:gap-3 lg:gap-8">
       {/* Fila flexible i centrada: les files completes queden com una graella i l'última, si no s'omple, queda al mig */}
       {/* Totes les targetes iguals: contorn groc del club i sense foto de portada */}
       {albums.map((album) => (
@@ -65,32 +65,32 @@ albums.sort((a, b) =>
           href={album.enllac_amazon}
           target="_blank"
           rel="noopener noreferrer"
-          class="album group relative flex flex-col justify-between gap-6 w-full md:w-[calc(50%-0.75rem)] lg:w-[calc((100%-4rem)/3)] p-6 bg-slate-950/80 backdrop-blur-md overflow-hidden"
+          class="album group relative flex flex-col justify-between gap-6 max-sm:gap-3 w-full max-sm:w-[calc(50%-0.375rem)] md:w-[calc(50%-0.75rem)] lg:w-[calc((100%-4rem)/3)] p-6 max-sm:p-3.5 bg-slate-950/80 backdrop-blur-md overflow-hidden"
         >
           <div class="absolute inset-0 bg-gradient-to-br from-amarilloClub/15 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" aria-hidden="true"></div>
 
           <div class="relative z-10">
             <div class="flex items-center justify-between gap-3">
               {album.categoria ? (
-                <span class="text-xs font-black uppercase tracking-wider bg-slate-900 border border-slate-800 text-white px-3 py-1">{album.categoria}</span>
+                <span class="text-xs max-sm:text-[10px] font-black uppercase tracking-wider bg-slate-900 border border-slate-800 text-white px-3 max-sm:px-2 py-1">{album.categoria}</span>
               ) : <span></span>}
-              <span class="w-9 h-9 shrink-0 border border-amarilloClub/25 bg-amarilloClub/10 text-amarilloClub flex items-center justify-center" aria-hidden="true">
+              <span class="w-9 h-9 max-sm:w-7 max-sm:h-7 shrink-0 border border-amarilloClub/25 bg-amarilloClub/10 text-amarilloClub flex items-center justify-center" aria-hidden="true">
                 {album.tipus === "videos" ? <Icon class="w-5 h-5" name="uil:video" /> : album.tipus === "mix" ? <Icon class="w-5 h-5" name="uil:scenery" /> : <Icon class="w-5 h-5" name="uil:camera" />}
               </span>
             </div>
             {album.data_esdeveniment && (
-              <span class="text-xs font-bold text-slate-400 uppercase tracking-widest block mt-5">{album.data_esdeveniment}</span>
+              <span class="text-xs max-sm:text-[10px] font-bold text-slate-400 uppercase tracking-widest block mt-5 max-sm:mt-3">{album.data_esdeveniment}</span>
             )}
-            <h3 class="text-xl font-black text-white uppercase tracking-tight mt-2 line-clamp-2">{album.titol}</h3>
-            {album.descripcio && <p class="text-slate-300 mt-3 leading-relaxed text-sm line-clamp-3">{album.descripcio}</p>}
+            <h3 class="text-xl max-sm:text-sm font-black text-white uppercase tracking-tight mt-2 max-sm:mt-1 line-clamp-2">{album.titol}</h3>
+            {album.descripcio && <p class="text-slate-300 mt-3 leading-relaxed text-sm line-clamp-3 max-sm:hidden">{album.descripcio}</p>}
           </div>
 
           <div class="relative z-10 flex items-center justify-between">
-            <div class="flex items-center gap-2 text-white font-bold text-sm tracking-wider uppercase">
+            <div class="flex items-center gap-2 max-sm:gap-1 text-white font-bold text-sm max-sm:text-[11px] tracking-wider uppercase">
               <span>{T.veure}</span>
               <Icon class="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform duration-300" name="uil:external-link-alt" />
             </div>
-            <div class="w-10 h-10 bg-slate-950 border border-slate-800/80 flex items-center justify-center shadow-inner text-amarilloClub group-hover:bg-amarilloClub group-hover:border-amarilloClub group-hover:text-azulOscuro transition-all duration-300">
+            <div class="w-10 h-10 max-sm:w-8 max-sm:h-8 bg-slate-950 border border-slate-800/80 flex items-center justify-center shadow-inner text-amarilloClub group-hover:bg-amarilloClub group-hover:border-amarilloClub group-hover:text-azulOscuro transition-all duration-300">
               <Icon class="w-5 h-5" name="uil:image-v" />
             </div>
           </div>

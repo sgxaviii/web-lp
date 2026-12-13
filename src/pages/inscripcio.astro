@@ -122,7 +122,7 @@ function esEquipMenors(equipo) {
 
 <Layout title={T.pagina}>
   <Container>
-    <div class="mt-14 relative z-10">
+    <div class="mt-14 max-sm:mt-10 relative z-10">
       
       {/* Capçalera de benvinguda */}
       <Sectionhead>
@@ -140,22 +140,22 @@ function esEquipMenors(equipo) {
       </Sectionhead>
 
       {/* 📋 SECCIÓ 1: Procés pas a pas d'inscripció */}
-      <section class="mt-10 mb-12 max-w-5xl mx-auto">
-        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 md:p-8 shadow-2xl backdrop-blur-sm">
-          <h2 class="text-xl md:text-2xl font-black text-white uppercase tracking-tight mb-6 flex items-center gap-3">
+      <section class="mt-10 mb-12 max-sm:mt-6 max-sm:mb-6 max-w-5xl mx-auto">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 max-sm:p-4 md:p-8 shadow-2xl backdrop-blur-sm">
+          <h2 class="text-xl md:text-2xl font-black text-white uppercase tracking-tight mb-6 max-sm:mb-4 flex items-center gap-3">
             <Icon name="uil:clipboard-notes" class="w-5 h-5 text-amarilloClub shrink-0" /> {T.passos}
           </h2>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-sm:gap-3">
             
             <!-- Pas 1: Drets d'imatge -->
-            <div class="bg-slate-950/85 p-5 rounded-2xl border border-slate-800/80 flex flex-col justify-between group hover:border-amarilloClub/50 transition duration-300">
+            <div class="bg-slate-950/85 p-5 max-sm:p-4 rounded-2xl border border-slate-800/80 flex flex-col justify-between group hover:border-amarilloClub/50 transition duration-300">
               <div>
                 <span class="inline-block bg-amarilloClub/20 text-amarilloClub border border-amarilloClub/30 font-black text-xs px-3 py-1 rounded-none mb-3">
                   {T.pas} 1
                 </span>
                 <h3 class="text-white font-bold text-base mb-2">{T.p1titol}</h3>
-                <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                <p class="text-gray-400 text-sm max-sm:text-xs leading-relaxed mb-4">
                   {T.p1text}
                 </p>
               </div>
@@ -171,13 +171,13 @@ function esEquipMenors(equipo) {
             </div>
 
             <!-- Pas 2: Descarregar documents (Ara és un enllaç cap avall) -->
-            <a href="#equips" class="bg-slate-950/85 p-5 rounded-2xl border border-slate-800/80 flex flex-col justify-between group hover:border-azulElectrico/50 transition duration-300 cursor-pointer">
+            <a href="#equips" class="bg-slate-950/85 p-5 max-sm:p-4 rounded-2xl border border-slate-800/80 flex flex-col justify-between group hover:border-azulElectrico/50 transition duration-300 cursor-pointer">
               <div>
                 <span class="inline-block bg-azulElectrico/20 text-azulClaro border border-azulElectrico/30 font-black text-xs px-3 py-1 rounded-none mb-3">
                   {T.pas} 2
                 </span>
                 <h3 class="text-white font-bold text-base mb-2 group-hover:text-azulClaro transition-colors duration-200">{T.p2titol}</h3>
-                <p class="text-gray-400 text-sm leading-relaxed">
+                <p class="text-gray-400 text-sm max-sm:text-xs leading-relaxed">
                   {T.p2text}
                 </p>
               </div>
@@ -187,13 +187,13 @@ function esEquipMenors(equipo) {
             </a>
 
             <!-- Pas 3: Enviar la documentació -->
-            <div class="bg-slate-950/85 p-5 rounded-2xl border border-slate-800/80 flex flex-col justify-between group hover:border-emerald-500/50 transition duration-300">
+            <div class="bg-slate-950/85 p-5 max-sm:p-4 rounded-2xl border border-slate-800/80 flex flex-col justify-between group hover:border-emerald-500/50 transition duration-300">
               <div>
                 <span class="inline-block bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-black text-xs px-3 py-1 rounded-none mb-3">
                   {T.pas} 3
                 </span>
                 <h3 class="text-white font-bold text-base mb-2">{T.p3titol}</h3>
-                <p class="text-gray-400 text-sm leading-relaxed">
+                <p class="text-gray-400 text-sm max-sm:text-xs leading-relaxed">
                   {T.p3text}
                 </p>
               </div>
@@ -203,7 +203,7 @@ function esEquipMenors(equipo) {
           </div>
 
           <!-- 📬 Destacat de canals de recepció de documents -->
-          <div class="mt-8 pt-6 border-t border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="mt-8 pt-6 max-sm:mt-5 max-sm:pt-4 border-t border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-4 max-sm:gap-3">
             
             {/* Opcio Correu */}
             <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 flex items-center justify-between gap-3">
@@ -240,12 +240,12 @@ function esEquipMenors(equipo) {
       </section>
 
       {/* ⚠️ SECCIÓ 2: Informació Addicional i Taula d'Horaris */}
-      <section class="mb-16 max-w-5xl mx-auto space-y-6">
+      <section class="mb-16 max-sm:mb-8 max-w-5xl mx-auto space-y-6 max-sm:space-y-3">
         
         <!-- Blocs de text informatius -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-sm:gap-3">
           <!-- Bloc Informació General -->
-          <div class="md:col-span-1 bg-slate-900/95 border border-amarilloClub/40 rounded-3xl p-6 shadow-xl flex flex-col justify-between">
+          <div class="md:col-span-1 bg-slate-900/95 border border-amarilloClub/40 rounded-3xl p-6 max-sm:p-4 shadow-xl flex flex-col justify-between">
             <div>
               <div class="flex items-center gap-2 mb-3">
                 <Icon name="uil:info-circle" class="w-5 h-5 text-amarilloClub shrink-0" />
@@ -258,7 +258,7 @@ function esEquipMenors(equipo) {
           </div>
 
           <!-- Bloc Aclariments per Categoria -->
-          <div class="md:col-span-2 bg-slate-900/90 border border-slate-800 rounded-3xl p-6 shadow-xl">
+          <div class="md:col-span-2 bg-slate-900/90 border border-slate-800 rounded-3xl p-6 max-sm:p-4 shadow-xl">
             <h3 class="text-lg font-black text-white uppercase tracking-tight mb-4 flex items-center gap-2">
               <Icon name="uil:info-circle" class="w-5 h-5 text-amarilloClub shrink-0" /> {T.aclariments}
             </h3>
@@ -278,7 +278,7 @@ function esEquipMenors(equipo) {
         </div>
 
         <!-- 📅 Taula Cistella Petita -->
-        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 shadow-xl overflow-hidden">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 max-sm:p-4 shadow-xl overflow-hidden">
           <h3 class="text-lg font-black text-white uppercase tracking-tight mb-4 flex items-center gap-2">
             <Icon name="uil:calendar-alt" class="w-5 h-5 text-amarilloClub shrink-0" /> {T.cistella}
           </h3>
@@ -338,14 +338,14 @@ function esEquipMenors(equipo) {
       </section>
 
       {/* 🏀 SECCIÓ 3: Graella de Targetes d'Equips (Amb ID "equips" per al salt i scroll-mt-24 per evitar encavalcaments) */}
-      <main id="equips" class="mb-20 scroll-mt-24">
-        <div class="max-w-6xl mx-auto mb-8">
+      <main id="equips" class="mb-20 max-sm:mb-10 scroll-mt-24">
+        <div class="max-w-6xl mx-auto mb-8 max-sm:mb-4">
           <h2 class="text-2xl font-black text-white uppercase tracking-tight">{T.equipsTitol}</h2>
           <p class="text-gray-400 text-sm mt-1">{T.equipsText}</p>
         </div>
 
         {/* Fila flexible i centrada: les files completes queden igual que una graella i l'última, si no s'omple, queda al mig */}
-        <div class="flex flex-wrap justify-center gap-6 max-w-6xl mx-auto">
+        <div class="flex flex-wrap justify-center gap-6 max-sm:gap-3 max-w-6xl mx-auto">
           {
             totsElsEquips && totsElsEquips.map((equipo) => {
               const googleFormUrl = equipo.linkFormulari || "#";
@@ -354,7 +354,7 @@ function esEquipMenors(equipo) {
               const requereixRecollida = esEquipMenors(equipo);
 
               return (
-                <div class="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)] xl:w-[calc(25%-1.125rem)] bg-slate-900/80 rounded-2xl shadow-lg border border-slate-800 overflow-hidden group hover:border-amarilloClub transition-all duration-300 flex flex-col justify-between p-5">
+                <div class="targeta-inscripcio w-[calc(50%-0.375rem)] sm:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)] xl:w-[calc(25%-1.125rem)] bg-slate-900/80 rounded-2xl shadow-lg border border-slate-800 overflow-hidden group hover:border-amarilloClub transition-all duration-300 flex flex-col justify-between p-5">
                   
                   {/* Capçalera de la targeta */}
                   <div>
@@ -382,7 +382,7 @@ function esEquipMenors(equipo) {
                       >
                         <Icon name="uil:file-edit-alt" class="w-4 h-4 shrink-0" />
                         <span>{T.formulari}</span>
-                        <Icon name="uil:external-link-alt" class="w-3.5 h-3.5 opacity-70 shrink-0" />
+                        <Icon name="uil:external-link-alt" class="icona-externa w-3.5 h-3.5 opacity-70 shrink-0" />
                       </a>
                     )}
 
@@ -433,8 +433,8 @@ function esEquipMenors(equipo) {
       </main>
 
       {/* 📲 Banner Instagram d'Acomiadament */}
-      <section class="max-w-4xl mx-auto mb-16 text-center">
-        <div class="bg-gradient-to-r from-slate-900 via-slate-900/90 to-slate-900 border border-slate-800 rounded-3xl p-8 shadow-xl">
+      <section class="max-w-4xl mx-auto mb-16 max-sm:mb-8 text-center">
+        <div class="bg-gradient-to-r from-slate-900 via-slate-900/90 to-slate-900 border border-slate-800 rounded-3xl p-8 max-sm:p-5 shadow-xl">
           <p class="text-white text-xl font-black uppercase tracking-tight mb-2">
             {T.familia}
           </p>
@@ -456,3 +456,15 @@ function esEquipMenors(equipo) {
     </div>
   </Container>
 </Layout>
+
+<style>
+  /* Mòbil: targetes d'equip en dues columnes, amb botons més petits */
+  @media (max-width: 639.98px) {
+    .targeta-inscripcio { padding: 0.75rem; }
+    .targeta-inscripcio h3 { font-size: 0.95rem; line-height: 1.15; }
+    .targeta-inscripcio > div:last-child { margin-top: 0.75rem; gap: 0.4rem; }
+    .targeta-inscripcio .boto { gap: 0.3rem; padding: 0.45rem 0.35rem; font-size: 0.66rem; line-height: 1.2; }
+    .targeta-inscripcio .boto :global(svg) { width: 0.85rem; height: 0.85rem; }
+    .targeta-inscripcio .boto :global(.icona-externa) { display: none; }
+  }
+</style>

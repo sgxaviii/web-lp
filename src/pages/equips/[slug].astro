@@ -60,21 +60,21 @@ const VISIBLES = 2;
 
 <Layout title={`${equip.nom} - AEB La Palma`}>
   <Container>
-    <div class="mx-auto max-w-5xl mt-14 relative z-10">
+    <div class="mx-auto max-w-5xl mt-14 max-sm:mt-10 relative z-10">
       
       {/* 🌟 ENLLAÇ TORNAR: groc del club amb hover brillant */}
-      <a href={ruta(idioma, "/equips")} class="text-amarilloClub hover:text-amarilloBrillante text-sm font-bold mb-6 inline-block transition">
+      <a href={ruta(idioma, "/equips")} class="text-amarilloClub hover:text-amarilloBrillante text-sm font-bold mb-6 max-sm:mb-3 inline-block transition">
         {T.tornar}
       </a>
       
-      <div class="border-b border-slate-900 pb-6 mb-8">
+      <div class="border-b border-slate-900 pb-6 mb-8 max-sm:pb-4 max-sm:mb-5">
         {/* 🌟 ETIQUETA CATEGORIA: fons groc de club amb text blau fosc */}
         {equip.categoria && (
           <span class="bg-amarilloClub text-azulOscuro uppercase tracking-wider text-xs font-black px-3 py-1 rounded-none shadow-sm">
             {equip.categoria}
           </span>
         )}
-        <h1 class="text-4xl lg:text-5xl font-black text-slate-50 mt-4 uppercase tracking-tight">
+        <h1 class="text-4xl max-sm:text-3xl lg:text-5xl font-black text-slate-50 mt-4 max-sm:mt-3 uppercase tracking-tight">
           {equip.nom}
         </h1>
         
@@ -86,7 +86,7 @@ const VISIBLES = 2;
 
         {/* 📝 DESCRIPCIÓ DE L'EQUIP */}
         {equip.descripcio && (
-          <p class="text-slate-200 mt-4 text-base leading-relaxed max-w-3xl whitespace-pre-line">
+          <p class="text-slate-200 mt-4 max-sm:mt-3 text-base max-sm:text-sm leading-relaxed max-w-3xl whitespace-pre-line">
             {equip.descripcio}
           </p>
         )}
@@ -95,14 +95,14 @@ const VISIBLES = 2;
       {/* =========================================
           CAIXA 0: HORARIS D'ENTRENAMENT (A dalt)
       ========================================= */}
-      <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 shadow-md backdrop-blur-sm mb-12">
+      <div class="bg-slate-900/80 p-6 max-sm:p-4 rounded-2xl border border-slate-800 shadow-md backdrop-blur-sm mb-12 max-sm:mb-5">
         {/* 🌟 TÍTOL SECCIÓ: color groc del club */}
-        <h2 class="text-2xl font-bold text-amarilloClub mb-4 flex items-center gap-2">
+        <h2 class="text-2xl max-sm:text-xl font-bold text-amarilloClub mb-4 max-sm:mb-3 flex items-center gap-2">
           <Icon name="uil:calendar-alt" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5 text-amarilloClub" />{T.horaris}
         </h2>
         
         {equip.horaris && equip.horaris.length > 0 ? (
-          <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-sm:gap-2">
             {equip.horaris.map((horari) => (
               <li class="bg-slate-950/80 text-gray-200 p-4 rounded-xl border border-slate-800 shadow-inner flex items-start gap-3">
                 {/* 🌟 ICONA ENTRENAMENT: blau elèctric personalitzat */}
@@ -122,8 +122,8 @@ const VISIBLES = 2;
           CAIXA JUGADORS: LLISTA DE JUGADORS (Plantilla)
       ========================================= */}
       {equip.llistaJugadors && equip.llistaJugadors.length > 0 && (
-        <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 shadow-md backdrop-blur-sm mb-12">
-          <h2 class="text-2xl font-bold text-amarilloClub mb-6 flex items-center gap-2">
+        <div class="bg-slate-900/80 p-6 max-sm:p-4 rounded-2xl border border-slate-800 shadow-md backdrop-blur-sm mb-12 max-sm:mb-5">
+          <h2 class="text-2xl max-sm:text-xl font-bold text-amarilloClub mb-6 max-sm:mb-3 flex items-center gap-2">
             <Icon name="uil:users-alt" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5 text-amarilloClub" />{T.plantilla}
           </h2>
           
@@ -131,7 +131,7 @@ const VISIBLES = 2;
             {[...equip.llistaJugadors]
               .sort((a, b) => (a.numero ?? 99) - (b.numero ?? 99))
               .map((jugador) => (
-                <div class={`relative overflow-hidden bg-slate-950/80 p-5 rounded-xl border transition-all duration-300 hover:scale-[1.02] hover:shadow-lg flex flex-col justify-between min-h-[135px] ${jugador.capita ? 'border-amarilloClub/60 shadow-md shadow-amarilloClub/5' : 'border-slate-800/80'}`}>
+                <div class={`relative overflow-hidden bg-slate-950/80 p-5 max-sm:p-3 rounded-xl border transition-all duration-300 hover:scale-[1.02] hover:shadow-lg flex flex-col justify-between min-h-[135px] max-sm:min-h-[96px] ${jugador.capita ? 'border-amarilloClub/60 shadow-md shadow-amarilloClub/5' : 'border-slate-800/80'}`}>
                   
                   {/* Dorsal i Distinció de Capità */}
                   <div class="flex justify-between items-start mb-4">
@@ -164,14 +164,14 @@ const VISIBLES = 2;
         </div>
       )}
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16 max-sm:gap-5 max-sm:mb-8 items-start">
         
         {/* =========================================
             CAIXA 1: PRÒXIMS PARTITS (FUTURS)
         ========================================= */}
-        <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 shadow-md backdrop-blur-sm">
+        <div class="bg-slate-900/80 p-6 max-sm:p-4 rounded-2xl border border-slate-800 shadow-md backdrop-blur-sm">
           {/* 🌟 TÍTOL SECCIÓ: color groc del club */}
-          <h2 class="text-2xl font-bold text-amarilloClub mb-4 flex items-center gap-2">
+          <h2 class="text-2xl max-sm:text-xl font-bold text-amarilloClub mb-4 max-sm:mb-3 flex items-center gap-2">
             <Icon name="uil:trophy" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5 text-amarilloClub" />{T.proxims}
           </h2>
           
@@ -224,9 +224,9 @@ const VISIBLES = 2;
             CAIXA 2: RESULTATS I PARTITS PASSATS (no als equips del Mini cap avall)
         ========================================= */}
         {!senseResultats && (
-        <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 shadow-md backdrop-blur-sm">
+        <div class="bg-slate-900/80 p-6 max-sm:p-4 rounded-2xl border border-slate-800 shadow-md backdrop-blur-sm">
           {/* 🌟 TÍTOL SECCIÓ: color groc del club */}
-          <h2 class="text-2xl font-bold text-amarilloClub mb-4 flex items-center gap-2">
+          <h2 class="text-2xl max-sm:text-xl font-bold text-amarilloClub mb-4 max-sm:mb-3 flex items-center gap-2">
             <Icon name="uil:check-circle" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5 text-amarilloClub" />{T.resultats}
           </h2>
           
@@ -322,8 +322,8 @@ const VISIBLES = 2;
             CAIXA 2 BIS: ENLLAÇ A LA FEDERACIÓ (equips del Mini cap avall, en lloc dels resultats)
         ========================================= */}
         {senseResultats && equip.linkFederacio && (
-          <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 shadow-md backdrop-blur-sm">
-            <h2 class="text-2xl font-bold text-amarilloClub mb-4 flex items-center gap-2">
+          <div class="bg-slate-900/80 p-6 max-sm:p-4 rounded-2xl border border-slate-800 shadow-md backdrop-blur-sm">
+            <h2 class="text-2xl max-sm:text-xl font-bold text-amarilloClub mb-4 max-sm:mb-3 flex items-center gap-2">
               <Icon name="uil:basketball" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5 text-amarilloClub" />{T.federacio}
             </h2>
             <p class="text-slate-300 leading-relaxed">{T.federacioText}</p>
