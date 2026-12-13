@@ -5,11 +5,13 @@ import Sectionhead from "@/components/sectionhead.astro";
 import Layout from "@/layouts/Layout.astro";
 import { Icon } from "astro-icon/components";
 import { idiomaDe } from "@/i18n";
+// El bloc de ressenyes de Google només s'ofereix aquí, a Contacte
+import { mapsPoliesportiu, fitxaClub, ressenyaClub } from "@/config/google-maps";
 
 const T = {
-  ca: { pagina: "Contacte", titol: "CONTACTE", desc: "Estem aquí per ajudar-te. Troba'ns ràpidament.", contacta: "Contacta amb nosaltres", text: "Tens cap dubte sobre les inscripcions, equips o activitats? Fes servir el formulari o connecta directament a través dels nostres canals oficials.", pavello: "Pavelló", correu: "Correu electrònic" },
-  es: { pagina: "Contacto", titol: "CONTACTO", desc: "Estamos aquí para ayudarte. Encuéntranos rápidamente.", contacta: "Contacta con nosotros", text: "¿Tienes alguna duda sobre las inscripciones, equipos o actividades? Usa el formulario o contacta directamente a través de nuestros canales oficiales.", pavello: "Pabellón", correu: "Correo electrónico" },
-  en: { pagina: "Contact", titol: "CONTACT", desc: "We're here to help. Find us quickly.", contacta: "Get in touch", text: "Any questions about registration, teams or activities? Use the form or reach us directly through our official channels.", pavello: "Sports hall", correu: "Email" },
+  ca: { pagina: "Contacte", titol: "CONTACTE", desc: "Estem aquí per ajudar-te. Troba'ns ràpidament.", contacta: "Contacta amb nosaltres", text: "Tens cap dubte sobre les inscripcions, equips o activitats? Fes servir el formulari o connecta directament a través dels nostres canals oficials.", pavello: "Pavelló", correu: "Correu electrònic", ressenya: "Deixa'ns una ressenya", ressenyaText: "T'agrada el club? Valora'ns a Google: ens ajudes a créixer i a fer que més famílies ens coneguin.", escriure: "Escriure una ressenya", veure: "Veure les ressenyes" },
+  es: { pagina: "Contacto", titol: "CONTACTO", desc: "Estamos aquí para ayudarte. Encuéntranos rápidamente.", contacta: "Contacta con nosotros", text: "¿Tienes alguna duda sobre las inscripciones, equipos o actividades? Usa el formulario o contacta directamente a través de nuestros canales oficiales.", pavello: "Pabellón", correu: "Correo electrónico", ressenya: "Déjanos una reseña", ressenyaText: "¿Te gusta el club? Valóranos en Google: nos ayudas a crecer y a que más familias nos conozcan.", escriure: "Escribir una reseña", veure: "Ver las reseñas" },
+  en: { pagina: "Contact", titol: "CONTACT", desc: "We're here to help. Find us quickly.", contacta: "Get in touch", text: "Any questions about registration, teams or activities? Use the form or reach us directly through our official channels.", pavello: "Sports hall", correu: "Email", ressenya: "Leave us a review", ressenyaText: "Enjoying the club? Rate us on Google: it helps us grow and lets more families find us.", escriure: "Write a review", veure: "See the reviews" },
 }[idiomaDe(Astro)];
 ---
 
@@ -41,7 +43,7 @@ const T = {
           
           {/* Ubicació */}
           <a 
-            href="https://www.google.com/maps/search/?api=1&query=Carrer+del+Canigo%2C+9%2C+08756+La+Palma+de+Cervello%2C+Barcelona%2C+Spain" 
+            href={mapsPoliesportiu} 
             target="_blank" 
             rel="noopener noreferrer" 
             class="flex items-center gap-4 p-3.5 rounded-2xl bg-slate-900/75 border border-slate-800/80 hover:border-azulElectrico hover:bg-slate-900 transition duration-200 group"
@@ -119,6 +121,25 @@ const T = {
 
           </div>
 
+        </div>
+
+        {/* Ressenya a Google (només en aquesta pàgina) */}
+        <div class="bg-slate-900/75 border border-amarilloClub/40 p-5">
+          <div class="flex items-center gap-1 text-amarilloClub" aria-hidden="true">
+            {[1, 2, 3, 4, 5].map(() => <Icon name="bx:bxs-star" class="w-5 h-5" />)}
+          </div>
+          <h3 class="mt-3 font-black text-lg text-white uppercase tracking-wide">{T.ressenya}</h3>
+          <p class="mt-1 text-sm text-slate-400 leading-relaxed">{T.ressenyaText}</p>
+          <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a href={ressenyaClub} target="_blank" rel="noopener noreferrer" class="boto boto-groc px-5 py-3 text-xs tracking-wider">
+              <Icon name="simple-icons:google" class="w-4 h-4" />
+              {T.escriure}
+            </a>
+            <a href={fitxaClub} target="_blank" rel="noopener noreferrer" class="text-xs font-bold uppercase tracking-wider text-azulClaro hover:text-white transition-colors duration-200 inline-flex items-center gap-1.5">
+              {T.veure}
+              <Icon name="uil:external-link-alt" class="w-3.5 h-3.5" />
+            </a>
+          </div>
         </div>
       </div>
 

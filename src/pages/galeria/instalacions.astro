@@ -1,35 +1,36 @@
 ---
 // src/pages/galeria/instalacions.astro
-// Galeria · Instal·lacions: el poliesportiu on el club entrena i juga com a local (dades de la FCBQ).
+// Galeria · Instal·lacions: el poliesportiu on el club entrena i juga com a local, amb un mapa
+// interactiu de Google Maps i un enllaç que obre la fitxa del poliesportiu (src/config/google-maps.ts).
 // Encara no hi ha fotos de les instal·lacions a Sanity: quan n'hi hagi, s'hi poden afegir aquí.
 import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/container.astro";
 import { Icon } from "astro-icon/components";
 import { idiomaDe } from "@/i18n";
+import { POLIESPORTIU, mapsPoliesportiu, mapaPoliesportiu } from "@/config/google-maps";
 
-const ADRECA = "Carrer del Canigó, 9, 08756 La Palma de Cervelló";
-const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADRECA)}`;
+const idioma = idiomaDe(Astro);
 
 const T = {
   ca: {
     pagina: "Galeria · Instal·lacions - AEB La Palma", etiqueta: "Galeria", titol: ["Les nostres ", "instal·lacions"],
-    text: "Entrenem i juguem al Poliesportiu Municipal de La Palma de Cervelló: la pista on tots els equips del club fan de locals i on l'afició omple les grades cada cap de setmana.",
-    nom: "Poliesportiu Municipal de La Palma de Cervelló", adreca: "Adreça", arribar: "Com arribar",
+    text: "Entrenem i juguem al Poliesportiu Municipal Primer d'Octubre de La Palma de Cervelló: la pista on tots els equips del club fan de locals i on l'afició omple les grades cada cap de setmana.",
+    adreca: "Adreça", obrir: "Obrir a Google Maps", mapa: "Mapa del Poliesportiu Municipal Primer d'Octubre",
     fotos: ["Fotos de les instal·lacions", "Aviat hi penjarem fotos del poliesportiu."],
   },
   es: {
     pagina: "Galería · Instalaciones - AEB La Palma", etiqueta: "Galería", titol: ["Nuestras ", "instalaciones"],
-    text: "Entrenamos y jugamos en el Polideportivo Municipal de La Palma de Cervelló: la pista donde todos los equipos del club juegan como locales y donde la afición llena las gradas cada fin de semana.",
-    nom: "Polideportivo Municipal de La Palma de Cervelló", adreca: "Dirección", arribar: "Cómo llegar",
+    text: "Entrenamos y jugamos en el Poliesportiu Municipal Primer d'Octubre de La Palma de Cervelló: la pista donde todos los equipos del club juegan como locales y donde la afición llena las gradas cada fin de semana.",
+    adreca: "Dirección", obrir: "Abrir en Google Maps", mapa: "Mapa del Poliesportiu Municipal Primer d'Octubre",
     fotos: ["Fotos de las instalaciones", "Pronto subiremos fotos del polideportivo."],
   },
   en: {
     pagina: "Gallery · Facilities - AEB La Palma", etiqueta: "Gallery", titol: ["Our ", "facilities"],
-    text: "We train and play at the La Palma de Cervelló Municipal Sports Hall: the court where all the club's teams play their home games and where fans fill the stands every weekend.",
-    nom: "La Palma de Cervelló Municipal Sports Hall", adreca: "Address", arribar: "Get directions",
+    text: "We train and play at the Poliesportiu Municipal Primer d'Octubre, La Palma de Cervelló's municipal sports hall: the court where all the club's teams play their home games and where fans fill the stands every weekend.",
+    adreca: "Address", obrir: "Open in Google Maps", mapa: "Map of the Poliesportiu Municipal Primer d'Octubre",
     fotos: ["Photos of the facilities", "We'll post photos of the sports hall soon."],
   },
-}[idiomaDe(Astro)];
+}[idioma];
 ---
 
 <Layout title={T.pagina}>
@@ -44,7 +45,7 @@ const T = {
         <p class="text-lg mt-6 text-slate-300 leading-relaxed">{T.text}</p>
       </div>
 
-      {/* El poliesportiu */}
+      {/* El poliesportiu: dades, enllaç a Google Maps i mapa interactiu */}
       <section class="mt-14 max-w-4xl mx-auto bg-slate-900/80 backdrop-blur-sm border border-slate-800/80">
         <div class="h-[3px] bg-gradient-to-r from-amarilloClub to-naranjaClub" aria-hidden="true"></div>
         <div class="flex flex-col md:flex-row md:items-center gap-6 p-8 md:p-10">
@@ -52,16 +53,24 @@ const T = {
             <Icon name="uil:building" class="w-7 h-7 text-amarilloClub" />
           </div>
           <div class="flex-1 min-w-0">
-            <h2 class="text-2xl md:text-3xl font-black text-white uppercase tracking-tight leading-tight">{T.nom}</h2>
+            <h2 class="text-2xl md:text-3xl font-black text-white uppercase tracking-tight leading-tight">{POLIESPORTIU.nom}</h2>
             <p class="mt-2 text-slate-300">
-              <span class="text-xs font-bold uppercase tracking-widest text-slate-400">{T.adreca}:</span> {ADRECA}
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-400">{T.adreca}:</span> {POLIESPORTIU.adreca}
             </p>
           </div>
-          <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="boto boto-blau shrink-0 w-fit px-6 py-3.5 text-xs tracking-wider">
+          <a href={mapsPoliesportiu} target="_blank" rel="noopener noreferrer" class="boto boto-blau shrink-0 w-fit px-6 py-3.5 text-xs tracking-wider">
             <Icon name="uil:map-marker" class="w-4 h-4" />
-            {T.arribar}
+            {T.obrir}
           </a>
         </div>
+        <iframe
+          src={mapaPoliesportiu(idioma)}
+          title={T.mapa}
+          class="block w-full h-80 md:h-[420px] border-0 border-t border-slate-800/80"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
       </section>
 
       {/* Fotos: encara no n'hi ha */}

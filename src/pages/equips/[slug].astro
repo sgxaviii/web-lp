@@ -3,24 +3,18 @@ export const prerender = false; // 👈 AFEGEIX AIXÒ AQUÍ DALT
 
 import { sanityClient } from "sanity:client";
 import { Icon } from "astro-icon/components";
-import imageUrlBuilder from "@sanity/image-url";
 import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/container.astro";
 import { idiomaDe, ruta } from "@/i18n";
+import { EQUIPS_SENSE_RESULTATS } from "@/config/equips";
 
 const idioma = idiomaDe(Astro);
 // Textos fixos de la fitxa (nom, categoria, horaris, rivals i pistes venen de Sanity, en català)
 const T = {
-  ca: { locale: "ca-ES", tornar: "← Tornar a la llista d'equips", entrenador: "Entrenador/a:", equip: "L'Equip", fotoEquip: (n) => `Fotografia de l'equip ${n}`, horaris: "Horaris d'Entrenament", horarisPendents: "Horaris pendents de confirmar.", plantilla: "Plantilla de Jugadors", capita: "Capità Ⓒ", proxims: "Pròxims Partits", convocatoria: "Veure convocatòria i partit oficial", local: "Local", visitant: "Visitant", capPartit: "No hi ha partits oficials programats pròximament.", resultats: "Resultats Anteriors", acta: "Veure acta i dades oficials a la Federació", galeria: "Galeria Destacada", fotoPartit: (r) => `Fotografia del partit contra ${r}`, capJugat: "Encara no hi ha partits jugats.", ampliada: "Imatge ampliada", descarregar: "Descarregar Imatge", tancar: "Tancar" },
-  es: { locale: "es-ES", tornar: "← Volver a la lista de equipos", entrenador: "Entrenador/a:", equip: "El Equipo", fotoEquip: (n) => `Fotografía del equipo ${n}`, horaris: "Horarios de Entrenamiento", horarisPendents: "Horarios pendientes de confirmar.", plantilla: "Plantilla de Jugadores", capita: "Capitán Ⓒ", proxims: "Próximos Partidos", convocatoria: "Ver convocatoria y partido oficial", local: "Local", visitant: "Visitante", capPartit: "No hay partidos oficiales programados próximamente.", resultats: "Resultados Anteriores", acta: "Ver acta y datos oficiales en la Federació", galeria: "Galería Destacada", fotoPartit: (r) => `Fotografía del partido contra ${r}`, capJugat: "Todavía no hay partidos jugados.", ampliada: "Imagen ampliada", descarregar: "Descargar imagen", tancar: "Cerrar" },
-  en: { locale: "en-GB", tornar: "← Back to the team list", entrenador: "Coach:", equip: "The Team", fotoEquip: (n) => `Photo of the ${n} team`, horaris: "Training Schedule", horarisPendents: "Schedule to be confirmed.", plantilla: "Squad", capita: "Captain Ⓒ", proxims: "Upcoming Games", convocatoria: "See the call-up and official game", local: "Home", visitant: "Away", capPartit: "No official games scheduled yet.", resultats: "Past Results", acta: "See the official scoresheet and data at the Federation", galeria: "Featured Gallery", fotoPartit: (r) => `Photo of the game against ${r}`, capJugat: "No games played yet.", ampliada: "Enlarged image", descarregar: "Download image", tancar: "Close" },
+  ca: { locale: "ca-ES", tornar: "← Tornar a la llista d'equips", entrenador: "Entrenador/a:", horaris: "Horaris d'Entrenament", horarisPendents: "Horaris pendents de confirmar.", plantilla: "Plantilla de Jugadors", capita: "Capità Ⓒ", proxims: "Pròxims Partits", convocatoria: "Veure convocatòria i partit oficial", local: "Local", visitant: "Visitant", capPartit: "No hi ha partits oficials programats pròximament.", resultats: "Resultats Anteriors", acta: "Veure acta i dades oficials a la Federació", capJugat: "Encara no hi ha partits jugats.", veureMes: (n) => `Veure'n ${n} més`, veureMenys: "Veure'n menys", federacio: "A la Federació", federacioText: "Calendari complet i dades oficials de l'equip a la web de la Federació Catalana de Basquetbol.", fitxaFcbq: "Fitxa de l'equip a la FCBQ" },
+  es: { locale: "es-ES", tornar: "← Volver a la lista de equipos", entrenador: "Entrenador/a:", horaris: "Horarios de Entrenamiento", horarisPendents: "Horarios pendientes de confirmar.", plantilla: "Plantilla de Jugadores", capita: "Capitán Ⓒ", proxims: "Próximos Partidos", convocatoria: "Ver convocatoria y partido oficial", local: "Local", visitant: "Visitante", capPartit: "No hay partidos oficiales programados próximamente.", resultats: "Resultados Anteriores", acta: "Ver acta y datos oficiales en la Federació", capJugat: "Todavía no hay partidos jugados.", veureMes: (n) => `Ver ${n} más`, veureMenys: "Ver menos", federacio: "En la Federación", federacioText: "Calendario completo y datos oficiales del equipo en la web de la Federació Catalana de Basquetbol.", fitxaFcbq: "Ficha del equipo en la FCBQ" },
+  en: { locale: "en-GB", tornar: "← Back to the team list", entrenador: "Coach:", horaris: "Training Schedule", horarisPendents: "Schedule to be confirmed.", plantilla: "Squad", capita: "Captain Ⓒ", proxims: "Upcoming Games", convocatoria: "See the call-up and official game", local: "Home", visitant: "Away", capPartit: "No official games scheduled yet.", resultats: "Past Results", acta: "See the official scoresheet and data at the Federation", capJugat: "No games played yet.", veureMes: (n) => `Show ${n} more`, veureMenys: "Show less", federacio: "At the Federation", federacioText: "Full schedule and official team data on the Catalan Basketball Federation website.", fitxaFcbq: "Team page on the FCBQ site" },
 }[idioma];
-
-// 🌟 Configura el generador d'enllaços de les imatges de Sanity
-const builder = imageUrlBuilder(sanityClient);
-function urlFor(source) {
-  return builder.image(source);
-}
 
 // 🌟 Generem les rutes estàtiques demanant les dades a Sanity en lloc de Markdown
 export async function getStaticPaths() {
@@ -57,6 +51,11 @@ const partitsPassats = equip.partits
   : [];
 // Els ordenem del més recent al més antic
 partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getTime());
+
+// Del Mini cap avall no es mostren resultats: només els pròxims partits i l'enllaç a la Federació
+const senseResultats = EQUIPS_SENSE_RESULTATS.includes(slug);
+// Cada llista ensenya els 2 primers partits; la resta surt amb el botó «Veure'n més»
+const VISIBLES = 2;
 ---
 
 <Layout title={`${equip.nom} - AEB La Palma`}>
@@ -92,30 +91,6 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
           </p>
         )}
       </div>
-
-      {/* =========================================
-          CARRUSEL DE L'EQUIP (Fotos destacades)
-      ========================================= */}
-      {equip.galeria && equip.galeria.length > 0 && (
-        <div class="mb-12">
-          {/* 🌟 TÍTOL: color groc del club */}
-          <h2 class="text-2xl font-bold text-amarilloClub mb-4 flex items-center gap-2">
-            <Icon name="uil:camera" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5 text-amarilloClub" />{T.equip}
-          </h2>
-          
-          <div class="flex overflow-x-auto gap-4 snap-x snap-mandatory pb-4 scrollbar-hide">
-            {equip.galeria.map((foto) => (
-              <img 
-                src={urlFor(foto).width(800).height(500).fit("crop").url()} 
-                data-full-src={urlFor(foto).url()} 
-                alt={T.fotoEquip(equip.nom)} 
-                class="img-galeria cursor-pointer hover:opacity-90 transition-opacity w-72 md:w-96 h-48 md:h-64 object-cover rounded-2xl snap-center shrink-0 border border-slate-700 shadow-lg" 
-                loading="lazy"
-              />
-            ))}
-          </div>
-        </div>
-      )}
 
       {/* =========================================
           CAIXA 0: HORARIS D'ENTRENAMENT (A dalt)
@@ -200,10 +175,10 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
             <Icon name="uil:trophy" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5 text-amarilloClub" />{T.proxims}
           </h2>
           
-          <div class="space-y-4">
+          <div id="llista-proxims" class="flex flex-col gap-4">
             {partitsFuturs.length > 0 ? (
-              partitsFuturs.map((partit) => (
-                <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 shadow-inner">
+              partitsFuturs.map((partit, index) => (
+                <div class:list={["bg-slate-950/80 p-4 rounded-xl border border-slate-800 shadow-inner", { hidden: index >= VISIBLES }]} data-extra={index >= VISIBLES ? "" : undefined}>
                   <div class="flex justify-between items-center mb-2">
                     <span class="font-bold text-white text-lg">{partit.rival}</span>
                     
@@ -237,21 +212,28 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
               </div>
             )}
           </div>
+          {partitsFuturs.length > VISIBLES && (
+            <button type="button" class="veure-mes boto boto-blau w-full mt-4 py-3 text-xs tracking-wider" aria-controls="llista-proxims" aria-expanded="false" data-mes={T.veureMes(partitsFuturs.length - VISIBLES)} data-menys={T.veureMenys}>
+              <span data-text>{T.veureMes(partitsFuturs.length - VISIBLES)}</span>
+              <Icon name="uil:angle-down" class="w-4 h-4 transition-transform duration-200" />
+            </button>
+          )}
         </div>
 
         {/* =========================================
-            CAIXA 2: RESULTATS I PARTITS PASSATS
+            CAIXA 2: RESULTATS I PARTITS PASSATS (no als equips del Mini cap avall)
         ========================================= */}
+        {!senseResultats && (
         <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 shadow-md backdrop-blur-sm">
           {/* 🌟 TÍTOL SECCIÓ: color groc del club */}
           <h2 class="text-2xl font-bold text-amarilloClub mb-4 flex items-center gap-2">
             <Icon name="uil:check-circle" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5 text-amarilloClub" />{T.resultats}
           </h2>
           
-          <div class="space-y-6">
+          <div id="llista-resultats" class="flex flex-col gap-6">
             {partitsPassats.length > 0 ? (
               partitsPassats.map((partit, index) => (
-                <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-800 shadow-inner">
+                <div class:list={["bg-slate-950/80 p-5 rounded-xl border border-slate-800 shadow-inner", { hidden: index >= VISIBLES }]} data-extra={index >= VISIBLES ? "" : undefined}>
                   
                   {/* Capçalera del partit */}
                   <div class="flex justify-between items-center mb-3">
@@ -280,8 +262,11 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
                     <p class="flex items-center gap-1.5"><Icon name="uil:calendar-alt" class="w-4 h-4 shrink-0 text-azulClaro" />{new Date(partit.data).toLocaleDateString(T.locale, { day: '2-digit', month: 'long', year: 'numeric' })} - {partit.pista}</p>
                   </div>
 
-                  {/* Marcador i YouTube */}
+                  {/* Marcador i YouTube. Sense resultat no es mostra el marcador: els equips petits
+                      (Mini, Premini, Escobol) no en porten, i als sèniors vol dir que encara no hi és */}
+                  {(partit.resultatLocal != null || partit.resultatVisitant != null || partit.videoYoutube) && (
                   <div class="flex flex-wrap items-center gap-4 mb-2">
+                    {(partit.resultatLocal != null || partit.resultatVisitant != null) && (
                     <div class="flex items-center gap-3 bg-slate-900 py-2 px-4 rounded-lg border border-slate-700 w-fit">
                       <div class="text-center">
                         <p class="text-[10px] text-slate-400 font-bold uppercase">{T.local}</p>
@@ -294,6 +279,7 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
                         <p class="text-xl font-black text-white">{partit.resultatVisitant ?? '-'}</p>
                       </div>
                     </div>
+                    )}
 
                     {/* 🌟 BOTÓ YOUTUBE: fons vermell personalitzat (red-650/red-750) */}
                     {partit.videoYoutube && (
@@ -307,25 +293,8 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
                       </a>
                     )}
                   </div>
-
-                  {/* Galeria D'Imatges (Només pel partit més recent on index === 0) */}
-                  {index === 0 && (partit.galeria || equip.galeria) && (
-                    <div class="mt-5 pt-4 border-t border-slate-800/80">
-                      <h3 class="text-sm font-bold text-white mb-3"><Icon name="uil:images" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5 text-amarilloClub" />{T.galeria}</h3>
-                      <div class="flex overflow-x-auto gap-3 snap-x pb-2 scrollbar-hide">
-                        {(partit.galeria || equip.galeria).map((foto) => (
-                          <img 
-                            src={urlFor(foto).width(400).height(300).fit("crop").url()} 
-                            data-full-src={urlFor(foto).url()} 
-                            alt={T.fotoPartit(partit.rival)} 
-                            class="img-galeria cursor-pointer hover:opacity-80 transition-opacity w-40 h-28 object-cover rounded-xl snap-center shrink-0 border border-slate-700 shadow-sm" 
-                            loading="lazy"
-                          />
-                        ))}
-                      </div>
-                    </div>
                   )}
-                  
+
                 </div>
               ))
             ) : (
@@ -334,92 +303,62 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
               </div>
             )}
           </div>
+          {partitsPassats.length > VISIBLES && (
+            <button type="button" class="veure-mes boto boto-blau w-full mt-4 py-3 text-xs tracking-wider" aria-controls="llista-resultats" aria-expanded="false" data-mes={T.veureMes(partitsPassats.length - VISIBLES)} data-menys={T.veureMenys}>
+              <span data-text>{T.veureMes(partitsPassats.length - VISIBLES)}</span>
+              <Icon name="uil:angle-down" class="w-4 h-4 transition-transform duration-200" />
+            </button>
+          )}
+          {equip.linkFederacio && (
+            <a href={equip.linkFederacio} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-azulClaro hover:text-white transition-colors duration-200">
+              {T.fitxaFcbq}
+              <Icon name="uil:external-link-alt" class="w-3.5 h-3.5" />
+            </a>
+          )}
         </div>
+        )}
+
+        {/* =========================================
+            CAIXA 2 BIS: ENLLAÇ A LA FEDERACIÓ (equips del Mini cap avall, en lloc dels resultats)
+        ========================================= */}
+        {senseResultats && equip.linkFederacio && (
+          <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 shadow-md backdrop-blur-sm">
+            <h2 class="text-2xl font-bold text-amarilloClub mb-4 flex items-center gap-2">
+              <Icon name="uil:basketball" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5 text-amarilloClub" />{T.federacio}
+            </h2>
+            <p class="text-slate-300 leading-relaxed">{T.federacioText}</p>
+            <a href={equip.linkFederacio} target="_blank" rel="noopener noreferrer" class="boto boto-groc mt-5 px-5 py-3 text-xs tracking-wider w-fit">
+              {T.fitxaFcbq}
+              <Icon name="uil:external-link-alt" class="w-4 h-4" />
+            </a>
+          </div>
+        )}
 
       </div>
     </div>
   </Container>
 
-  {/* =========================================
-      MODAL DE LA GALERIA (Ampliació d'imatges)
-  ========================================= */}
-  <div id="imageModal" class="fixed inset-0 z-50 hidden bg-black/95 flex-col items-center justify-center p-4 opacity-0 transition-opacity duration-300">
-    <div class="relative max-w-5xl w-full flex flex-col items-center">
-      {/* 🌟 BOTÓ TANCAR MODAL: efecte hover groc del club */}
-      <button id="closeModal" aria-label={T.tancar} title={T.tancar} class="absolute -top-12 right-0 md:-right-8 text-white hover:text-amarilloClub text-4xl font-bold cursor-pointer z-50 transition">
-        &times;
-      </button>
-      
-      {/* Imatge ampliada */}
-      <img id="modalImage" src="" alt={T.ampliada} class="max-h-[80vh] w-auto object-contain rounded-lg shadow-2xl mb-6" />
-      
-      {/* 🌟 BOTÓ DESCARREGAR: fons groc del club amb text fosc i hover a brillant */}
-      <a id="downloadBtn" href="" download class="boto boto-groc bg-amarilloClub hover:bg-amarilloBrillante text-azulOscuro font-black py-2.5 px-6 rounded-none flex items-center gap-2 transition shadow-lg">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-        {T.descarregar}
-      </a>
-    </div>
-  </div>
 </Layout>
 
 <style>
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
+  /* La fletxa del botó «Veure'n més» gira quan la llista és oberta */
+  .veure-mes[aria-expanded="true"] :global(svg) { rotate: 180deg; }
 </style>
 
 <script>
-  // Amb el ClientRouter no hi ha DOMContentLoaded en navegar: fem servir astro:page-load
-  let controlador: AbortController | undefined;
-
+  // Botons «Veure'n més»: mostren o amaguen els partits a partir del tercer.
+  // Amb el ClientRouter cada pàgina és nova, així que s'enganxen a astro:page-load.
   document.addEventListener('astro:page-load', () => {
-    controlador?.abort();
-    controlador = new AbortController();
-    const { signal } = controlador;
-    const images = document.querySelectorAll('.img-galeria');
-    const modal = document.getElementById('imageModal');
-    const modalImage = document.getElementById('modalImage');
-    const downloadBtn = document.getElementById('downloadBtn');
-    const closeModal = document.getElementById('closeModal');
-    if (!modal || !modalImage || !downloadBtn || !closeModal) return; // no és una fitxa d'equip
-
-    // Funció per obrir
-    images.forEach(img => {
-      img.addEventListener('click', () => {
-        const fullSrc = img.getAttribute('data-full-src');
-        
-        modalImage.src = fullSrc;
-        downloadBtn.href = fullSrc + '?dl='; 
-        
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        
-        setTimeout(() => modal.classList.remove('opacity-0'), 10);
+    document.querySelectorAll<HTMLButtonElement>('.veure-mes').forEach((boto) => {
+      const llista = document.getElementById(boto.getAttribute('aria-controls') || '');
+      const text = boto.querySelector('[data-text]');
+      if (!llista || !text) return;
+      boto.addEventListener('click', () => {
+        const obrir = boto.getAttribute('aria-expanded') !== 'true';
+        llista.querySelectorAll('[data-extra]').forEach((partit) => partit.classList.toggle('hidden', !obrir));
+        boto.setAttribute('aria-expanded', String(obrir));
+        text.textContent = (obrir ? boto.dataset.menys : boto.dataset.mes) || '';
       });
     });
-
-    // Funció per tancar
-    const close = () => {
-      modal.classList.add('opacity-0');
-      setTimeout(() => {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        modalImage.src = ''; 
-      }, 300);
-    };
-
-    closeModal.addEventListener('click', close);
-    
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) close();
-    });
-    
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) close();
-    }, { signal });
   });
 </script>

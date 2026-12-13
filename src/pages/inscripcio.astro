@@ -344,7 +344,8 @@ function esEquipMenors(equipo) {
           <p class="text-gray-400 text-sm mt-1">{T.equipsText}</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        {/* Fila flexible i centrada: les files completes queden igual que una graella i l'última, si no s'omple, queda al mig */}
+        <div class="flex flex-wrap justify-center gap-6 max-w-6xl mx-auto">
           {
             totsElsEquips && totsElsEquips.map((equipo) => {
               const googleFormUrl = equipo.linkFormulari || "#";
@@ -353,7 +354,7 @@ function esEquipMenors(equipo) {
               const requereixRecollida = esEquipMenors(equipo);
 
               return (
-                <div class="bg-slate-900/80 rounded-2xl shadow-lg border border-slate-800 overflow-hidden group hover:border-amarilloClub transition-all duration-300 flex flex-col justify-between p-5">
+                <div class="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)] xl:w-[calc(25%-1.125rem)] bg-slate-900/80 rounded-2xl shadow-lg border border-slate-800 overflow-hidden group hover:border-amarilloClub transition-all duration-300 flex flex-col justify-between p-5">
                   
                   {/* Capçalera de la targeta */}
                   <div>

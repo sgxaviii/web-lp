@@ -3,6 +3,7 @@
 import { Icon } from "astro-icon/components";
 import { bloqueig } from "@/config/bloqueig";
 import { idiomaDe, ruta } from "@/i18n";
+import { fitxaClub } from "@/config/google-maps";
 
 const idioma = idiomaDe(Astro);
 const T = {
@@ -36,7 +37,7 @@ const correuContacte = "info@aeblapalma.cat";
 const facebookUrl = "https://www.facebook.com/aeblapalma"; // Enllaç real de Facebook
 const tiktokUrl = "https://www.tiktok.com/@aeblapalma"; // Enllaç real de TikTok
 const direccioPoliesportiu = "Carrer del Canigó, 9, 08756 La Palma de Cervelló";
-const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(direccioPoliesportiu)}`;
+const mapsUrl = fitxaClub; // obre la fitxa del club a Google Maps («AEB La Palma»)
 
 // Crèdits de la web (perfils de GitHub)
 const credits = [
