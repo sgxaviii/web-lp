@@ -2,7 +2,7 @@
 // src/components/gallery.astro
 // Galeria de fotos en carrusel: les fotos passen soles de dreta a esquerra (i també es poden lliscar),
 // la del mig es veu gran i les del costat es fan petites a mesura que s'allunyen. A sota hi ha els punts
-// (un per foto) i un botó per aturar el pas automàtic; a l'escriptori, també fletxes.
+// (un per foto) i, a l'escriptori, fletxes.
 // Les fotos no es poden obrir en gran ni descarregar des d'aquí.
 import { Icon } from "astro-icon/components";
 import { sanityClient } from "sanity:client";
@@ -14,21 +14,18 @@ const T = {
     etiqueta: "Som club, som batec", titol: ["Moments que fan ", "Família"],
     text: "Les fotos passen soles. Si vols, també pots lliscar-les o triar-ne una amb els punts.",
     carrusel: "Galeria de fotos", anterior: "Foto anterior", seguent: "Foto següent", foto: (i, n) => `Foto ${i} de ${n}`,
-    aturar: "Aturar el pas de les fotos", reprendre: "Tornar a passar les fotos",
     fotos: ["Entrenament de l'infantil masculí", "Celebració a la pista", "La grada plena de gom a gom", "Equip sènior en acció", "Valors del club"],
   },
   es: {
     etiqueta: "Somos club, somos latido", titol: ["Momentos que hacen ", "Familia"],
     text: "Las fotos pasan solas. Si quieres, también puedes deslizarlas o elegir una con los puntos.",
     carrusel: "Galería de fotos", anterior: "Foto anterior", seguent: "Foto siguiente", foto: (i, n) => `Foto ${i} de ${n}`,
-    aturar: "Detener el paso de las fotos", reprendre: "Volver a pasar las fotos",
     fotos: ["Entrenamiento del infantil masculino", "Celebración en la pista", "La grada llena a rebosar", "Equipo sénior en acción", "Valores del club"],
   },
   en: {
     etiqueta: "One club, one heartbeat", titol: ["Moments that make us ", "Family"],
     text: "The photos move on their own. You can also swipe them or pick one with the dots.",
     carrusel: "Photo gallery", anterior: "Previous photo", seguent: "Next photo", foto: (i, n) => `Photo ${i} of ${n}`,
-    aturar: "Pause the slideshow", reprendre: "Play the slideshow",
     fotos: ["Under-14 boys' practice", "Celebrating on court", "A packed grandstand", "Senior team in action", "Club values"],
   },
 }[idiomaDe(Astro)];
@@ -121,18 +118,12 @@ const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1400&fit=max
         )}
       </div>
 
-      {/* Punts (un per foto; el de la foto del mig s'allarga i es torna groc) i botó per aturar el pas */}
+      {/* Punts: un per foto; el de la foto del mig s'allarga i es torna groc */}
       {galeria.length > 1 && (
-        <div class="carrusel-controls">
-          <div class="carrusel-punts">
-            {galeria.map((_, index) => (
-              <button type="button" class="carrusel-punt" aria-label={T.foto(index + 1, galeria.length)} aria-current={index === 0 ? "true" : "false"}></button>
-            ))}
-          </div>
-          <button type="button" class="carrusel-pausa" aria-label={T.aturar} data-aturar={T.aturar} data-reprendre={T.reprendre}>
-            <Icon name="uil:pause" class="carrusel-icona-pausa w-5 h-5" />
-            <Icon name="uil:play" class="carrusel-icona-play w-5 h-5" />
-          </button>
+        <div class="carrusel-punts">
+          {galeria.map((_, index) => (
+            <button type="button" class="carrusel-punt" aria-label={T.foto(index + 1, galeria.length)} aria-current={index === 0 ? "true" : "false"}></button>
+          ))}
         </div>
       )}
     </div>
@@ -226,20 +217,14 @@ const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1400&fit=max
   .carrusel-seguent { right: 1.25rem; }
   @media (min-width: 768px) { .carrusel-fletxa { display: inline-flex; } }
 
-  /* Punts i botó d'aturar */
-  .carrusel-controls {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    margin-top: 1.5rem;
-    padding-inline: 2rem;
-  }
+  /* Punts */
   .carrusel-punts {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.25rem;
+    margin-top: 1.5rem;
+    padding-inline: 2rem;
   }
   .carrusel-punt {
     display: inline-flex;
@@ -261,23 +246,6 @@ const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1400&fit=max
   .carrusel-punt[aria-current="true"] { width: 2rem; }
   .carrusel-punt[aria-current="true"]::before { width: 1.5rem; background: var(--color-amarilloClub); }
   .carrusel-punt:focus-visible { outline: 2px solid var(--color-amarilloClub); outline-offset: 1px; }
-
-  .carrusel-pausa {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2rem;
-    height: 2rem;
-    border: 1px solid var(--color-slate-700);
-    color: var(--color-slate-300);
-    cursor: pointer;
-    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
-  }
-  .carrusel-pausa:hover,
-  .carrusel-pausa:focus-visible { background: var(--color-azulElectrico); border-color: var(--color-azulElectrico); color: #fff; }
-  .carrusel-pausa :global(.carrusel-icona-play) { display: none; }
-  .carrusel-pausa[aria-pressed="true"] :global(.carrusel-icona-pausa) { display: none; }
-  .carrusel-pausa[aria-pressed="true"] :global(.carrusel-icona-play) { display: block; }
 </style>
 
 <script>
@@ -300,7 +268,6 @@ const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1400&fit=max
       const punts = [...carrusel.querySelectorAll<HTMLButtonElement>('.carrusel-punt')];
       const anterior = carrusel.querySelector<HTMLButtonElement>('.carrusel-anterior');
       const seguent = carrusel.querySelector<HTMLButtonElement>('.carrusel-seguent');
-      const pausa = carrusel.querySelector<HTMLButtonElement>('.carrusel-pausa');
       let actiu = -1;
 
       // Les fotos no es poden desar amb el menú del botó dret ni arrossegar
@@ -334,28 +301,19 @@ const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1400&fit=max
       }
 
       // ---------- Pas automàtic ----------
-      // Les fotos passen soles cada INTERVAL. S'atura amb el botó de pausa, quan el carrusel no es veu a la
-      // pantalla o quan la pestanya està amagada. Després de moure-les a mà, el comptador torna a començar.
-      // En arribar a l'última, torna a la primera. Amb «reduir moviment» activat al sistema, comença aturat.
+      // Les fotos passen soles cada INTERVAL, sempre. Només s'espera mentre el carrusel no es veu a la
+      // pantalla o la pestanya està amagada. Després de moure-les a mà, el comptador torna a començar.
+      // En arribar a l'última, torna a la primera.
       let temporitzador: ReturnType<typeof setTimeout> | undefined;
-      let aturatPerUsuari = menysMoviment;
       let visible = false;
 
       function programa() {
         clearTimeout(temporitzador);
-        if (diapos.length < 2 || aturatPerUsuari || !visible || document.hidden) return;
+        if (diapos.length < 2 || !visible || document.hidden) return;
         temporitzador = setTimeout(() => {
           anarA(actiu >= diapos.length - 1 ? 0 : actiu + 1);
           programa();
         }, INTERVAL);
-      }
-      function posaPausa(aturat: boolean) {
-        aturatPerUsuari = aturat;
-        if (pausa) {
-          pausa.setAttribute('aria-pressed', String(aturat));
-          pausa.setAttribute('aria-label', (aturat ? pausa.dataset.reprendre : pausa.dataset.aturar) || '');
-        }
-        programa();
       }
 
       // Quan algú llisca amb el dit o el ratolí, el comptador torna a començar
@@ -370,8 +328,6 @@ const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1400&fit=max
       }, { threshold: 0.35 });
       observador.observe(carrusel);
       signal.addEventListener('abort', () => { observador.disconnect(); clearTimeout(temporitzador); });
-
-      pausa?.addEventListener('click', () => posaPausa(!aturatPerUsuari), { signal });
 
       // ---------- Navegació manual ----------
       let marc = 0;
@@ -389,8 +345,8 @@ const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1400&fit=max
         if (e.key === 'ArrowLeft') { e.preventDefault(); anarA(actiu - 1); programa(); }
       }, { signal });
 
-      posaPausa(aturatPerUsuari);
       actualitza();
+      programa();
     });
   });
 </script>
