@@ -24,6 +24,13 @@ export default defineConfig({
   },
   adapter: vercel(),
 
+  // Els estils van dins de cada pàgina (no en un fitxer a part): així sempre arriben amb la pàgina i mai es
+  // veu la web sense estils (fons blanc i palmeres negres) si el fitxer CSS tarda o, just després de publicar
+  // una versió nova, ja no existeix. Són uns 16 KB comprimits per pàgina.
+  build: {
+    inlineStylesheets: "always",
+  },
+
   integrations: [
     mdx(), 
     sitemap(), 
