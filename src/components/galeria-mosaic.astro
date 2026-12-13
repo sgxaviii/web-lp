@@ -4,6 +4,7 @@
 // fixa amb scroll propi (ocupa el mateix que el carrusel que hi havia abans). Les fotos no es retallen: es
 // col·loquen una al costat de l'altra per files, cada una amb les seves proporcions, i cada fila s'eixampla fins
 // a omplir l'amplada. En fer scroll, les que entren per baix i les que surten per dalt fan un gir en 3D.
+// El scroll és infinit: en acostar-se al final es tornen a afegir les mateixes fotos, seguint les files.
 // En passar el ratolí per sobre d'una foto s'aixeca i s'apropa; en clicar-la s'obre el visor en gran: una tira
 // de fotos que es llisca amb el dit, amb el touchpad, amb les fletxes o amb el teclat. No hi ha descàrrega.
 // (La portada continua fent servir el carrusel de gallery.astro.)
@@ -65,7 +66,7 @@ const proporcio = (foto) => Math.min(2.4, Math.max(0.5, Number(foto.proporcio) |
     <ul class="mosaic-flux">
       {galeria.map((foto, index) => (
         <li class="mosaic-cel" style={`--proporcio: ${proporcio(foto)}`}>
-          <button type="button" class="mosaic-tessela" aria-label={T.obrir(index + 1)}>
+          <button type="button" class="mosaic-tessela" data-index={index} aria-label={T.obrir(index + 1)}>
             <img src={mida(foto.url, 700)} alt={foto.titol || ""} class="mosaic-img" loading={index < 8 ? "eager" : "lazy"} draggable="false" />
           </button>
         </li>
@@ -311,13 +312,46 @@ const proporcio = (foto) => Math.min(2.4, Math.max(0.5, Number(foto.proporcio) |
     if (!visor) return; // aquesta pàgina no té mosaic
     const pista = visor.querySelector<HTMLElement>('.visor-pista')!;
     const diapos = [...visor.querySelectorAll<HTMLElement>('.visor-diapo')];
-    const tesseles = [...document.querySelectorAll<HTMLButtonElement>('.mosaic-tessela')];
     const tancar = visor.querySelector<HTMLButtonElement>('.visor-tancar')!;
     const anterior = visor.querySelector<HTMLButtonElement>('.visor-anterior');
     const seguent = visor.querySelector<HTMLButtonElement>('.visor-seguent');
     const moviment = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     let actual = 0;
     let origen: HTMLElement | null = null;
+
+    // ---------- Scroll infinit del mosaic ----------
+    // Quan falta poc per arribar al final, s'hi tornen a afegir les mateixes fotos dins de la mateixa llista,
+    // de manera que les files continuen sense cap tall. Les còpies no les llegeixen els lectors de pantalla
+    // ni s'hi arriba amb el tabulador (ja hi són les originals). Hi ha un límit per no carregar la pàgina.
+    const scrollMosaic = document.querySelector<HTMLElement>('.mosaic-scroll');
+    const flux = document.querySelector<HTMLElement>('.mosaic-flux');
+    const originals = flux ? [...flux.children] as HTMLElement[] : [];
+    const MAX_FOTOS = 2000;
+    function afegeixCopia() {
+      const fragment = document.createDocumentFragment();
+      for (const element of originals) {
+        const copia = element.cloneNode(true) as HTMLElement;
+        copia.setAttribute('aria-hidden', 'true');
+        copia.querySelector('button')?.setAttribute('tabindex', '-1');
+        fragment.appendChild(copia);
+      }
+      flux!.appendChild(fragment);
+    }
+    function omple() {
+      if (!scrollMosaic || !flux || originals.length === 0) return;
+      let afegides = 0;
+      while (
+        scrollMosaic.scrollHeight - scrollMosaic.scrollTop - scrollMosaic.clientHeight < scrollMosaic.clientHeight * 1.5 &&
+        flux.children.length + originals.length <= MAX_FOTOS &&
+        afegides++ < 5
+      ) afegeixCopia();
+    }
+    let marcMosaic = 0;
+    scrollMosaic?.addEventListener('scroll', () => {
+      cancelAnimationFrame(marcMosaic);
+      marcMosaic = requestAnimationFrame(omple);
+    }, { passive: true, signal });
+    omple();
 
     // Les fotos no es poden desar amb el botó dret ni arrossegar
     for (const zona of [visor, document.querySelector('.mosaic-scroll')]) {
@@ -370,7 +404,11 @@ const proporcio = (foto) => Math.min(2.4, Math.max(0.5, Number(foto.proporcio) |
     }, { signal });
     signal.addEventListener('abort', () => { tanca(); document.documentElement.style.overflow = ''; });
 
-    tesseles.forEach((tessela, i) => tessela.addEventListener('click', () => obre(i, tessela), { signal }));
+    // Clicar qualsevol foto del mosaic (també les repetides del scroll infinit) obre el visor en aquella foto
+    flux?.addEventListener('click', (e) => {
+      const tessela = (e.target as HTMLElement).closest<HTMLButtonElement>('.mosaic-tessela');
+      if (tessela) obre(Number(tessela.dataset.index) || 0, tessela);
+    }, { signal });
     tancar.addEventListener('click', tanca, { signal });
     anterior?.addEventListener('click', () => anarA(actual - 1), { signal });
     seguent?.addEventListener('click', () => anarA(actual + 1), { signal });
