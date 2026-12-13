@@ -1,71 +1,103 @@
 ---
-// @ts-ignore
+// src/components/features.astro
+// Caixa «Per què el nostre club és el teu lloc?» de l'inici:
+// - dos botons grans: «Coneix els nostres equips» (fusiona ADN de pedrera, Competició per a tothom
+//   i l'antic botó «Equips del club») i «Vols jugar amb nosaltres?» (inscripcions);
+// - a sota, quatre botons més petits en fila;
+// - al final, les xifres del club.
+// Tots són botons sencers amb el comportament dels botons del club: blau (o degradat groc) en passar
+// el ratolí i un altre color en prémer.
 import { Icon } from "astro-icon/components";
-import { bloqueig } from "../config/bloqueig";
+import XifresClub from "./xifres-club.astro";
 import { idiomaDe, ruta } from "@/i18n";
 
 const idioma = idiomaDe(Astro);
-
-// 🚧 Enllaços a pàgines bloquejades temporalment (src/config/bloqueig.ts)
-const estaBloquejat = (link?: string) => !!link && bloqueig.esdeveniments && link.startsWith("/esdeveniments");
 
 const T = {
   ca: {
     titol: ["PER QUÈ EL NOSTRE CLUB ÉS ", "EL TEU LLOC", "?"],
     intro: "A l'AEB La Palma entenem el bàsquet com una eina formativa. T'oferim un entorn saludable, competitiu i compromès on créixer com a esportista i com a persona.",
-    anarA: (t) => `Anar a ${t}`,
+    equips: {
+      titol: "Coneix els nostres equips",
+      text: "Des de l'Escola de Bàsquet fins a les categories absolutes, per a totes les edats i nivells: creiem en el talent de casa i tenim un equip per a tu.",
+      punts: ["ADN de pedrera", "Competició per a tothom"],
+      cta: "Veure els equips",
+    },
+    inscripcio: {
+      titol: "Vols jugar amb nosaltres?",
+      text: "Inscriu-te a l'AEB La Palma: tria el teu equip, descarrega la documentació i entra a formar part de la família blau-i-groc.",
+      cta: "Inscriu-te",
+    },
     items: [
-      ["ADN de Pedrera", "Des de l'Escola de Bàsquet fins a competir en categories absolutes. Creiem en el talent de casa i en un camí de creixement formatiu i humà a llarg termini."],
-      ["Entrenadors Qualificats", "Comptem amb un cos tècnic titulat i compromès que no només ensenya tàctica i tècnica, sinó que encomana la passió pel bàsquet i el respecte mutu."],
-      ["Valors que fan Equip", "L'esforç, el compromís, el respecte i la companyonia són les nostres premisses innegociables. Guanyem junts, aprenem junts."],
-      ["Instal·lacions i Comunitat", "Entrenem i juguem al Pavelló Municipal amb l'equipament idoni i una afició que omple les grades cada cap de setmana per empènyer els nostres equips."],
-      ["Competició per a Tothom", "Tinguis l'edat que tinguis o el teu nivell actual, tenim un espai dissenyat per a tu: des de trobades lúdiques d'iniciació fins a lligues federades exigents."],
-      ["Més enllà dels 40 Minuts", "Organitzem campus d'estiu, tornejos especials, esdeveniments socials i activitats que fan que el club bategui durant tot l'any, més enllà dels partits oficials."],
+      ["Entrenadors Qualificats", "Un cos tècnic titulat i compromès que encomana la passió pel bàsquet i el respecte mutu."],
+      ["Valors que fan Equip", "Esforç, compromís, respecte i companyonia. Guanyem junts, aprenem junts."],
+      ["Instal·lacions i Comunitat", "Juguem al Pavelló Municipal amb una afició que omple les grades cada cap de setmana."],
+      ["Més enllà dels 40 Minuts", "Campus d'estiu, tornejos i activitats que fan que el club bategui tot l'any."],
     ],
   },
   es: {
     titol: ["¿POR QUÉ NUESTRO CLUB ES ", "TU LUGAR", "?"],
     intro: "En el AEB La Palma entendemos el baloncesto como una herramienta formativa. Te ofrecemos un entorno saludable, competitivo y comprometido donde crecer como deportista y como persona.",
-    anarA: (t) => `Ir a ${t}`,
+    equips: {
+      titol: "Conoce nuestros equipos",
+      text: "Desde la Escuela de Baloncesto hasta las categorías absolutas, para todas las edades y niveles: creemos en el talento de casa y tenemos un equipo para ti.",
+      punts: ["ADN de cantera", "Competición para todos"],
+      cta: "Ver los equipos",
+    },
+    inscripcio: {
+      titol: "¿Quieres jugar con nosotros?",
+      text: "Inscríbete en el AEB La Palma: elige tu equipo, descarga la documentación y forma parte de la familia azul y amarilla.",
+      cta: "Inscríbete",
+    },
     items: [
-      ["ADN de Cantera", "Desde la Escuela de Baloncesto hasta competir en categorías absolutas. Creemos en el talento de casa y en un camino de crecimiento formativo y humano a largo plazo."],
-      ["Entrenadores Cualificados", "Contamos con un cuerpo técnico titulado y comprometido que no solo enseña táctica y técnica, sino que contagia la pasión por el baloncesto y el respeto mutuo."],
-      ["Valores que hacen Equipo", "El esfuerzo, el compromiso, el respeto y el compañerismo son nuestras premisas innegociables. Ganamos juntos, aprendemos juntos."],
-      ["Instalaciones y Comunidad", "Entrenamos y jugamos en el Pabellón Municipal con el equipamiento idóneo y una afición que llena las gradas cada fin de semana para empujar a nuestros equipos."],
-      ["Competición para Todos", "Tengas la edad que tengas o tu nivel actual, tenemos un espacio pensado para ti: desde encuentros lúdicos de iniciación hasta ligas federadas exigentes."],
-      ["Más allá de los 40 Minutos", "Organizamos campus de verano, torneos especiales, eventos sociales y actividades que hacen que el club lata durante todo el año, más allá de los partidos oficiales."],
+      ["Entrenadores Cualificados", "Un cuerpo técnico titulado y comprometido que contagia la pasión por el baloncesto y el respeto mutuo."],
+      ["Valores que hacen Equipo", "Esfuerzo, compromiso, respeto y compañerismo. Ganamos juntos, aprendemos juntos."],
+      ["Instalaciones y Comunidad", "Jugamos en el Pabellón Municipal con una afición que llena las gradas cada fin de semana."],
+      ["Más allá de los 40 Minutos", "Campus de verano, torneos y actividades que hacen que el club lata todo el año."],
     ],
   },
   en: {
     titol: ["WHY IS OUR CLUB ", "YOUR PLACE", "?"],
     intro: "At AEB La Palma we see basketball as a tool for growth. We offer a healthy, competitive and committed environment where you can grow as an athlete and as a person.",
-    anarA: (t) => `Go to ${t}`,
+    equips: {
+      titol: "Meet our teams",
+      text: "From the Basketball School to senior level, for every age and ability: we believe in homegrown talent and we have a team for you.",
+      punts: ["Homegrown DNA", "Competition for everyone"],
+      cta: "See the teams",
+    },
+    inscripcio: {
+      titol: "Want to play with us?",
+      text: "Join AEB La Palma: choose your team, download the forms and become part of the blue-and-yellow family.",
+      cta: "Sign up",
+    },
     items: [
-      ["Homegrown DNA", "From the Basketball School to competing in senior categories. We believe in local talent and in a long-term path of personal and sporting growth."],
-      ["Qualified Coaches", "Our qualified, committed coaching staff teaches more than tactics and technique: they pass on a passion for basketball and mutual respect."],
-      ["Values that Build a Team", "Effort, commitment, respect and team spirit are non-negotiable for us. We win together, we learn together."],
-      ["Facilities and Community", "We train and play at the Municipal Sports Hall with the right equipment and fans who fill the stands every weekend to cheer our teams on."],
-      ["Competition for Everyone", "Whatever your age or current level, there is a place for you: from fun beginner meetups to demanding federated leagues."],
-      ["Beyond the 40 Minutes", "We organise summer camps, special tournaments, social events and activities that keep the club alive all year round, beyond official games."],
+      ["Qualified Coaches", "Qualified, committed coaches who pass on a passion for basketball and mutual respect."],
+      ["Values that Build a Team", "Effort, commitment, respect and team spirit. We win together, we learn together."],
+      ["Facilities and Community", "We play at the Municipal Sports Hall, with fans who fill the stands every weekend."],
+      ["Beyond the 40 Minutes", "Summer camps, tournaments and activities that keep the club alive all year round."],
     ],
   },
 }[idioma];
 
-const icones = ["uil:basketball", "uil:thumbs-up", "uil:fire", "uil:building", "uil:statistics", "uil:bolt"];
-const enllacos = ["/equips", undefined, undefined, undefined, "/equips", "/esdeveniments"];
-const features = T.items.map(([title, description], i) => ({ title, description, icon: icones[i], link: enllacos[i] }));
+// Els quatre botons petits, en aquest ordre
+const petits = [
+  { icon: "uil:thumbs-up", link: "/contact/qui-som" },
+  { icon: "uil:fire", link: "/galeria/club" },
+  { icon: "uil:building", link: "/galeria/instalacions" },
+  { icon: "uil:bolt", link: "/esdeveniments" },
+].map((b, i) => ({ ...b, title: T.items[i][0], description: T.items[i][1] }));
 ---
 
 {/* 🌟 CONTENIDOR PRINCIPAL FOSC I DINÀMIC */}
-<section class="relative bg-slate-950 rounded-none py-16 px-8 md:px-12 my-20 border border-slate-900 overflow-hidden shadow-2xl">
-  
+<section class="relative bg-slate-950 rounded-none py-16 px-6 md:px-12 my-20 border border-slate-900 overflow-hidden shadow-2xl">
+
   {/* 🎨 LLUMS DE FONS DE COLOR (Efecte "Glow" molt subtil per donar vida) */}
   <div class="absolute -top-40 -right-40 w-96 h-96 bg-azulElectrico/10 rounded-full blur-[120px] pointer-events-none"></div>
   <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-amarilloClub/5 rounded-full blur-[120px] pointer-events-none"></div>
 
   {/* Contingut posicionat per sobre de les llums */}
   <div class="relative z-10">
-    
+
     {/* Capçalera de la secció adaptada per a fons fosc */}
     <div class="max-w-2xl">
       <h2 class="text-4xl lg:text-5xl font-black lg:tracking-tight uppercase text-white">
@@ -76,47 +108,263 @@ const features = T.items.map(([title, description], i) => ({ title, description,
       </p>
     </div>
 
-    {/* Grelha de característiques */}
-    <div class="grid sm:grid-cols-2 md:grid-cols-3 mt-16 gap-x-12 gap-y-16">
-      {
-        features.map((item) => {
-          // Si la targeta no porta a cap pàgina, es pinta com a text (sense enllaç ni fletxa)
-          const Enllac = item.link ? "a" : "span";
-          return (
-          <div class:list={["flex gap-4 items-start group", estaBloquejat(item.link) && "bloquejat"]}>
-            
-            {/* 🌟 Icona optimitzada per a fons fosc (reacciona al fer hover a tot el bloc) */}
-            <Enllac 
-              href={estaBloquejat(item.link) ? undefined : ruta(idioma, item.link)} 
-              class="mt-1 bg-slate-900/90 rounded-full w-11 h-11 flex items-center justify-center shrink-0 shadow-inner border border-slate-800/80 transition-all duration-300 group-hover:bg-azulElectrico group-hover:border-azulElectrico group-hover:scale-110"
-              aria-label={item.link ? T.anarA(item.title) : undefined}
-              aria-hidden={item.link ? undefined : "true"}
-            >
-              <Icon class="text-amarilloClub w-5 h-5 transition-colors duration-200 group-hover:text-white" name={item.icon} />
-            </Enllac>
-            
-            <div>
-              {/* Títol en blanc amb hover groc/blau */}
-              <h3 class="font-bold text-white text-lg uppercase tracking-tight">
-                <Enllac 
-                  href={estaBloquejat(item.link) ? undefined : ruta(idioma, item.link)} 
-                  class="hover:text-amarilloClub transition-colors duration-200 inline-flex items-center gap-1 group-hover:text-amarilloClub"
-                >
-                  {item.title}
-                  {item.link && <Icon class="w-4 h-4 opacity-0 group-hover:opacity-100 translate-x-[-4px] group-hover:translate-x-0 transition-all duration-200 text-amarilloClub" name="uil:arrow-right" />}
-                </Enllac>
-              </h3>
-              
-              {/* Descripció en gris clar per a una lectura còmoda */}
-              <p class="text-slate-400 mt-2 leading-relaxed text-sm">
-                {item.description}
-              </p>
-            </div>
-          </div>
-          );
-        })
-      }
+    {/* Dos botons grans */}
+    <div class="grid md:grid-cols-2 gap-4 mt-14">
+      <a href={ruta(idioma, "/equips")} class="gran gran-blau">
+        <span class="gran-icona" aria-hidden="true"><Icon name="uil:basketball" class="w-7 h-7" /></span>
+        <span class="gran-titol">{T.equips.titol}</span>
+        <span class="gran-text">{T.equips.text}</span>
+        <span class="gran-punts">
+          {T.equips.punts.map((punt) => (
+            <span class="gran-punt"><Icon name="uil:check" class="w-4 h-4" aria-hidden="true" />{punt}</span>
+          ))}
+        </span>
+        <span class="gran-cta">{T.equips.cta}<Icon name="uil:arrow-right" class="w-5 h-5" aria-hidden="true" /></span>
+      </a>
+
+      <a href={ruta(idioma, "/inscripcio")} class="gran gran-groc">
+        <span class="gran-icona" aria-hidden="true"><Icon name="uil:clipboard-notes" class="w-7 h-7" /></span>
+        <span class="gran-titol">{T.inscripcio.titol}</span>
+        <span class="gran-text">{T.inscripcio.text}</span>
+        <span class="gran-cta">{T.inscripcio.cta}<Icon name="uil:arrow-right" class="w-5 h-5" aria-hidden="true" /></span>
+      </a>
     </div>
+
+    {/* Quatre botons més petits, en fila */}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+      {petits.map((item) => (
+        <a href={ruta(idioma, item.link)} class="targeta">
+          <span class="targeta-icona" aria-hidden="true">
+            <Icon class="w-5 h-5" name={item.icon} />
+          </span>
+          <span class="targeta-titol">
+            {item.title}
+            <Icon class="targeta-fletxa w-4 h-4" name="uil:arrow-right" aria-hidden="true" />
+          </span>
+          <span class="targeta-text">{item.description}</span>
+        </a>
+      ))}
+    </div>
+
+    {/* Les xifres del club, al final de la mateixa caixa */}
+    <XifresClub encastat />
 
   </div>
 </section>
+
+<style>
+  /* ── Botons grans ───────────────────────────────────────────── */
+  .gran {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.875rem;
+    height: 100%;
+    padding: 1.75rem;
+    background: color-mix(in srgb, var(--color-slate-900) 70%, transparent);
+    border: 1px solid var(--color-slate-800);
+    transition: background-color 200ms ease, border-color 200ms ease;
+  }
+  @media (min-width: 768px) {
+    .gran { min-height: 19rem; padding: 2.25rem; }
+  }
+  .gran-icona {
+    width: 3.5rem;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, var(--color-slate-950) 90%, transparent);
+    border: 1px solid var(--color-slate-800);
+    color: var(--color-amarilloClub);
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+  }
+  .gran-titol {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+    line-height: 1;
+    text-transform: uppercase;
+    color: #fff;
+    transition: color 200ms ease;
+  }
+  .gran-text {
+    max-width: 32rem;
+    color: var(--color-slate-300);
+    line-height: 1.6;
+    transition: color 200ms ease;
+  }
+  .gran-punts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .gran-punt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.625rem;
+    border: 1px solid var(--color-slate-700);
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-slate-200);
+    transition: color 200ms ease, border-color 200ms ease;
+  }
+  .gran-cta {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-amarilloClub);
+    transition: color 200ms ease, gap 200ms ease;
+  }
+  .gran:hover .gran-cta,
+  .gran:focus-visible .gran-cta { gap: 0.875rem; }
+  .gran:focus-visible {
+    outline: 2px solid var(--color-amarilloClub);
+    outline-offset: 2px;
+  }
+  /* Equips: com els botons blaus del club (blau en passar el ratolí, degradat en prémer) */
+  .gran-blau:hover,
+  .gran-blau:focus-visible {
+    background: var(--color-azulElectrico);
+    border-color: var(--color-azulElectrico);
+  }
+  .gran-blau:hover :is(.gran-text, .gran-punt, .gran-cta),
+  .gran-blau:focus-visible :is(.gran-text, .gran-punt, .gran-cta) {
+    color: #fff;
+    border-color: color-mix(in srgb, #fff 40%, transparent);
+  }
+  .gran-blau:hover .gran-icona,
+  .gran-blau:focus-visible .gran-icona {
+    background: var(--degradat-club);
+    border-color: transparent;
+    color: var(--color-azulElectrico);
+  }
+  .gran-blau:active {
+    background: var(--degradat-club);
+    border-color: transparent;
+  }
+  .gran-blau:active :is(.gran-titol, .gran-text, .gran-punt, .gran-cta) {
+    color: var(--color-azulOscuro);
+    border-color: var(--color-azulOscuro);
+  }
+  /* Inscripcions: com els botons grocs del club (vora groga; degradat en passar el ratolí, taronja en prémer) */
+  .gran-groc {
+    border-color: color-mix(in srgb, var(--color-amarilloClub) 55%, transparent);
+  }
+  .gran-groc:hover,
+  .gran-groc:focus-visible {
+    background: var(--degradat-club);
+    border-color: transparent;
+  }
+  .gran-groc:hover :is(.gran-titol, .gran-text, .gran-cta),
+  .gran-groc:focus-visible :is(.gran-titol, .gran-text, .gran-cta) {
+    color: var(--color-azulElectrico);
+  }
+  .gran-groc:hover .gran-icona,
+  .gran-groc:focus-visible .gran-icona {
+    background: var(--color-azulElectrico);
+    border-color: transparent;
+    color: #fff;
+  }
+  .gran-groc:active {
+    background: var(--color-naranjaClub);
+  }
+  .gran-groc:active :is(.gran-titol, .gran-text, .gran-cta) {
+    color: var(--color-azulOscuro);
+  }
+
+  /* ── Botons petits (quatre en fila) ─────────────────────────── */
+  .targeta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    height: 100%;
+    padding: 1.25rem;
+    background: color-mix(in srgb, var(--color-slate-900) 70%, transparent);
+    border: 1px solid var(--color-slate-800);
+    transition: background-color 200ms ease, border-color 200ms ease;
+  }
+  .targeta-icona {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: color-mix(in srgb, var(--color-slate-950) 90%, transparent);
+    border: 1px solid var(--color-slate-800);
+    color: var(--color-amarilloClub);
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+  }
+  .targeta-titol {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.3;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+  }
+  .targeta-fletxa {
+    flex-shrink: 0;
+    opacity: 0;
+    translate: -4px 0;
+    transition: opacity 200ms ease, translate 200ms ease;
+  }
+  .targeta-text {
+    display: block;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--color-slate-400);
+    transition: color 200ms ease;
+  }
+  .targeta:hover,
+  .targeta:focus-visible {
+    background: var(--color-azulElectrico);
+    border-color: var(--color-azulElectrico);
+  }
+  .targeta:hover .targeta-icona,
+  .targeta:focus-visible .targeta-icona {
+    background: var(--degradat-club);
+    border-color: transparent;
+    color: var(--color-azulElectrico);
+  }
+  .targeta:hover .targeta-text,
+  .targeta:focus-visible .targeta-text {
+    color: #fff;
+  }
+  .targeta:hover .targeta-fletxa,
+  .targeta:focus-visible .targeta-fletxa {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .targeta:active {
+    background: var(--degradat-club);
+    border-color: transparent;
+  }
+  .targeta:active .targeta-titol,
+  .targeta:active .targeta-text {
+    color: var(--color-azulOscuro);
+  }
+  .targeta:active .targeta-icona {
+    background: var(--color-azulElectrico);
+    color: #fff;
+  }
+  .targeta:focus-visible {
+    outline: 2px solid var(--color-amarilloClub);
+    outline-offset: 2px;
+  }
+</style>

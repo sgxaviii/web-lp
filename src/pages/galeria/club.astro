@@ -1,0 +1,48 @@
+---
+// src/pages/galeria/club.astro
+// Galeria · Club: totes les fotos de la galeria de Sanity (fotoGaleria), amb el visor per ampliar-les
+// i descarregar-les, i a sota els àlbums complets de fotos i vídeos (abans, la pàgina Multimèdia).
+import Layout from "@/layouts/Layout.astro";
+import Container from "@/components/container.astro";
+import Gallery from "@/components/gallery.astro";
+import Albums from "@/components/albums.astro";
+import { idiomaDe } from "@/i18n";
+
+const idioma = idiomaDe(Astro);
+const T = {
+  ca: {
+    pagina: "Galeria · Club - AEB La Palma", etiqueta: "Galeria", titol: ["Moments del ", "club"],
+    text: "Equips, partits, entrenaments i activitats: el dia a dia de l'AEB La Palma en imatges. Fes clic a qualsevol foto per veure-la en gran i descarregar-la.",
+  },
+  es: {
+    pagina: "Galería · Club - AEB La Palma", etiqueta: "Galería", titol: ["Momentos del ", "club"],
+    text: "Equipos, partidos, entrenamientos y actividades: el día a día del AEB La Palma en imágenes. Haz clic en cualquier foto para verla en grande y descargarla.",
+  },
+  en: {
+    pagina: "Gallery · Club - AEB La Palma", etiqueta: "Gallery", titol: ["Club ", "moments"],
+    text: "Teams, games, practices and activities: everyday life at AEB La Palma in pictures. Click any photo to view it full size and download it.",
+  },
+}[idioma];
+---
+
+<Layout title={T.pagina}>
+  <Container>
+    <div class="mt-14 relative z-10">
+
+      <div class="text-center max-w-3xl mx-auto pt-8">
+        <span class="inline-block bg-amarilloClub text-azulOscuro uppercase tracking-wider text-xs font-black px-3 py-1">{T.etiqueta}</span>
+        <h1 class="text-5xl lg:text-6xl font-black text-slate-50 mt-4 uppercase tracking-tight leading-none">
+          {T.titol[0]}<span class="text-azulClaro">{T.titol[1]}</span>
+        </h1>
+        <p class="text-lg mt-6 text-slate-300 leading-relaxed">{T.text}</p>
+      </div>
+
+      {/* Totes les fotos, amb el visor de la galeria de l'inici */}
+      <Gallery totes senseCapcalera />
+
+      {/* Àlbums complets de fotos i vídeos (abans, la pàgina Multimèdia) */}
+      <Albums />
+
+    </div>
+  </Container>
+</Layout>

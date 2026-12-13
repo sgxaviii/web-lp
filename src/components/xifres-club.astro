@@ -1,23 +1,28 @@
 ---
 // src/components/xifres-club.astro
-// El club en xifres (abans a la pàgina Club; ara a l'inici)
+// El club en xifres (abans a la pàgina Club; ara dins de la caixa «Per què el nostre club…» de l'inici).
+// Amb `encastat` no porta caixa pròpia: es pinta com una franja dins d'una altra caixa.
 import { idiomaDe } from "@/i18n";
+const { encastat = false } = Astro.props;
 const T = {
-  ca: { seccio: "El club en xifres", equips: "Equips federats", integrants: "Integrants del club", aficio: "Única afició" },
-  es: { seccio: "El club en cifras", equips: "Equipos federados", integrants: "Miembros del club", aficio: "Única afición" },
-  en: { seccio: "The club in numbers", equips: "Federated teams", integrants: "Club members", aficio: "United fan base" },
+  ca: { seccio: "El club en xifres", equips: "Equips del club", integrants: "Integrants del club", aficio: "Única afició" },
+  es: { seccio: "El club en cifras", equips: "Equipos del club", integrants: "Miembros del club", aficio: "Única afición" },
+  en: { seccio: "The club in numbers", equips: "Club teams", integrants: "Club members", aficio: "United fan base" },
 }[idiomaDe(Astro)];
 const xifres = [
-  { valor: "8", text: T.equips, color: "text-azulClaro" }, // 8 equips inscrits a la FCBQ (temporada 2026-27)
+  { valor: "6+", text: T.equips, color: "text-azulClaro" }, // 6 equips de competició (Escola, Veterans i Més que bàsquet no compten del tot)
   { valor: "50+", text: T.integrants, color: "text-white" }, // xifra segura entre tots els equips (la FCBQ només publica les plantilles sènior: 32)
   { valor: "1", text: T.aficio, color: "text-amarilloClub" },
 ];
 ---
 
-<section aria-label={T.seccio} class="my-20 bg-slate-900/80 backdrop-blur-sm border border-slate-800/80">
+<section
+  aria-label={T.seccio}
+  class:list={encastat ? "mt-16 border-t border-slate-800/80" : "my-20 bg-slate-900/80 backdrop-blur-sm border border-slate-800/80"}
+>
   <dl class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-800/80">
     {xifres.map((x) => (
-      <div class="flex flex-col items-center justify-center text-center px-4 py-8">
+      <div class:list={["flex flex-col items-center justify-center text-center px-4", encastat ? "pt-10 pb-2" : "py-8"]}>
         <dt class="mt-3 text-xs md:text-sm font-bold uppercase tracking-wider text-slate-400">{x.text}</dt>
         <dd class:list={["order-first font-display font-black text-5xl md:text-6xl leading-none", x.color]}>{x.valor}</dd>
       </div>

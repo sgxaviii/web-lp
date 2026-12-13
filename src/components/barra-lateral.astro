@@ -16,18 +16,21 @@ const T = {
   ca: {
     inici: "Inici", equips: "Equips", esdeveniments: "Esdeveniments", inscripcions: "Inscripcions",
     botiga: "Botiga", contacte: "Contacte", patrocinadors: "Patrocinadors",
+    galeria: "Galeria", galeriaClub: "Club", instalacions: "Instal·lacions", quiSom: "Qui som?", contactaNosaltres: "Contacta amb nosaltres",
     menu: "Menú principal", seccions: "Seccions", logo: "AEB La Palma · Inici",
     mostrar: (t) => `Mostrar apartats de ${t}`, plegar: "Plegar menú", desplegar: "Desplegar menú",
   },
   es: {
     inici: "Inicio", equips: "Equipos", esdeveniments: "Eventos", inscripcions: "Inscripciones",
     botiga: "Tienda", contacte: "Contacto", patrocinadors: "Patrocinadores",
+    galeria: "Galería", galeriaClub: "Club", instalacions: "Instalaciones", quiSom: "¿Quiénes somos?", contactaNosaltres: "Contacta con nosotros",
     menu: "Menú principal", seccions: "Secciones", logo: "AEB La Palma · Inicio",
     mostrar: (t) => `Mostrar apartados de ${t}`, plegar: "Plegar menú", desplegar: "Desplegar menú",
   },
   en: {
     inici: "Home", equips: "Teams", esdeveniments: "Events", inscripcions: "Registration",
     botiga: "Shop", contacte: "Contact", patrocinadors: "Sponsors",
+    galeria: "Gallery", galeriaClub: "Club", instalacions: "Facilities", quiSom: "About us", contactaNosaltres: "Contact us",
     menu: "Main menu", seccions: "Sections", logo: "AEB La Palma · Home",
     mostrar: (t) => `Show ${t} sections`, plegar: "Collapse menu", desplegar: "Expand menu",
   },
@@ -62,9 +65,28 @@ const menuitems = [
     })),
     bloquejat: bloqueig.esdeveniments,
   },
+  {
+    title: T.galeria,
+    path: "/galeria",
+    icon: "uil:images",
+    nomesSubmenu: true, // la pestanya només obre el submenú; es navega des de les subpestanyes
+    children: [
+      { title: T.galeriaClub, path: "/galeria/club" },
+      { title: T.instalacions, path: "/galeria/instalacions" },
+    ],
+  },
   { title: T.inscripcions, path: "/inscripcio", icon: "uil:file-edit-alt" },
   { title: T.botiga, path: "/botiga", icon: "uil:shopping-bag" },
-  { title: T.contacte, path: "/contact", icon: "uil:envelope" },
+  {
+    title: T.contacte,
+    path: "/contact",
+    icon: "uil:envelope",
+    nomesSubmenu: true,
+    children: [
+      { title: T.quiSom, path: "/contact/qui-som" },
+      { title: T.contactaNosaltres, path: "/contact" },
+    ],
+  },
   { title: T.patrocinadors, path: "/patrocinadors", icon: "uil:award" },
 ];
 
@@ -117,6 +139,19 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
         return (
           <li class="bl-grup" data-obert={obert ? "" : undefined}>
             <div class="bl-fila">
+              {teFills && item.nomesSubmenu ? (
+                <button
+                  type="button"
+                  class:list={["bl-item bl-desplegable", esActiva(item.path) && "bl-actiu"]}
+                  title={item.title}
+                  aria-expanded={obert ? "true" : "false"}
+                  aria-controls={idSub}
+                >
+                  <Icon name={item.icon} class="bl-icona" />
+                  <span class="bl-text">{item.title}</span>
+                  <Icon name="uil:angle-down" class="bl-fletxa w-5 h-5" />
+                </button>
+              ) : (
               <a
                 href={ruta(idioma, item.path)}
                 data-exacta={item.path === "/" ? "" : undefined}
@@ -127,7 +162,8 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
                 <Icon name={item.icon} class="bl-icona" />
                 <span class="bl-text">{item.title}</span>
               </a>
-              {teFills && (
+              )}
+              {teFills && !item.nomesSubmenu && (
                 <button
                   type="button"
                   class="bl-desplegar"
@@ -288,14 +324,25 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     posar(guardat === "plegada" ? "plegada" : "desplegada", false);
   });
 
-  // Submenús (acordió)
-  document.querySelectorAll<HTMLButtonElement>(".bl-desplegar").forEach((boto) => {
+  // Submenús (acordió): només n'hi pot haver un d'obert; en obrir-ne un es tanquen els altres
+  function obrirSubmenu(grup: HTMLElement | null, obrir: boolean) {
+    barra?.querySelectorAll<HTMLElement>(".bl-grup").forEach((altre) => {
+      const obert = altre === grup ? obrir : false;
+      altre.toggleAttribute("data-obert", obert);
+      altre.querySelector(".bl-desplegar, .bl-desplegable")?.setAttribute("aria-expanded", String(obert));
+    });
+  }
+  document.querySelectorAll<HTMLButtonElement>(".bl-desplegar, .bl-desplegable").forEach((boto) => {
     boto.addEventListener("click", () => {
       const grup = boto.closest(".bl-grup") as HTMLElement | null;
       if (!grup) return;
-      const obert = grup.hasAttribute("data-obert");
-      grup.toggleAttribute("data-obert", !obert);
-      boto.setAttribute("aria-expanded", String(!obert));
+      // Amb la barra plegada no es veuen els submenús: la desplegem i obrim el d'aquesta secció
+      if (!estaDesplegada()) {
+        posar("desplegada");
+        obrirSubmenu(grup, true);
+        return;
+      }
+      obrirSubmenu(grup, !grup.hasAttribute("data-obert"));
     });
   });
 
@@ -323,14 +370,15 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
       if (exacta) enllac.setAttribute("aria-current", "page");
       else enllac.removeAttribute("aria-current");
     });
-    // Obrim el submenú de la secció actual (els que l'usuari ha obert es queden com estan)
-    barra?.querySelectorAll<HTMLElement>(".bl-grup").forEach((grup) => {
-      const boto = grup.querySelector(".bl-desplegar");
-      if (boto && grup.querySelector("a.bl-item.bl-actiu")) {
-        grup.setAttribute("data-obert", "");
-        boto.setAttribute("aria-expanded", "true");
-      }
+    // Les seccions sense pàgina pròpia (Galeria, Contacte) són actives si ho és una subpestanya
+    barra?.querySelectorAll<HTMLElement>(".bl-desplegable").forEach((boto) => {
+      boto.classList.toggle("bl-actiu", !!boto.closest(".bl-grup")?.querySelector("a.bl-subitem.bl-actiu"));
     });
+    // Deixem obert només el submenú de la secció actual; si no en té, es tanquen tots
+    const actual = Array.from(barra?.querySelectorAll<HTMLElement>(".bl-grup") ?? []).find(
+      (grup) => grup.querySelector(".bl-desplegar, .bl-desplegable") && grup.querySelector(".bl-item.bl-actiu")
+    );
+    obrirSubmenu(actual ?? null, true);
   }
 
   document.addEventListener("astro:after-swap", () => {
@@ -512,6 +560,42 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     background: var(--color-azulElectrico);
     color: #fff;
   }
+  /* Pestanya que només desplega (Galeria, Contacte): mateix comportament que les altres pestanyes */
+  .bl-nav button.bl-item {
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+  }
+  .bl-nav button.bl-item:hover,
+  .bl-nav button.bl-item:focus-visible {
+    background: var(--color-azulElectrico);
+    color: #fff;
+  }
+  .bl-nav button.bl-item:active {
+    background: var(--color-naranjaClub);
+    color: var(--color-azulOscuro);
+  }
+  /* Mentre el seu submenú està desplegat, la pestanya es queda groga (com la de la pàgina actual),
+     també en passar-hi el ratolí. Només amb la barra desplegada: plegada no es veu el submenú */
+  html[data-barra="desplegada"] .bl-nav .bl-grup[data-obert] button.bl-desplegable,
+  html[data-barra="desplegada"] .bl-nav .bl-grup[data-obert] button.bl-desplegable:hover,
+  html[data-barra="desplegada"] .bl-nav .bl-grup[data-obert] button.bl-desplegable:focus-visible {
+    background: var(--degradat-club);
+    color: var(--color-azulElectrico);
+  }
+  .bl-fletxa {
+    margin-left: auto;
+    flex-shrink: 0;
+    transition: transform 250ms var(--bl-corba), opacity 180ms ease 120ms;
+  }
+  .bl-grup[data-obert] .bl-fletxa {
+    transform: rotate(180deg);
+  }
+  html[data-barra="plegada"] .bl-fletxa {
+    opacity: 0;
+    transition-delay: 0ms;
+  }
+
   .bl-nav a.bl-item:active {
     background: var(--color-naranjaClub);
     color: var(--color-azulOscuro);

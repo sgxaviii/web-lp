@@ -10,8 +10,9 @@ export const onRequest = defineMiddleware((context, next) => {
   if (esIdioma(prefix)) {
     const sensePrefix = normalitzaRuta("/" + parts.slice(2).join("/"));
     if (prefix === IDIOMA_PER_DEFECTE) return context.redirect(sensePrefix + context.url.search, 301);
-    // La secció Club ja no existeix (astro.config.mjs la redirigeix a l'inici): igual amb prefix d'idioma
+    // Adreces antigues (astro.config.mjs les redirigeix sense prefix): igual amb prefix d'idioma
     if (sensePrefix === "/club" || sensePrefix.startsWith("/club/")) return context.redirect(`/${prefix}`, 301);
+    if (sensePrefix === "/multimedia") return context.redirect(`/${prefix}/galeria/club`, 301);
     context.locals.idioma = prefix;
     context.locals.ruta = sensePrefix;
     return next(sensePrefix + context.url.search);

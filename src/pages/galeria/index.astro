@@ -1,0 +1,8 @@
+---
+// src/pages/galeria/index.astro
+// La pestanya Galeria no té pàgina pròpia: porta a la subpestanya Club, en l'idioma actual.
+// (Es fa aquí i no a astro.config.mjs perquè les redireccions de la configuració perden el prefix /es/ o /en/.)
+import { idiomaDe, ruta } from "@/i18n";
+
+return Astro.redirect(ruta(idiomaDe(Astro), "/galeria/club"));
+---

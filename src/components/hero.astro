@@ -1,7 +1,6 @@
 ---
 import { Picture } from "astro:assets";
-import { Icon } from "astro-icon/components";
-import { idiomaDe, ruta } from "@/i18n";
+import { idiomaDe } from "@/i18n";
 
 const idioma = idiomaDe(Astro);
 // midaTitol: mida del títol en % de l'amplada de la columna (cqw), perquè la paraula ocupi tota
@@ -12,21 +11,21 @@ const T = {
     subtitol: "Web oficial de l'Associació Esportiva de Basquetbol de La Palma de Cervelló",
     text: "A l'AEB La Palma vivim el bàsquet des de la base fins al sènior. Formem esportistes, compartim valors i competim amb el cor a cada partit.",
     crida: ["Uneix-te al ", "blau", "-i-", "groc", "!"],
-    equips: "Equips del club", inscripcions: "Inscripcions", escut: "Escut oficial AEB La Palma",
+    escut: "Escut oficial AEB La Palma",
   },
   es: {
     titol: "¡Bienvenidos!", midaTitol: 17.2,
     subtitol: "Web oficial de la Associació Esportiva de Basquetbol de La Palma de Cervelló",
     text: "En el AEB La Palma vivimos el baloncesto desde la base hasta el sénior. Formamos deportistas, compartimos valores y competimos con el corazón en cada partido.",
     crida: ["¡Únete al ", "azul", " y ", "amarillo", "!"],
-    equips: "Equipos del club", inscripcions: "Inscripciones", escut: "Escudo oficial AEB La Palma",
+    escut: "Escudo oficial AEB La Palma",
   },
   en: {
     titol: "Welcome!", midaTitol: 24.3,
     subtitol: "Official website of the Associació Esportiva de Basquetbol de La Palma de Cervelló",
     text: "At AEB La Palma we live basketball from grassroots to senior level. We develop players, share values and compete with heart in every game.",
     crida: ["Join the ", "blue", "-and-", "yellow", "!"],
-    equips: "Club teams", inscripcions: "Registration", escut: "AEB La Palma official crest",
+    escut: "AEB La Palma official crest",
   },
 }[idioma];
 ---
@@ -64,27 +63,6 @@ const T = {
       {T.text} {T.crida[0]}<span class="text-azulClaro font-extrabold">{T.crida[1]}</span>{T.crida[2]}<span class="text-amarilloClub font-extrabold">{T.crida[3]}</span>{T.crida[4]}
     </p>
 
-    {/* ⚡ BOTONS ACCENTUATS I OPTIMITZATS */}
-    <div class="mt-8 flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-      
-      {/* 🔵 BOTÓ PRINCIPAL */}
-      <a
-        href={ruta(idioma, "/equips")}
-        class="boto boto-blau flex gap-2.5 items-center justify-center bg-azulElectrico hover:bg-azulOscuro text-white font-black px-8 lg:px-6 xl:px-8 py-3.5 rounded-xl border-2 border-azulClaro/60 hover:border-azulClaro text-sm tracking-wide uppercase w-full sm:w-auto whitespace-nowrap transition-colors duration-200 ease-in-out"
-      >
-        <Icon class="text-white w-5 h-5" name="uil:basketball" />
-        {T.equips}
-      </a>
-      
-      {/* 🟡 BOTÓ SECUNDARI */}
-      <a
-        href={ruta(idioma, "/inscripcio")}
-        class="boto boto-groc flex gap-2.5 items-center justify-center border-2 border-amarilloClub bg-amarilloClub/5 hover:bg-amarilloClub text-amarilloClub hover:text-azulElectrico font-black px-8 lg:px-6 xl:px-8 py-3.5 rounded-xl text-sm tracking-wide uppercase w-full sm:w-auto whitespace-nowrap transition-colors duration-200 ease-in-out"
-      >
-        <Icon class="w-4 h-4" name="uil:clipboard-notes" />
-        {T.inscripcions}
-      </a>
-    </div>
   </div>
 
 </main>

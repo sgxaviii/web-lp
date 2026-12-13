@@ -1,0 +1,103 @@
+---
+// src/components/albums.astro
+// Àlbums de fotos i vídeos del club (documents «album» de Sanity, enllaçats a Amazon Photos).
+// Abans era la pàgina Multimèdia; ara és una secció de Galeria › Club.
+// El títol, la data, la categoria i la descripció de cada àlbum venen de Sanity, en català.
+import { Icon } from "astro-icon/components";
+import { sanityClient } from "sanity:client";
+import { idiomaDe } from "@/i18n";
+
+const T = {
+  ca: { etiqueta: "Àlbums", titol: ["Fotos i vídeos ", "complets"], text: "Accedeix a totes les nostres carpetes compartides d'Amazon Photos: memòria gràfica dels partits, presentacions, tornejos i activitats del club.", veure: "Veure àlbum", buit: "Aviat hi trobaràs els àlbums del club." },
+  es: { etiqueta: "Álbumes", titol: ["Fotos y vídeos ", "completos"], text: "Accede a todas nuestras carpetas compartidas de Amazon Photos: memoria gráfica de los partidos, presentaciones, torneos y actividades del club.", veure: "Ver álbum", buit: "Pronto encontrarás aquí los álbumes del club." },
+  en: { etiqueta: "Albums", titol: ["Full photo and ", "video albums"], text: "Browse all our shared Amazon Photos folders: a visual record of the club's games, presentations, tournaments and activities.", veure: "View album", buit: "The club's albums will be here soon." },
+}[idiomaDe(Astro)];
+
+let albums = [];
+try {
+  albums = await sanityClient.fetch(`*[_type == "album"] | order(_createdAt desc) {
+    _id,
+    titol,
+    descripcio,
+    data_esdeveniment,
+    categoria,
+    tipus,
+    enllac_amazon,
+    "imatge_portada": imatge_portada.asset->url,
+    color_tema
+  }`);
+} catch (error) {
+  console.error("Error carregant els àlbums de Sanity:", error);
+}
+
+// Colors de cada àlbum segons el camp color_tema de Sanity
+const colorMap = {
+  blau: { border: "hover:border-azulElectrico/40", gradient: "from-azulElectrico/20", text: "text-azulClaro", bgHover: "group-hover:bg-azulElectrico", borderHover: "group-hover:border-azulElectrico", badge: "bg-azulElectrico/10 text-azulClaro border-azulElectrico/20" },
+  groc: { border: "hover:border-amarilloClub/45", gradient: "from-amarilloClub/18", text: "text-amarilloClub", bgHover: "group-hover:bg-amarilloClub", borderHover: "group-hover:border-amarilloClub", badge: "bg-amarilloClub/10 text-amarilloClub border-amarilloClub/20" },
+  turquesa: { border: "hover:border-teal-500/45", gradient: "from-teal-500/15", text: "text-teal-500", bgHover: "group-hover:bg-teal-500", borderHover: "group-hover:border-teal-500", badge: "bg-teal-500/10 text-teal-400 border-teal-500/20" },
+};
+const fallbackImage = "https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=600&auto=format&fit=crop";
+---
+
+<section id="albums" class="mb-20 scroll-mt-24">
+  <div class="text-center max-w-2xl mx-auto mb-10">
+    <span class="inline-block bg-slate-950/95 border border-slate-800 text-amarilloClub uppercase tracking-wider text-xs font-black px-4 py-1.5">{T.etiqueta}</span>
+    <h2 class="text-3xl lg:text-4xl font-black text-white mt-4 uppercase tracking-tight">
+      {T.titol[0]}<span class="text-azulClaro">{T.titol[1]}</span>
+    </h2>
+    <p class="text-slate-300 mt-3 leading-relaxed">{T.text}</p>
+  </div>
+
+  {albums.length > 0 ? (
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+      {albums.map((album) => {
+        const styles = colorMap[album.color_tema] || colorMap.blau;
+        return (
+          <a
+            href={album.enllac_amazon}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={`group relative flex flex-col justify-between bg-slate-950/80 backdrop-blur-md border border-slate-800/80 overflow-hidden transition-all duration-500 min-h-[420px] ${styles.border}`}
+          >
+            <div class={`absolute inset-0 bg-gradient-to-br ${styles.gradient} via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
+
+            <div>
+              <div class="relative h-48 w-full overflow-hidden border-b border-slate-800/80">
+                <img src={album.imatge_portada || fallbackImage} alt={album.titol} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
+                {album.categoria && (
+                  <span class="absolute top-4 left-4 text-xs font-black uppercase tracking-wider bg-slate-950/95 border border-slate-800 text-white px-3 py-1 backdrop-blur-sm">{album.categoria}</span>
+                )}
+                <div class={`absolute top-4 right-4 w-9 h-9 border flex items-center justify-center backdrop-blur-sm ${styles.badge}`}>
+                  {album.tipus === "fotos" && <Icon class="w-5 h-5" name="uil:camera" />}
+                  {album.tipus === "videos" && <Icon class="w-5 h-5" name="uil:video" />}
+                  {album.tipus === "mix" && <Icon class="w-5 h-5" name="uil:scenery" />}
+                </div>
+              </div>
+
+              <div class="p-6 relative z-10">
+                {album.data_esdeveniment && (
+                  <span class="text-xs font-bold text-slate-400 uppercase tracking-widest block">{album.data_esdeveniment}</span>
+                )}
+                <h3 class="text-xl font-black text-white uppercase tracking-tight mt-2 line-clamp-1">{album.titol}</h3>
+                {album.descripcio && <p class="text-slate-300 mt-3 leading-relaxed text-sm line-clamp-3">{album.descripcio}</p>}
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between relative z-10">
+              <div class="flex items-center gap-2 text-white font-bold text-sm tracking-wider uppercase">
+                <span>{T.veure}</span>
+                <Icon class="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform duration-300" name="uil:external-link-alt" />
+              </div>
+              <div class={`w-10 h-10 bg-slate-950 border border-slate-800/80 flex items-center justify-center shadow-inner ${styles.text} ${styles.bgHover} ${styles.borderHover} group-hover:text-white transition-all duration-300`}>
+                <Icon class="w-5 h-5" name="uil:image-v" />
+              </div>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  ) : (
+    <p class="text-center text-slate-400 text-sm">{T.buit}</p>
+  )}
+</section>

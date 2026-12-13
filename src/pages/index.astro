@@ -3,14 +3,12 @@
 import Container from "../components/container.astro";
 import Cta from "../components/cta.astro";
 import Features from "../components/features.astro";
-import XifresClub from "../components/xifres-club.astro";
 import Hero from "../components/hero.astro";
 import Logos from "../components/logos.astro";
 import Layout from "../layouts/Layout.astro";
 import { sanityClient } from "sanity:client";
 
 // 🌟 Importacions de components
-import PatrocinadorsLogos from "../components/patrocinadors.astro";
 import Gallery from "../components/gallery.astro"; 
 import AvisosUrgents from "../components/AvisosUrgents.astro"; // 👈 AFEGEIX AIXÒ AQUÍ
 import { idiomaDe } from "@/i18n";
@@ -20,9 +18,6 @@ const titolPagina = {
   es: "AEB La Palma - Más que un club, una familia",
   en: "AEB La Palma - More than a club, a family",
 }[idiomaDe(Astro)];
-
-// 🌟 Petició de patrocinadors
-const patrocinadors = await sanityClient.fetch(`*[_type == "patrocinador"]{ nom, logo, link }`);
 
 // 🏀 Petició de la imatge de fons a Sanity
 const configuracioWeb = await sanityClient.fetch(`
@@ -42,18 +37,15 @@ const fonsDePantalla = configuracioWeb?.imatge_fons || "https://images.unsplash.
 
   <Container>
     <Hero />
+    {/* Per què el nostre club… (inclou les xifres del club) */}
     <Features />
-    <XifresClub />
     
     {/* La teva nova finestra al club des de la Base de Dades */}
     <Gallery />
     
     <Cta />
+
+    {/* A baix de tot, les xarxes socials */}
     <Logos />
-    
-    {/* Renderitzat condicional dels patrocinadors */}
-    {patrocinadors && patrocinadors.length > 0 && (
-      <PatrocinadorsLogos patrocinadors={patrocinadors} />
-    )}
   </Container>
 </Layout>

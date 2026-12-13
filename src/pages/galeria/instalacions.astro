@@ -1,0 +1,76 @@
+---
+// src/pages/galeria/instalacions.astro
+// Galeria · Instal·lacions: el poliesportiu on el club entrena i juga com a local (dades de la FCBQ).
+// Encara no hi ha fotos de les instal·lacions a Sanity: quan n'hi hagi, s'hi poden afegir aquí.
+import Layout from "@/layouts/Layout.astro";
+import Container from "@/components/container.astro";
+import { Icon } from "astro-icon/components";
+import { idiomaDe } from "@/i18n";
+
+const ADRECA = "Carrer del Canigó, 9, 08756 La Palma de Cervelló";
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADRECA)}`;
+
+const T = {
+  ca: {
+    pagina: "Galeria · Instal·lacions - AEB La Palma", etiqueta: "Galeria", titol: ["Les nostres ", "instal·lacions"],
+    text: "Entrenem i juguem al Poliesportiu Municipal de La Palma de Cervelló: la pista on tots els equips del club fan de locals i on l'afició omple les grades cada cap de setmana.",
+    nom: "Poliesportiu Municipal de La Palma de Cervelló", adreca: "Adreça", arribar: "Com arribar",
+    fotos: ["Fotos de les instal·lacions", "Aviat hi penjarem fotos del poliesportiu."],
+  },
+  es: {
+    pagina: "Galería · Instalaciones - AEB La Palma", etiqueta: "Galería", titol: ["Nuestras ", "instalaciones"],
+    text: "Entrenamos y jugamos en el Polideportivo Municipal de La Palma de Cervelló: la pista donde todos los equipos del club juegan como locales y donde la afición llena las gradas cada fin de semana.",
+    nom: "Polideportivo Municipal de La Palma de Cervelló", adreca: "Dirección", arribar: "Cómo llegar",
+    fotos: ["Fotos de las instalaciones", "Pronto subiremos fotos del polideportivo."],
+  },
+  en: {
+    pagina: "Gallery · Facilities - AEB La Palma", etiqueta: "Gallery", titol: ["Our ", "facilities"],
+    text: "We train and play at the La Palma de Cervelló Municipal Sports Hall: the court where all the club's teams play their home games and where fans fill the stands every weekend.",
+    nom: "La Palma de Cervelló Municipal Sports Hall", adreca: "Address", arribar: "Get directions",
+    fotos: ["Photos of the facilities", "We'll post photos of the sports hall soon."],
+  },
+}[idiomaDe(Astro)];
+---
+
+<Layout title={T.pagina}>
+  <Container>
+    <div class="mt-14 relative z-10">
+
+      <div class="text-center max-w-3xl mx-auto pt-8">
+        <span class="inline-block bg-amarilloClub text-azulOscuro uppercase tracking-wider text-xs font-black px-3 py-1">{T.etiqueta}</span>
+        <h1 class="text-5xl lg:text-6xl font-black text-slate-50 mt-4 uppercase tracking-tight leading-none">
+          {T.titol[0]}<span class="text-azulClaro">{T.titol[1]}</span>
+        </h1>
+        <p class="text-lg mt-6 text-slate-300 leading-relaxed">{T.text}</p>
+      </div>
+
+      {/* El poliesportiu */}
+      <section class="mt-14 max-w-4xl mx-auto bg-slate-900/80 backdrop-blur-sm border border-slate-800/80">
+        <div class="h-[3px] bg-gradient-to-r from-amarilloClub to-naranjaClub" aria-hidden="true"></div>
+        <div class="flex flex-col md:flex-row md:items-center gap-6 p-8 md:p-10">
+          <div class="bg-slate-950/80 border border-slate-800/80 w-14 h-14 flex items-center justify-center shrink-0" aria-hidden="true">
+            <Icon name="uil:building" class="w-7 h-7 text-amarilloClub" />
+          </div>
+          <div class="flex-1 min-w-0">
+            <h2 class="text-2xl md:text-3xl font-black text-white uppercase tracking-tight leading-tight">{T.nom}</h2>
+            <p class="mt-2 text-slate-300">
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-400">{T.adreca}:</span> {ADRECA}
+            </p>
+          </div>
+          <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="boto boto-blau shrink-0 w-fit px-6 py-3.5 text-xs tracking-wider">
+            <Icon name="uil:map-marker" class="w-4 h-4" />
+            {T.arribar}
+          </a>
+        </div>
+      </section>
+
+      {/* Fotos: encara no n'hi ha */}
+      <section class="mt-10 mb-16 max-w-4xl mx-auto text-center border-2 border-dashed border-slate-800 p-10">
+        <Icon name="uil:images" class="w-10 h-10 text-slate-500 mx-auto" />
+        <h2 class="mt-4 text-xl font-black text-slate-200 uppercase tracking-tight">{T.fotos[0]}</h2>
+        <p class="mt-2 text-slate-400 text-sm">{T.fotos[1]}</p>
+      </section>
+
+    </div>
+  </Container>
+</Layout>

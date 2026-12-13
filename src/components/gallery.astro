@@ -26,11 +26,15 @@ const T = {
   },
 }[idiomaDe(Astro)];
 
+// Opcions: `totes` mostra totes les fotos (a l'inici només les 5 primeres);
+// `senseCapcalera` amaga la capçalera pròpia (la pàgina Galeria ja en porta)
+const { totes = false, senseCapcalera = false } = Astro.props;
+
 // 🌟 Demanem les imatges de la galeria a Sanity
 let fotos = [];
 try {
   fotos = await sanityClient.fetch(
-    `*[_type == "fotoGaleria"] | order(ordre asc, _createdAt desc) [0..4] {
+    `*[_type == "fotoGaleria"] | order(ordre asc, _createdAt desc) ${totes ? "" : "[0..4]"} {
       titol,
       "url": imatge.asset->url,
       peuDeFoto
@@ -82,17 +86,19 @@ const galeria = fotos.length > 0 ? fotos : fotosFallback;
   <div class="relative z-10">
     
     {/* Capçalera del visor en blanc i gris clar */}
-    <div class="max-w-3xl mx-auto text-center mb-12">
-      <span class="inline-block bg-slate-900 border border-slate-800 text-azulClaro uppercase tracking-wider text-xs font-black px-4 py-1.5 rounded-none shadow-inner">
-        {T.etiqueta}
-      </span>
-      <h2 class="text-4xl lg:text-5xl font-black text-white mt-4 uppercase tracking-tight">
-        {T.titol[0]}<span class="text-azulClaro">{T.titol[1]}</span>
-      </h2>
-      <p class="text-lg mt-4 text-slate-400 leading-relaxed">
-        {T.text}
-      </p>
-    </div>
+    {!senseCapcalera && (
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <span class="inline-block bg-slate-900 border border-slate-800 text-azulClaro uppercase tracking-wider text-xs font-black px-4 py-1.5 rounded-none shadow-inner">
+          {T.etiqueta}
+        </span>
+        <h2 class="text-4xl lg:text-5xl font-black text-white mt-4 uppercase tracking-tight">
+          {T.titol[0]}<span class="text-azulClaro">{T.titol[1]}</span>
+        </h2>
+        <p class="text-lg mt-4 text-slate-400 leading-relaxed">
+          {T.text}
+        </p>
+      </div>
+    )}
 
     {/* 🌟 MOSAIC D'IMATGES (Millorat per fons fosc) */}
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-5 auto-rows-[220px]">

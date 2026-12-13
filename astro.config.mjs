@@ -19,6 +19,8 @@ export default defineConfig({
     "/club/quisom": "/",
     "/club/equipaments": "/",
     "/club/historia": "/",
+    // Multimèdia ara és part de Galeria › Club
+    "/multimedia": "/galeria/club",
   },
   adapter: vercel(),
 
