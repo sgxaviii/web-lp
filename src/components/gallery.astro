@@ -1,8 +1,9 @@
 ---
 // src/components/gallery.astro
-// Galeria de fotos en carrusel: es llisca de dreta a esquerra, la foto del mig es veu gran i les
-// del costat es fan petites a mesura que s'allunyen. A sota hi ha els punts (un per foto) i, a
-// l'escriptori, fletxes. Tocant la foto del mig s'obre el visor per veure-la en gran i descarregar-la.
+// Galeria de fotos en carrusel: les fotos passen soles de dreta a esquerra (i també es poden lliscar),
+// la del mig es veu gran i les del costat es fan petites a mesura que s'allunyen. A sota hi ha els punts
+// (un per foto) i un botó per aturar el pas automàtic; a l'escriptori, també fletxes.
+// Les fotos no es poden obrir en gran ni descarregar des d'aquí.
 import { Icon } from "astro-icon/components";
 import { sanityClient } from "sanity:client";
 import { idiomaDe } from "@/i18n";
@@ -11,23 +12,23 @@ import { idiomaDe } from "@/i18n";
 const T = {
   ca: {
     etiqueta: "Som club, som batec", titol: ["Moments que fan ", "Família"],
-    text: "Llisca per passar d'una foto a l'altra. Toca la del mig per veure-la en gran i descarregar-la.",
-    carrusel: "Galeria de fotos", anterior: "Foto anterior", seguent: "Foto següent", foto: (i, n) => `Foto ${i} de ${n}`, ampliar: "Veure la foto en gran",
-    tancarVisor: "Tancar visor", descarregar: "Descarregar Foto", descarregant: "Descarregant...", tancar: "Tancar",
+    text: "Les fotos passen soles. Si vols, també pots lliscar-les o triar-ne una amb els punts.",
+    carrusel: "Galeria de fotos", anterior: "Foto anterior", seguent: "Foto següent", foto: (i, n) => `Foto ${i} de ${n}`,
+    aturar: "Aturar el pas de les fotos", reprendre: "Tornar a passar les fotos",
     fotos: ["Entrenament de l'infantil masculí", "Celebració a la pista", "La grada plena de gom a gom", "Equip sènior en acció", "Valors del club"],
   },
   es: {
     etiqueta: "Somos club, somos latido", titol: ["Momentos que hacen ", "Familia"],
-    text: "Desliza para pasar de una foto a otra. Toca la del centro para verla en grande y descargarla.",
-    carrusel: "Galería de fotos", anterior: "Foto anterior", seguent: "Foto siguiente", foto: (i, n) => `Foto ${i} de ${n}`, ampliar: "Ver la foto en grande",
-    tancarVisor: "Cerrar visor", descarregar: "Descargar foto", descarregant: "Descargando...", tancar: "Cerrar",
+    text: "Las fotos pasan solas. Si quieres, también puedes deslizarlas o elegir una con los puntos.",
+    carrusel: "Galería de fotos", anterior: "Foto anterior", seguent: "Foto siguiente", foto: (i, n) => `Foto ${i} de ${n}`,
+    aturar: "Detener el paso de las fotos", reprendre: "Volver a pasar las fotos",
     fotos: ["Entrenamiento del infantil masculino", "Celebración en la pista", "La grada llena a rebosar", "Equipo sénior en acción", "Valores del club"],
   },
   en: {
     etiqueta: "One club, one heartbeat", titol: ["Moments that make us ", "Family"],
-    text: "Swipe to move from one photo to the next. Tap the one in the middle to see it full size and download it.",
-    carrusel: "Photo gallery", anterior: "Previous photo", seguent: "Next photo", foto: (i, n) => `Photo ${i} of ${n}`, ampliar: "See the photo full size",
-    tancarVisor: "Close viewer", descarregar: "Download photo", descarregant: "Downloading...", tancar: "Close",
+    text: "The photos move on their own. You can also swipe them or pick one with the dots.",
+    carrusel: "Photo gallery", anterior: "Previous photo", seguent: "Next photo", foto: (i, n) => `Photo ${i} of ${n}`,
+    aturar: "Pause the slideshow", reprendre: "Play the slideshow",
     fotos: ["Under-14 boys' practice", "Celebrating on court", "A packed grandstand", "Senior team in action", "Club values"],
   },
 }[idiomaDe(Astro)];
@@ -51,17 +52,17 @@ try {
 
 // 🌟 FOTOS PER DEFECTE (si la base de dades està buida)
 const fotosFallback = [
-  "https://images.unsplash.com/photo-1544698310-74ea9d1c8258?auto=format&fit=crop&q=80&w=1200",
-  "https://images.unsplash.com/photo-1519766304817-4f37bda74a27?auto=format&fit=crop&q=80&w=1200",
-  "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&q=80&w=1200",
-  "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=1200",
-  "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&q=80&w=1200",
+  "https://images.unsplash.com/photo-1544698310-74ea9d1c8258?auto=format&fit=crop&q=80&w=1400",
+  "https://images.unsplash.com/photo-1519766304817-4f37bda74a27?auto=format&fit=crop&q=80&w=1400",
+  "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&q=80&w=1400",
+  "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=1400",
+  "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&q=80&w=1400",
 ].map((url, i) => ({ titol: T.fotos[i], url }));
 
 const galeria = fotos.length > 0 ? fotos : fotosFallback;
 
-// Al carrusel, una versió reduïda de les fotos de Sanity; al visor i a la descàrrega, l'original
-const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1200&fit=max&auto=format` : url);
+// Es fa servir una versió reduïda de les fotos de Sanity (mai l'original a mida completa)
+const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1400&fit=max&auto=format` : url);
 ---
 
 {/* 🌟 SECCIÓ DE GALERIA EN FONS FOSC */}
@@ -90,11 +91,11 @@ const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1200&fit=max
     {/* 🌟 CARRUSEL */}
     <div class="carrusel" data-carrusel role="region" aria-roledescription="carrusel" aria-label={T.carrusel}>
       <div class="carrusel-marc">
-        <div class="carrusel-pista" tabindex="0">
+        <div class="carrusel-pista" tabindex="0" aria-live="off">
           <div class="carrusel-espai" aria-hidden="true"></div>
           {galeria.map((foto, index) => (
             <div class="carrusel-diapo" role="group" aria-roledescription="diapositiva" aria-label={T.foto(index + 1, galeria.length)}>
-              <button type="button" class="carrusel-foto" data-url={foto.url} aria-label={T.ampliar}>
+              <div class="carrusel-foto">
                 <img
                   src={reduida(foto.url)}
                   alt={foto.titol || ""}
@@ -102,7 +103,7 @@ const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1200&fit=max
                   loading={index < 3 ? "eager" : "lazy"}
                   draggable="false"
                 />
-              </button>
+              </div>
             </div>
           ))}
           <div class="carrusel-espai" aria-hidden="true"></div>
@@ -120,12 +121,18 @@ const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1200&fit=max
         )}
       </div>
 
-      {/* Punts: un per foto; el de la foto del mig s'allarga i es torna groc */}
+      {/* Punts (un per foto; el de la foto del mig s'allarga i es torna groc) i botó per aturar el pas */}
       {galeria.length > 1 && (
-        <div class="carrusel-punts">
-          {galeria.map((_, index) => (
-            <button type="button" class="carrusel-punt" aria-label={T.foto(index + 1, galeria.length)} aria-current={index === 0 ? "true" : "false"}></button>
-          ))}
+        <div class="carrusel-controls">
+          <div class="carrusel-punts">
+            {galeria.map((_, index) => (
+              <button type="button" class="carrusel-punt" aria-label={T.foto(index + 1, galeria.length)} aria-current={index === 0 ? "true" : "false"}></button>
+            ))}
+          </div>
+          <button type="button" class="carrusel-pausa" aria-label={T.aturar} data-aturar={T.aturar} data-reprendre={T.reprendre}>
+            <Icon name="uil:pause" class="carrusel-icona-pausa w-5 h-5" />
+            <Icon name="uil:play" class="carrusel-icona-play w-5 h-5" />
+          </button>
         </div>
       )}
     </div>
@@ -133,56 +140,11 @@ const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1200&fit=max
   </div>
 </section>
 
-{/* =========================================
-    🌟 VISOR PER VEURE LA FOTO EN GRAN I DESCARREGAR-LA
-========================================= */}
-<div
-  id="visor-modal"
-  class="fixed inset-0 bg-slate-950/98 z-50 flex flex-col items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300 backdrop-blur-sm"
-  role="dialog"
-  aria-modal="true"
->
-  {/* Botó de Tancar (A dalt a la dreta) */}
-  <button
-    id="tancar-modal"
-    class="absolute top-6 right-6 text-white/80 hover:text-white cursor-pointer transition p-3 bg-slate-900/80 border border-white/10 rounded-full hover:bg-slate-900"
-    aria-label={T.tancarVisor}
-  >
-    <Icon class="w-6 h-6" name="uil:times" />
-  </button>
-
-  <div class="max-w-4xl max-h-[70vh] flex items-center justify-center overflow-hidden rounded-2xl border border-slate-800 shadow-2xl shadow-azulElectrico/5">
-    <img
-      id="modal-img"
-      src=""
-      alt=""
-      class="max-w-full max-h-[70vh] object-contain"
-    />
-  </div>
-
-  <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
-    <button
-      id="boto-descarregar"
-      data-descarregant={T.descarregant}
-      class="boto boto-blau inline-flex items-center justify-center gap-2 px-6 py-3"
-    >
-      <Icon class="w-5 h-5" name="uil:import" />
-      {T.descarregar}
-    </button>
-    <button
-      id="boto-tancar-secundari"
-      class="boto boto-fosc inline-flex items-center justify-center gap-2 px-6 py-3"
-    >
-      {T.tancar}
-    </button>
-  </div>
-</div>
-
 <style>
   /* Amplada de cada foto respecte a l'amplada de la galeria: la resta deixa veure les del costat */
-  .carrusel { --amplada: 70%; --separacio: 0.5rem; }
-  @media (min-width: 768px) { .carrusel { --amplada: 60%; --separacio: 1rem; } }
-  @media (min-width: 1024px) { .carrusel { --amplada: 52%; } }
+  .carrusel { --amplada: 82%; --separacio: 0px; } /* al mòbil, la separació la fa l'encongiment de les del costat */
+  @media (min-width: 768px) { .carrusel { --amplada: 70%; --separacio: 1rem; } }
+  @media (min-width: 1024px) { .carrusel { --amplada: 64%; } }
 
   .carrusel-marc { position: relative; }
 
@@ -208,31 +170,32 @@ const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1200&fit=max
     scroll-snap-align: center;
   }
 
-  /* La mida i la transparència les calcula el script segons la distància al mig */
+  /* La mida i la transparència les calcula el script segons la distància al mig.
+     Les fotos no es poden tocar, arrossegar ni desar amb el menú (ni amb pulsació llarga al mòbil). */
   .carrusel-foto {
-    display: block;
     width: 100%;
     aspect-ratio: 4 / 3;
     overflow: hidden;
     border-radius: 1rem;
     border: 1px solid var(--color-slate-800);
     background: var(--color-slate-900);
-    cursor: pointer;
     transform: scale(var(--escala, 1));
     opacity: var(--opacitat, 1);
     transition: border-color 200ms ease, box-shadow 200ms ease;
     will-change: transform;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
   }
   .carrusel-diapo.es-actiu .carrusel-foto {
     border-color: color-mix(in srgb, var(--color-amarilloClub) 45%, transparent);
     box-shadow: 0 18px 50px -20px color-mix(in srgb, var(--color-azulElectrico) 55%, transparent);
   }
-  .carrusel-foto:focus-visible { outline: 2px solid var(--color-amarilloClub); outline-offset: 3px; }
   .carrusel-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    user-select: none;
+    pointer-events: none;
     -webkit-user-drag: none;
   }
   /* Amb bloqueig.imatges actiu, el missatge «Imatges no disponibles» (el crea el Layout) omple la foto */
@@ -263,14 +226,20 @@ const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1200&fit=max
   .carrusel-seguent { right: 1.25rem; }
   @media (min-width: 768px) { .carrusel-fletxa { display: inline-flex; } }
 
-  /* Punts */
+  /* Punts i botó d'aturar */
+  .carrusel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding-inline: 2rem;
+  }
   .carrusel-punts {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.25rem;
-    margin-top: 1.5rem;
-    padding-inline: 2rem;
   }
   .carrusel-punt {
     display: inline-flex;
@@ -292,70 +261,37 @@ const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1200&fit=max
   .carrusel-punt[aria-current="true"] { width: 2rem; }
   .carrusel-punt[aria-current="true"]::before { width: 1.5rem; background: var(--color-amarilloClub); }
   .carrusel-punt:focus-visible { outline: 2px solid var(--color-amarilloClub); outline-offset: 1px; }
+
+  .carrusel-pausa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--color-slate-700);
+    color: var(--color-slate-300);
+    cursor: pointer;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+  }
+  .carrusel-pausa:hover,
+  .carrusel-pausa:focus-visible { background: var(--color-azulElectrico); border-color: var(--color-azulElectrico); color: #fff; }
+  .carrusel-pausa :global(.carrusel-icona-play) { display: none; }
+  .carrusel-pausa[aria-pressed="true"] :global(.carrusel-icona-pausa) { display: none; }
+  .carrusel-pausa[aria-pressed="true"] :global(.carrusel-icona-play) { display: block; }
 </style>
 
 <script>
-  // Amb el ClientRouter aquest script només s'executa un cop: preparem la galeria
-  // a cada càrrega de pàgina i traiem els listeners globals de la visita anterior.
+  // Amb el ClientRouter aquest script només s'executa un cop: preparem el carrusel a cada càrrega
+  // de pàgina i, en canviar de pàgina, traiem els listeners, temporitzadors i observadors anteriors.
+  const INTERVAL = 4000; // ms que es queda cada foto al mig
   let controlador: AbortController | undefined;
 
   document.addEventListener('astro:page-load', () => {
     controlador?.abort();
     controlador = new AbortController();
     const { signal } = controlador;
-
-    const modal = document.getElementById('visor-modal');
-    if (!modal) return; // aquesta pàgina no té galeria
-    const modalImg = document.getElementById('modal-img') as HTMLImageElement;
-    const botoDescarregar = document.getElementById('boto-descarregar') as HTMLButtonElement;
-    const tancarModalBoto = document.getElementById('tancar-modal');
-    const tancarModalBotoSecundari = document.getElementById('boto-tancar-secundari');
-
-    let imatgeActualUrl = '';
-    let imatgeActualNom = '';
-
-    // ---------- Visor ----------
-    function obrirVisor(url: string, alt: string) {
-      imatgeActualUrl = url;
-      imatgeActualNom = (alt || 'aeb-la-palma').toLowerCase().replace(/[^a-z0-9]/gi, '_') + '.jpg';
-      modalImg.src = url;
-      modalImg.alt = alt;
-      modal!.classList.remove('opacity-0', 'pointer-events-none');
-    }
-    function tancarModal() {
-      modal!.classList.add('opacity-0', 'pointer-events-none');
-    }
-    tancarModalBoto?.addEventListener('click', tancarModal);
-    tancarModalBotoSecundari?.addEventListener('click', tancarModal);
-    modal.addEventListener('click', (e) => { if (e.target === modal) tancarModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') tancarModal(); }, { signal });
-
-    botoDescarregar?.addEventListener('click', async () => {
-      if (!imatgeActualUrl) return;
-      const textOriginal = botoDescarregar.innerHTML;
-      botoDescarregar.innerHTML = `<span class="animate-pulse">${botoDescarregar.dataset.descarregant || 'Descarregant...'}</span>`;
-      botoDescarregar.disabled = true;
-      try {
-        const resposta = await fetch(imatgeActualUrl);
-        const blobUrl = window.URL.createObjectURL(await resposta.blob());
-        const enllacTemporal = document.createElement('a');
-        enllacTemporal.href = blobUrl;
-        enllacTemporal.download = imatgeActualNom;
-        document.body.appendChild(enllacTemporal);
-        enllacTemporal.click();
-        document.body.removeChild(enllacTemporal);
-        window.URL.revokeObjectURL(blobUrl);
-      } catch (error) {
-        console.error('Error forçant la descàrrega directa, provant mètode alternatiu:', error);
-        window.open(imatgeActualUrl, '_blank');
-      } finally {
-        botoDescarregar.innerHTML = textOriginal;
-        botoDescarregar.disabled = false;
-      }
-    });
-
-    // ---------- Carrusel ----------
-    const moviment = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    const menysMoviment = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const moviment = menysMoviment ? 'auto' : 'smooth';
 
     document.querySelectorAll<HTMLElement>('[data-carrusel]').forEach((carrusel) => {
       const pista = carrusel.querySelector<HTMLElement>('.carrusel-pista');
@@ -364,7 +300,12 @@ const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1200&fit=max
       const punts = [...carrusel.querySelectorAll<HTMLButtonElement>('.carrusel-punt')];
       const anterior = carrusel.querySelector<HTMLButtonElement>('.carrusel-anterior');
       const seguent = carrusel.querySelector<HTMLButtonElement>('.carrusel-seguent');
+      const pausa = carrusel.querySelector<HTMLButtonElement>('.carrusel-pausa');
       let actiu = -1;
+
+      // Les fotos no es poden desar amb el menú del botó dret ni arrossegar
+      pista.addEventListener('contextmenu', (e) => e.preventDefault(), { signal });
+      pista.addEventListener('dragstart', (e) => e.preventDefault(), { signal });
 
       const centre = (d: HTMLElement) => d.offsetLeft + d.offsetWidth / 2;
       const anarA = (i: number) => {
@@ -392,30 +333,63 @@ const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1200&fit=max
         if (seguent) seguent.disabled = actiu === diapos.length - 1;
       }
 
+      // ---------- Pas automàtic ----------
+      // Les fotos passen soles cada INTERVAL. S'atura amb el botó de pausa, quan el carrusel no es veu a la
+      // pantalla o quan la pestanya està amagada. Després de moure-les a mà, el comptador torna a començar.
+      // En arribar a l'última, torna a la primera. Amb «reduir moviment» activat al sistema, comença aturat.
+      let temporitzador: ReturnType<typeof setTimeout> | undefined;
+      let aturatPerUsuari = menysMoviment;
+      let visible = false;
+
+      function programa() {
+        clearTimeout(temporitzador);
+        if (diapos.length < 2 || aturatPerUsuari || !visible || document.hidden) return;
+        temporitzador = setTimeout(() => {
+          anarA(actiu >= diapos.length - 1 ? 0 : actiu + 1);
+          programa();
+        }, INTERVAL);
+      }
+      function posaPausa(aturat: boolean) {
+        aturatPerUsuari = aturat;
+        if (pausa) {
+          pausa.setAttribute('aria-pressed', String(aturat));
+          pausa.setAttribute('aria-label', (aturat ? pausa.dataset.reprendre : pausa.dataset.aturar) || '');
+        }
+        programa();
+      }
+
+      // Quan algú llisca amb el dit o el ratolí, el comptador torna a començar
+      pista.addEventListener('pointerdown', programa, { signal, passive: true });
+      pista.addEventListener('touchstart', programa, { signal, passive: true });
+      pista.addEventListener('wheel', programa, { signal, passive: true });
+      document.addEventListener('visibilitychange', programa, { signal });
+
+      const observador = new IntersectionObserver(([entrada]) => {
+        visible = entrada.isIntersecting;
+        programa();
+      }, { threshold: 0.35 });
+      observador.observe(carrusel);
+      signal.addEventListener('abort', () => { observador.disconnect(); clearTimeout(temporitzador); });
+
+      pausa?.addEventListener('click', () => posaPausa(!aturatPerUsuari), { signal });
+
+      // ---------- Navegació manual ----------
       let marc = 0;
       pista.addEventListener('scroll', () => {
         cancelAnimationFrame(marc);
         marc = requestAnimationFrame(actualitza);
-      }, { passive: true });
+      }, { passive: true, signal });
       window.addEventListener('resize', actualitza, { signal });
 
-      punts.forEach((punt, i) => punt.addEventListener('click', () => anarA(i)));
-      anterior?.addEventListener('click', () => anarA(actiu - 1));
-      seguent?.addEventListener('click', () => anarA(actiu + 1));
+      punts.forEach((punt, i) => punt.addEventListener('click', () => { anarA(i); programa(); }, { signal }));
+      anterior?.addEventListener('click', () => { anarA(actiu - 1); programa(); }, { signal });
+      seguent?.addEventListener('click', () => { anarA(actiu + 1); programa(); }, { signal });
       pista.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight') { e.preventDefault(); anarA(actiu + 1); }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); anarA(actiu - 1); }
-      });
+        if (e.key === 'ArrowRight') { e.preventDefault(); anarA(actiu + 1); programa(); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); anarA(actiu - 1); programa(); }
+      }, { signal });
 
-      // La foto del mig obre el visor; una del costat primer es porta al mig
-      diapos.forEach((diapo, i) => {
-        const boto = diapo.querySelector<HTMLButtonElement>('.carrusel-foto');
-        boto?.addEventListener('click', () => {
-          if (i !== actiu) { anarA(i); return; }
-          obrirVisor(boto.dataset.url || '', boto.querySelector('img')?.alt || '');
-        });
-      });
-
+      posaPausa(aturatPerUsuari);
       actualitza();
     });
   });
