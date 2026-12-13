@@ -5,7 +5,7 @@ import { Icon } from "astro-icon/components";
 import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/container.astro";
 import Sectionhead from "@/components/sectionhead.astro";
-import { idiomaDe } from "@/i18n";
+import { idiomaDe, ruta } from "@/i18n";
 
 const idioma = idiomaDe(Astro);
 // Textos fixos de la pàgina (els noms i categories dels equips venen de Sanity, en català).
@@ -20,7 +20,7 @@ const T = {
     p3titol: "Envia els Documents", p3text: "Envia tots els documents d'inscripció escanejats o fotografiats per correu electrònic o WhatsApp a'n Jofre.", p3nota: "Email o WhatsApp disponibles",
     opcioA: "Opció A: Via Correu Electrònic", assumpte: "Inscripció AEB La Palma", enviarMail: "Enviar Mail", opcioB: (n) => `Opció B: Via WhatsApp (${n})`, missatgeWhatsapp: "Hola! Vull enviar la documentació d'inscripció",
     interes: "Informació d'interès", asseguranca: "La inscripció de l'AEB La Palma inclou una assegurança d’accidents amb cobertura mèdica.",
-    aclariments: "Aclariments Específics per Categoria", veterans: "Veterans",
+    aclariments: "Aclariments Específics per Categoria", veterans: "Veterans", mesInfo: "Horaris i més informació",
     quotaVeterans: "<strong>Benvingut al club!</strong> La quota per participar de l’activitat 1 dia a la setmana és de <strong>15 €/mes</strong> i de <strong>25 €/mes</strong> per fer-ho dos dies. El primer mes es cobra una <strong>matrícula de 10 €</strong>.",
     quotaMqb: "<strong>Benvinguda al club!</strong> La quota per participar de l’activitat 1 dia a la setmana és de <strong>15 €/mes</strong> i de <strong>25 €/mes</strong> per fer-ho dos dies. El primer mes es cobra una <strong>matrícula de 10 €</strong>.",
     cistella: "Informació Cistella Petita", thInfo: "Info Cistella Petita", thEdat: "Edat", thDies: "Dies d'entrenament i horaris", thServeis: "Serveis",
@@ -43,7 +43,7 @@ const T = {
     p3titol: "Envía los Documentos", p3text: "Envía todos los documentos de inscripción escaneados o fotografiados por correo electrónico o WhatsApp a Jofre.", p3nota: "Email o WhatsApp disponibles",
     opcioA: "Opción A: Por Correo Electrónico", assumpte: "Inscripción AEB La Palma", enviarMail: "Enviar Mail", opcioB: (n) => `Opción B: Por WhatsApp (${n})`, missatgeWhatsapp: "¡Hola! Quiero enviar la documentación de inscripción",
     interes: "Información de interés", asseguranca: "La inscripción del AEB La Palma incluye un seguro de accidentes con cobertura médica.",
-    aclariments: "Aclaraciones Específicas por Categoría", veterans: "Veteranos",
+    aclariments: "Aclaraciones Específicas por Categoría", veterans: "Veteranos", mesInfo: "Horarios y más información",
     quotaVeterans: "<strong>¡Bienvenido al club!</strong> La cuota para participar en la actividad 1 día a la semana es de <strong>15 €/mes</strong> y de <strong>25 €/mes</strong> para hacerlo dos días. El primer mes se cobra una <strong>matrícula de 10 €</strong>.",
     quotaMqb: "<strong>¡Bienvenida al club!</strong> La cuota para participar en la actividad 1 día a la semana es de <strong>15 €/mes</strong> y de <strong>25 €/mes</strong> para hacerlo dos días. El primer mes se cobra una <strong>matrícula de 10 €</strong>.",
     cistella: "Información Cistella Petita", thInfo: "Info Cistella Petita", thEdat: "Edad", thDies: "Días de entrenamiento y horarios", thServeis: "Servicios",
@@ -66,7 +66,7 @@ const T = {
     p3titol: "Send the Documents", p3text: "Send all the registration documents, scanned or photographed, by email or WhatsApp to Jofre.", p3nota: "Email or WhatsApp available",
     opcioA: "Option A: By Email", assumpte: "AEB La Palma Registration", enviarMail: "Send Email", opcioB: (n) => `Option B: By WhatsApp (${n})`, missatgeWhatsapp: "Hi! I'd like to send the registration documents",
     interes: "Useful information", asseguranca: "AEB La Palma registration includes accident insurance with medical cover.",
-    aclariments: "Category-Specific Notes", veterans: "Veterans",
+    aclariments: "Category-Specific Notes", veterans: "Veterans", mesInfo: "Schedule and more info",
     quotaVeterans: "<strong>Welcome to the club!</strong> The fee to take part one day a week is <strong>€15/month</strong>, or <strong>€25/month</strong> for two days. A <strong>€10 enrolment fee</strong> is charged in the first month.",
     quotaMqb: "<strong>Welcome to the club!</strong> The fee to take part one day a week is <strong>€15/month</strong>, or <strong>€25/month</strong> for two days. A <strong>€10 enrolment fee</strong> is charged in the first month.",
     cistella: "Cistella Petita (mini-basketball) information", thInfo: "Cistella Petita", thEdat: "Age", thDies: "Training days and times", thServeis: "Services",
@@ -267,11 +267,13 @@ function esEquipMenors(equipo) {
               <div class="p-3.5 bg-slate-950/90 rounded-xl border border-slate-800">
                 <p class="font-bold text-white text-sm mb-1 text-amarilloClub"><Icon name="uil:basketball" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5" />{T.veterans}</p>
                 <p set:html={T.quotaVeterans} />
+                <a href={ruta(idioma, "/equips/veterans")} class="mt-2 inline-flex items-center gap-1 font-bold text-azulClaro hover:text-amarilloClub transition">{T.mesInfo}<Icon name="uil:arrow-right" class="w-4 h-4" /></a>
               </div>
               {/* Més Que Bàsquet */}
               <div class="p-3.5 bg-slate-950/90 rounded-xl border border-slate-800">
                 <p class="font-bold text-white text-sm mb-1 text-amarilloClub"><Icon name="uil:basketball" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5" />Més Que Bàsquet</p>
                 <p set:html={T.quotaMqb} />
+                <a href={ruta(idioma, "/equips/mesquebasquet")} class="mt-2 inline-flex items-center gap-1 font-bold text-azulClaro hover:text-amarilloClub transition">{T.mesInfo}<Icon name="uil:arrow-right" class="w-4 h-4" /></a>
               </div>
             </div>
           </div>

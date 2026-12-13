@@ -423,6 +423,7 @@ const esActivaItem = (item) => esActiva(item.path) || (!!item.nomesSubmenu && !!
     --bl-rail: 3.5rem;   /* amplada plegada (mòbil) */
     --bl-pad: 0.5rem;    /* marge interior lateral */
     --bl-icona: 1.25rem;
+    --bl-logo: 2.75rem;  /* mida de l'escut */
     --bl-durada: 320ms;
     --bl-corba: cubic-bezier(0.32, 0.72, 0, 1);
   }
@@ -430,6 +431,7 @@ const esActivaItem = (item) => esActiva(item.path) || (!!item.nomesSubmenu && !!
     :root {
       --bl-rail: 4.5rem;
       --bl-pad: 0.75rem;
+      --bl-logo: 3.25rem;
     }
   }
 
@@ -477,7 +479,8 @@ const esActivaItem = (item) => esActiva(item.path) || (!!item.nomesSubmenu && !!
     align-items: center;
     gap: 0.75rem;
     flex-shrink: 0;
-    padding-inline: calc((var(--bl-rail) - 2 * var(--bl-pad) - 2.5rem) / 2);
+    /* Escut centrat a la barra plegada; si és més ample que l'espai interior, s'hi menja una mica del marge */
+    margin-inline: calc((var(--bl-rail) - 2 * var(--bl-pad) - var(--bl-logo)) / 2);
     border-radius: 0;
     transition: opacity 200ms;
   }
@@ -498,15 +501,11 @@ const esActivaItem = (item) => esActiva(item.path) || (!!item.nomesSubmenu && !!
     color: var(--color-amarilloClub);
   }
   .bl-logo-img {
-    width: 2.5rem;
-    height: 2.5rem;
+    width: var(--bl-logo);
+    height: var(--bl-logo);
     flex-shrink: 0;
     object-fit: contain;
     border-radius: 0;
-  }
-  @media (max-width: 1023px) {
-    .bl-logo { padding-inline: 0.125rem; }
-    .bl-logo-img { width: 2.25rem; height: 2.25rem; }
   }
 
   /* Zones */

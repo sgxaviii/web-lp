@@ -6,7 +6,7 @@ import { Icon } from "astro-icon/components";
 import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/container.astro";
 import { idiomaDe, ruta } from "@/i18n";
-import { EQUIPS_SENSE_RESULTATS } from "@/config/equips";
+import { EQUIPS_SENSE_RESULTATS, ACTIVITATS_SENSE_PARTITS } from "@/config/equips";
 
 const idioma = idiomaDe(Astro);
 // Textos fixos de la fitxa (nom, categoria, horaris, rivals i pistes venen de Sanity, en català)
@@ -54,6 +54,7 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
 
 // Del Mini cap avall no es mostren resultats: només els pròxims partits i l'enllaç a la Federació
 const senseResultats = EQUIPS_SENSE_RESULTATS.includes(slug);
+const sensePartits = ACTIVITATS_SENSE_PARTITS.includes(slug);
 // Cada llista ensenya els 2 primers partits; la resta surt amb el botó «Veure'n més»
 const VISIBLES = 2;
 ---
@@ -164,6 +165,7 @@ const VISIBLES = 2;
         </div>
       )}
 
+      {!sensePartits && (
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16 max-sm:gap-5 max-sm:mb-8 items-start">
         
         {/* =========================================
@@ -335,6 +337,7 @@ const VISIBLES = 2;
         )}
 
       </div>
+      )}
     </div>
   </Container>
 
