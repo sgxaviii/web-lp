@@ -2,8 +2,8 @@
 // src/components/galeria-mosaic.astro
 // Galeria · Club: totes les fotos de la galeria de Sanity (fotoGaleria) en un mosaic de mides diferents,
 // dins d'un requadre de mida fixa amb scroll propi (ocupa el mateix que el carrusel que hi havia abans).
-// En passar el ratolí per sobre d'una foto s'aixeca una mica; en clicar-la s'obre el visor en gran, on es pot
-// passar a l'anterior o a la següent amb les fletxes, el teclat o lliscant. No hi ha descàrrega.
+// En passar el ratolí per sobre d'una foto s'aixeca i s'apropa; en clicar-la s'obre el visor en gran: una tira
+// de fotos que es llisca amb el dit, amb el touchpad, amb les fletxes o amb el teclat. No hi ha descàrrega.
 // (La portada continua fent servir el carrusel de gallery.astro.)
 import { Icon } from "astro-icon/components";
 import { sanityClient } from "sanity:client";
@@ -52,15 +52,8 @@ const PATRO = ["gran", "alta", "", "", "ampla", "alta", "", "ampla", "", ""];
     <ul class="mosaic-graella">
       {galeria.map((foto, index) => (
         <li class:list={["mosaic-cel", PATRO[index % PATRO.length] && `mosaic-${PATRO[index % PATRO.length]}`]}>
-          <button
-            type="button"
-            class="mosaic-tessela"
-            data-index={index}
-            data-gran={mida(foto.url, 1800)}
-            aria-label={T.obrir(index + 1)}
-          >
+          <button type="button" class="mosaic-tessela" aria-label={T.obrir(index + 1)}>
             <img src={mida(foto.url, 700)} alt={foto.titol || ""} class="mosaic-img" loading={index < 8 ? "eager" : "lazy"} draggable="false" />
-            <span class="mosaic-icona" aria-hidden="true"><Icon name="uil:expand-arrows-alt" class="w-4 h-4" /></span>
           </button>
         </li>
       ))}
@@ -71,21 +64,22 @@ const PATRO = ["gran", "alta", "", "", "ampla", "alta", "", "ampla", "", ""];
   <div class="mosaic-esvaiment" aria-hidden="true"></div>
 </section>
 
-{/* Visor en gran: fletxes, teclat (← → Esc) i lliscar. Sense descàrrega. */}
+{/* Visor en gran: una tira de fotos que es llisca (dit, touchpad, fletxes o teclat). Sense descàrrega. */}
 <dialog class="visor" aria-label={T.visor} data-visor-mosaic>
   <button type="button" class="visor-boto visor-tancar" aria-label={T.tancar}><Icon name="uil:times" class="w-7 h-7" /></button>
-  {galeria.length > 1 && (
-    <button type="button" class="visor-boto visor-fletxa visor-anterior" aria-label={T.anterior}><Icon name="uil:angle-left" class="w-8 h-8" /></button>
-  )}
-  <div class="visor-marc">
-    {galeria.length > 0 && (
-      <img class="visor-img" src={mida(galeria[0].url, 1800)} alt={galeria[0].titol || ""} loading="lazy" draggable="false" />
-    )}
+  <div class="visor-pista">
+    {galeria.map((foto) => (
+      <div class="visor-diapo">
+        <img class="visor-img" src={mida(foto.url, 1800)} alt={foto.titol || ""} loading="lazy" draggable="false" />
+      </div>
+    ))}
   </div>
   {galeria.length > 1 && (
-    <button type="button" class="visor-boto visor-fletxa visor-seguent" aria-label={T.seguent}><Icon name="uil:angle-right" class="w-8 h-8" /></button>
+    <>
+      <button type="button" class="visor-boto visor-fletxa visor-anterior" aria-label={T.anterior}><Icon name="uil:angle-left" class="w-8 h-8" /></button>
+      <button type="button" class="visor-boto visor-fletxa visor-seguent" aria-label={T.seguent}><Icon name="uil:angle-right" class="w-8 h-8" /></button>
+    </>
   )}
-  <p class="visor-comptador" aria-live="polite"></p>
 </dialog>
 
 <style>
@@ -132,7 +126,7 @@ const PATRO = ["gran", "alta", "", "", "ampla", "alta", "", "ampla", "", ""];
     border-radius: 0.75rem;
     border: 1px solid var(--color-slate-800);
     background: var(--color-slate-900);
-    cursor: zoom-in;
+    cursor: pointer;
     transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
     -webkit-touch-callout: none;
     user-select: none;
@@ -149,23 +143,7 @@ const PATRO = ["gran", "alta", "", "", "ampla", "alta", "", "ampla", "", ""];
   /* Amb bloqueig.imatges actiu, el missatge «Imatges no disponibles» (el crea el Layout) omple la foto */
   .mosaic-tessela :global(.imatge-no-disponible) { width: 100%; height: 100%; min-height: 0; }
 
-  .mosaic-icona {
-    position: absolute;
-    right: 0.5rem;
-    bottom: 0.5rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2rem;
-    height: 2rem;
-    background: var(--color-azulElectrico);
-    color: #fff;
-    opacity: 0;
-    translate: 0 0.375rem;
-    transition: opacity 250ms ease, translate 250ms ease;
-  }
-
-  /* En passar per sobre: s'aixeca, vora groga, la foto s'apropa i apareix la icona d'ampliar */
+  /* En passar per sobre: s'aixeca, vora groga i la foto s'apropa */
   .mosaic-tessela:hover,
   .mosaic-tessela:focus-visible {
     transform: translateY(-3px) scale(1.02);
@@ -175,8 +153,6 @@ const PATRO = ["gran", "alta", "", "", "ampla", "alta", "", "ampla", "", ""];
   }
   .mosaic-tessela:hover .mosaic-img,
   .mosaic-tessela:focus-visible .mosaic-img { transform: scale(1.08); filter: brightness(1.05); }
-  .mosaic-tessela:hover .mosaic-icona,
-  .mosaic-tessela:focus-visible .mosaic-icona { opacity: 1; translate: 0 0; }
   .mosaic-tessela:focus-visible { outline: 2px solid var(--color-amarilloClub); outline-offset: 2px; }
   .mosaic-tessela:active { transform: scale(0.98); }
 
@@ -200,33 +176,47 @@ const PATRO = ["gran", "alta", "", "", "ampla", "alta", "", "ampla", "", ""];
     max-width: none;
     max-height: none;
     margin: 0;
+    padding: 0;
     border: 0;
     color: inherit;
     overflow: hidden;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 4.5rem 0.75rem 3.5rem;
     background: color-mix(in srgb, var(--color-slate-950) 96%, transparent);
     backdrop-filter: blur(6px);
-    animation: visor-entra 200ms ease;
-    touch-action: pan-y;
+    animation: visor-entra 220ms ease;
   }
-  .visor[open] { display: grid; }
+  .visor[open] { display: block; }
   .visor::backdrop { background: transparent; }
-  @media (min-width: 768px) { .visor { gap: 1.25rem; padding-inline: 1.5rem; } }
   @keyframes visor-entra { from { opacity: 0; } }
 
-  .visor-marc {
-    grid-column: 2;
+  /* Tira de fotos: es llisca de manera natural (dit o touchpad) i s'ajusta a cada foto */
+  .visor-pista {
+    display: flex;
+    gap: 2rem;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain; /* que lliscar al final no faci «enrere» al navegador */
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    outline: none;
+  }
+  .visor-pista::-webkit-scrollbar { display: none; }
+  .visor-diapo {
+    flex: 0 0 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 0;
-    height: 100%;
+    padding: 4.5rem 1rem 2.5rem;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
     user-select: none;
     -webkit-touch-callout: none;
+    /* La foto que surt s'encongeix i s'esvaeix mentre entra la següent (ho calcula el script) */
+    transform: scale(var(--escala, 1));
+    opacity: var(--opacitat, 1);
   }
+  @media (min-width: 768px) { .visor-diapo { padding: 4.5rem 6rem 3rem; } }
   .visor-img {
     max-width: 100%;
     max-height: 100%;
@@ -234,16 +224,14 @@ const PATRO = ["gran", "alta", "", "", "ampla", "alta", "", "ampla", "", ""];
     border-radius: 0.75rem;
     border: 1px solid var(--color-slate-800);
     box-shadow: 0 24px 60px -20px color-mix(in srgb, var(--color-azulElectrico) 45%, transparent);
-    pointer-events: none;
     -webkit-user-drag: none;
+    -webkit-touch-callout: none;
   }
-  .visor-marc :global(.imatge-no-disponible) { width: min(100%, 48rem); aspect-ratio: 4 / 3; min-height: 0; }
-  .visor-img.entra-dreta { animation: entra-dreta 280ms ease; }
-  .visor-img.entra-esquerra { animation: entra-esquerra 280ms ease; }
-  @keyframes entra-dreta { from { opacity: 0; transform: translateX(2.5rem); } }
-  @keyframes entra-esquerra { from { opacity: 0; transform: translateX(-2.5rem); } }
+  .visor-diapo :global(.imatge-no-disponible) { width: min(100%, 48rem); aspect-ratio: 4 / 3; min-height: 0; }
 
   .visor-boto {
+    position: absolute;
+    z-index: 2;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -251,32 +239,23 @@ const PATRO = ["gran", "alta", "", "", "ampla", "alta", "", "ampla", "", ""];
     border: 1px solid var(--color-slate-700);
     color: var(--color-slate-100);
     cursor: pointer;
-    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease;
   }
-  .visor-boto:hover,
+  .visor-boto:hover:not(:disabled),
   .visor-boto:focus-visible { background: var(--color-azulElectrico); border-color: var(--color-azulElectrico); color: #fff; }
-  .visor-boto:active { background: var(--color-amarilloClub); color: var(--color-azulOscuro); }
+  .visor-boto:active:not(:disabled) { background: var(--color-amarilloClub); color: var(--color-azulOscuro); }
   .visor-boto:focus-visible { outline: 2px solid var(--color-amarilloClub); outline-offset: 2px; }
-  .visor-tancar { position: absolute; top: 1rem; right: 1rem; width: 3rem; height: 3rem; }
-  .visor-fletxa { width: 2.75rem; height: 2.75rem; }
-  @media (min-width: 768px) { .visor-fletxa { width: 3.5rem; height: 3.5rem; } }
-  .visor-anterior { grid-column: 1; }
-  .visor-seguent { grid-column: 3; }
-
-  .visor-comptador {
-    position: absolute;
-    left: 50%;
-    bottom: 1.25rem;
-    translate: -50% 0;
-    font-size: 0.8rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    color: var(--color-slate-300);
-  }
+  .visor-boto:disabled { opacity: 0; pointer-events: none; }
+  .visor-tancar { top: 1rem; right: 1rem; width: 3rem; height: 3rem; }
+  /* Fletxes als costats a partir de tauleta; al mòbil es llisca amb el dit */
+  .visor-fletxa { top: 50%; translate: 0 -50%; width: 3.5rem; height: 3.5rem; display: none; }
+  .visor-anterior { left: 1.25rem; }
+  .visor-seguent { right: 1.25rem; }
+  @media (min-width: 768px) { .visor-fletxa { display: inline-flex; } }
 
   @media (prefers-reduced-motion: reduce) {
-    .mosaic-tessela, .mosaic-img, .mosaic-icona { transition: none; }
-    .visor, .visor-img.entra-dreta, .visor-img.entra-esquerra { animation: none; }
+    .mosaic-tessela, .mosaic-img { transition: none; }
+    .visor { animation: none; }
   }
 </style>
 
@@ -292,13 +271,13 @@ const PATRO = ["gran", "alta", "", "", "ampla", "alta", "", "ampla", "", ""];
 
     const visor = document.querySelector<HTMLDialogElement>('[data-visor-mosaic]');
     if (!visor) return; // aquesta pàgina no té mosaic
+    const pista = visor.querySelector<HTMLElement>('.visor-pista')!;
+    const diapos = [...visor.querySelectorAll<HTMLElement>('.visor-diapo')];
     const tesseles = [...document.querySelectorAll<HTMLButtonElement>('.mosaic-tessela')];
-    const img = visor.querySelector<HTMLImageElement>('.visor-img');
-    if (!img) return; // no hi ha cap foto
-    const comptador = visor.querySelector<HTMLElement>('.visor-comptador')!;
     const tancar = visor.querySelector<HTMLButtonElement>('.visor-tancar')!;
     const anterior = visor.querySelector<HTMLButtonElement>('.visor-anterior');
     const seguent = visor.querySelector<HTMLButtonElement>('.visor-seguent');
+    const moviment = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     let actual = 0;
     let origen: HTMLElement | null = null;
 
@@ -308,28 +287,40 @@ const PATRO = ["gran", "alta", "", "", "ampla", "alta", "", "ampla", "", ""];
       zona?.addEventListener('dragstart', (e) => e.preventDefault(), { signal });
     }
 
-    const urlDe = (i: number) => tesseles[i]?.dataset.gran || '';
-    function mostra(i: number, direccio: 'dreta' | 'esquerra' | null) {
-      actual = (i + tesseles.length) % tesseles.length;
-      img.classList.remove('entra-dreta', 'entra-esquerra');
-      img.src = urlDe(actual);
-      img.alt = tesseles[actual].querySelector('img')?.alt || '';
-      if (direccio) { void img.offsetWidth; img.classList.add(`entra-${direccio}`); }
-      comptador.textContent = `${actual + 1} / ${tesseles.length}`;
-      // Es carreguen per endavant l'anterior i la següent perquè el pas sigui immediat
-      for (const veina of [actual - 1, actual + 1]) {
-        const j = (veina + tesseles.length) % tesseles.length;
-        if (j !== actual) new Image().src = urlDe(j);
-      }
+    const anarA = (i: number, comportament: ScrollBehavior = moviment) => {
+      const desti = Math.max(0, Math.min(diapos.length - 1, i));
+      pista.scrollTo({ left: diapos[desti].offsetLeft - pista.offsetLeft, behavior: comportament });
+    };
+
+    // Mentre es llisca: la foto que surt s'encongeix i s'esvaeix, i les fletxes s'amaguen als extrems
+    function actualitza() {
+      const amplada = pista.clientWidth || 1;
+      let mesProper = 0;
+      let minim = Infinity;
+      diapos.forEach((diapo, i) => {
+        const distancia = Math.abs(diapo.offsetLeft - pista.offsetLeft - pista.scrollLeft) / amplada;
+        const t = Math.min(distancia, 1);
+        diapo.style.setProperty('--escala', String(1 - 0.12 * t));
+        diapo.style.setProperty('--opacitat', String(1 - 0.7 * t));
+        if (distancia < minim) { minim = distancia; mesProper = i; }
+      });
+      actual = mesProper;
+      if (anterior) anterior.disabled = actual === 0;
+      if (seguent) seguent.disabled = actual === diapos.length - 1;
     }
-    const endavant = () => mostra(actual + 1, 'dreta');
-    const endarrere = () => mostra(actual - 1, 'esquerra');
+    let marc = 0;
+    pista.addEventListener('scroll', () => {
+      cancelAnimationFrame(marc);
+      marc = requestAnimationFrame(actualitza);
+    }, { passive: true, signal });
+    window.addEventListener('resize', () => { if (visor!.open) { anarA(actual, 'instant'); actualitza(); } }, { signal });
 
     function obre(i: number, desDe: HTMLElement) {
       origen = desDe;
-      mostra(i, null);
       visor!.showModal();
       document.documentElement.style.overflow = 'hidden'; // la pàgina de darrere no es mou
+      anarA(i, 'instant'); // s'obre directament a la foto clicada
+      actualitza();
       tancar.focus();
     }
     const tanca = () => { if (visor!.open) visor!.close(); };
@@ -343,28 +334,17 @@ const PATRO = ["gran", "alta", "", "", "ampla", "alta", "", "ampla", "", ""];
 
     tesseles.forEach((tessela, i) => tessela.addEventListener('click', () => obre(i, tessela), { signal }));
     tancar.addEventListener('click', tanca, { signal });
-    anterior?.addEventListener('click', endarrere, { signal });
-    seguent?.addEventListener('click', endavant, { signal });
-    // Clicar el fons fosc (fora de la foto i dels botons) tanca el visor
-    visor.addEventListener('click', (e) => {
-      if (e.target === visor || (e.target as HTMLElement).classList.contains('visor-marc')) tanca();
+    anterior?.addEventListener('click', () => anarA(actual - 1), { signal });
+    seguent?.addEventListener('click', () => anarA(actual + 1), { signal });
+    // Clicar el fons fosc (fora de la foto) tanca el visor
+    pista.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).classList.contains('visor-diapo')) tanca();
     }, { signal });
 
     // Fletxes del teclat (Esc el gestiona el mateix <dialog>)
     visor.addEventListener('keydown', (e) => {
-      if (tesseles.length < 2) return;
-      if (e.key === 'ArrowRight') { e.preventDefault(); endavant(); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); endarrere(); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); anarA(actual + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); anarA(actual - 1); }
     }, { signal });
-
-    // Lliscar amb el dit: a l'esquerra, la següent; a la dreta, l'anterior
-    let iniciX = 0, iniciY = 0;
-    visor.addEventListener('touchstart', (e) => { iniciX = e.touches[0].clientX; iniciY = e.touches[0].clientY; }, { signal, passive: true });
-    visor.addEventListener('touchend', (e) => {
-      const dx = e.changedTouches[0].clientX - iniciX;
-      const dy = e.changedTouches[0].clientY - iniciY;
-      if (tesseles.length < 2 || Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
-      if (dx < 0) endavant(); else endarrere();
-    }, { signal, passive: true });
   });
 </script>
