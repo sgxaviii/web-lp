@@ -1,10 +1,10 @@
 ---
 // src/pages/galeria/club.astro
-// Galeria · Club: totes les fotos de la galeria de Sanity (fotoGaleria), amb el visor per ampliar-les
-// i descarregar-les, i a sota els àlbums complets de fotos i vídeos (abans, la pàgina Multimèdia).
+// Galeria · Club: totes les fotos de la galeria de Sanity (fotoGaleria) en un mosaic amb scroll propi i visor
+// per veure-les en gran, i a sota els àlbums complets de fotos i vídeos (abans, la pàgina Multimèdia).
 import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/container.astro";
-import Gallery from "@/components/gallery.astro";
+import GaleriaMosaic from "@/components/galeria-mosaic.astro";
 import Albums from "@/components/albums.astro";
 import { idiomaDe } from "@/i18n";
 
@@ -37,8 +37,8 @@ const T = {
         <p class="text-lg mt-6 text-slate-300 leading-relaxed">{T.text}</p>
       </div>
 
-      {/* Totes les fotos, amb el visor de la galeria de l'inici */}
-      <Gallery totes senseCapcalera />
+      {/* Totes les fotos en mosaic, amb scroll propi i visor (la portada fa servir el carrusel) */}
+      <GaleriaMosaic />
 
       {/* Àlbums complets de fotos i vídeos (abans, la pàgina Multimèdia) */}
       <Albums />
