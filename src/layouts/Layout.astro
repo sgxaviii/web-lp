@@ -152,7 +152,7 @@ const makeTitle = title ? title + " | AEB La Palma" : T.titol;
       <>
         {/* 🚧 Imatges de contingut no disponibles: es mantenen el logo i el fons de marca */}
         <style is:global>
-          img:not([src^="/logo"]):not([src^="/fons-aeb"]):not([src^="/favicon"]):not([src^="/patrocinadors/"]):not(#modalImage):not(#modal-img) {
+          img:not([src^="/logo"]):not([src^="/fons-aeb"]):not([src^="/favicon"]):not([src^="/patrocinadors/"]):not(#modalImage):not(#modal-img):not([data-imatge-real]) {
             visibility: hidden;
           }
           .imatge-no-disponible {
@@ -176,6 +176,8 @@ const makeTitle = title ? title + " | AEB La Palma" : T.titol;
             var marca = /^\/(logo|fons-aeb|favicon|patrocinadors\/)/;
             function esMarca(img) {
               if (img.id === "modalImage" || img.id === "modal-img") return true;
+              // Fotos reals (les de la galeria de Sanity): es mostren encara que el bloqueig estigui actiu
+              if (img.hasAttribute("data-imatge-real")) return true;
               if (img.closest(".imatge-no-disponible")) return true;
               var src = img.getAttribute("src") || "";
               return marca.test(src);

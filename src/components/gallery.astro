@@ -57,6 +57,8 @@ const fotosFallback = [
 ].map((url, i) => ({ titol: T.fotos[i], url }));
 
 const galeria = fotos.length > 0 ? fotos : fotosFallback;
+// Les fotos de Sanity són reals i es mostren encara que bloqueig.imatges estigui actiu; les de mostra, no
+const reals = fotos.length > 0;
 
 // Es fa servir una versió reduïda de les fotos de Sanity (mai l'original a mida completa)
 const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1400&fit=max&auto=format` : url);
@@ -97,6 +99,7 @@ const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1400&fit=max
                   src={reduida(foto.url)}
                   alt={foto.titol || ""}
                   class="carrusel-img"
+                  data-imatge-real={reals ? "" : undefined}
                   loading={index < 3 ? "eager" : "lazy"}
                   draggable="false"
                 />
