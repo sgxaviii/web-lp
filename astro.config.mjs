@@ -12,6 +12,14 @@ export default defineConfig({
   
   // Activem el mode SSR
   output: "server",
+
+  // La secció Club es va treure (el contingut genèric és a l'inici): les adreces antigues hi porten
+  redirects: {
+    "/club": "/",
+    "/club/quisom": "/",
+    "/club/equipaments": "/",
+    "/club/historia": "/",
+  },
   adapter: vercel(),
 
   integrations: [

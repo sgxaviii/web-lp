@@ -1,6 +1,10 @@
 ---
 import { sanityClient } from "sanity:client";
 import { avisosAmagats } from "@/config/bloqueig";
+import { idiomaDe } from "@/i18n";
+
+// Etiqueta de la tira (els avisos de Sanity només existeixen en català)
+const etiqueta = { ca: "Última hora", es: "Última hora", en: "Breaking news" }[idiomaDe(Astro)];
 
 // 🏀 Demanem només els avisos que estan actius ordenats pels més recents
 // (menys els amagats temporalment des de src/config/bloqueig.ts)
@@ -42,7 +46,7 @@ if (hiHaAvisos) {
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
           <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
         </span>
-        ⚠️ ÚLTIMA HORA
+        {etiqueta}
       </div>
 
       {/* Contenidor principal de la tira (Marquee) */}
@@ -52,7 +56,7 @@ if (hiHaAvisos) {
           {/* TIRA 1: Utilitzem la llista processada 'avisosRepetits' */}
           <div class="animate-marquee flex items-center gap-6 pr-6 shrink-0">
             {avisosRepetits.map((avis) => (
-              <div class="flex items-center gap-3 bg-red-900/30 px-4 py-1 rounded-full border border-red-700/40 shadow-inner select-none">
+              <div class="flex items-center gap-3 bg-red-900/30 px-4 py-1 rounded-none border border-red-700/40 shadow-inner select-none">
                 <span class="text-amber-400 uppercase font-black tracking-wide text-xs shrink-0">
                   {avis.titol}
                 </span>
@@ -71,7 +75,7 @@ if (hiHaAvisos) {
           {/* TIRA 2: Còpia idèntica obligatòria per al bucle infinit perfecte */}
           <div class="animate-marquee flex items-center gap-6 pr-6 shrink-0" aria-hidden="true">
             {avisosRepetits.map((avis) => (
-              <div class="flex items-center gap-3 bg-red-900/30 px-4 py-1 rounded-full border border-red-700/40 shadow-inner select-none">
+              <div class="flex items-center gap-3 bg-red-900/30 px-4 py-1 rounded-none border border-red-700/40 shadow-inner select-none">
                 <span class="text-amber-400 uppercase font-black tracking-wide text-xs shrink-0">
                   {avis.titol}
                 </span>

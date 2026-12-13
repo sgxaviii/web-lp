@@ -1,5 +1,26 @@
 ---
-import Link from "./ui/link.astro";
+import Link from "./ui/link.astro";
+import { Icon } from "astro-icon/components";
+import { idiomaDe, ruta } from "@/i18n";
+
+const idioma = idiomaDe(Astro);
+const T = {
+  ca: {
+    titol: ["Vols vestir la nostra samarreta ", "la pròxima temporada?"],
+    text: "Els nostres equips ja s'estan preparant i sempre busquem nous jugadors i jugadores amb ganes de gaudir d'aquest esport. Vine a provar un entrenament completament de franc i sense cap compromís!",
+    contacte: "Contacta ara", horaris: "Veure horaris",
+  },
+  es: {
+    titol: ["¿Quieres vestir nuestra camiseta ", "la próxima temporada?"],
+    text: "Nuestros equipos ya se están preparando y siempre buscamos nuevos jugadores y jugadoras con ganas de disfrutar de este deporte. ¡Ven a probar un entrenamiento totalmente gratis y sin compromiso!",
+    contacte: "Contacta ahora", horaris: "Ver horarios",
+  },
+  en: {
+    titol: ["Want to wear our jersey ", "next season?"],
+    text: "Our teams are already getting ready and we are always looking for new players who want to enjoy this sport. Come and try a practice session, completely free and with no commitment!",
+    contacte: "Contact us now", horaris: "See schedules",
+  },
+}[idioma];
 ---
 
 <div
@@ -12,12 +33,12 @@ import Link from "./ui/link.astro";
 
   {/* Títol Principal */}
   <h2 class="text-white text-3xl md:text-5xl font-black tracking-tight uppercase max-w-3xl leading-tight">
-    Vols vestir la nostra samarreta <span class="text-amarilloClub">la pròxima temporada?</span>
+    {T.titol[0]}<span class="text-amarilloClub">{T.titol[1]}</span>
   </h2>
   
   {/* Descripció */}
   <p class="text-slate-300 mt-5 text-base md:text-lg max-w-2xl font-medium leading-relaxed">
-    Els nostres equips ja s'estan preparant i sempre busquem nous jugadors i jugadores amb ganes de gaudir d'aquest esport. Vine a provar un entrenament completament de franc i sense cap compromís!
+    {T.text}
   </p>
   
   {/* Botons d'Acció amb efectes Hover Premium */}
@@ -25,20 +46,20 @@ import Link from "./ui/link.astro";
     
     {/* 🌟 Botó Principal (Contacte): Groc club que brilla i s'eleva en fer hover */}
     <Link 
-      href="/contact" 
+      href={ruta(idioma, "/contact")} 
       style="primary" 
-      class="w-full sm:w-auto px-8 py-3.5 bg-amarilloClub hover:bg-amarilloBrillante text-slate-950 font-black uppercase tracking-wider rounded-xl shadow-lg hover:shadow-xl hover:shadow-amarilloClub/20 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 text-center text-sm"
+      class="boto boto-groc w-full sm:w-auto px-8 py-3.5 bg-amarilloClub hover:bg-amarilloBrillante text-slate-950 font-black uppercase tracking-wider rounded-xl shadow-lg hover:shadow-xl hover:shadow-amarilloClub/20 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 text-center text-sm"
     >
-      📞 Contacta ara
+      <Icon name="uil:phone" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5" />{T.contacte}
     </Link>
 
     {/* 🌟 Botó Secundari (Horaris): Estil fosc transparent amb vora que s'il·lumina en Blau Elèctric */}
     <Link 
-      href="/equips" 
+      href={ruta(idioma, "/equips")} 
       style="primary" 
-      class="w-full sm:w-auto px-8 py-3.5 bg-slate-950/40 hover:bg-azulElectrico/5 text-slate-300 hover:text-white font-bold rounded-xl border border-slate-800 hover:border-azulElectrico/50 hover:-translate-y-0.5 active:translate-y-0 hover:shadow-lg hover:shadow-azulElectrico/5 transition-all duration-300 text-center text-sm"
+      class="boto boto-fosc w-full sm:w-auto px-8 py-3.5 bg-slate-950/65 hover:bg-azulElectrico/5 text-slate-300 hover:text-white font-bold rounded-xl border border-slate-800 hover:border-azulElectrico/50 hover:-translate-y-0.5 active:translate-y-0 hover:shadow-lg hover:shadow-azulElectrico/5 transition-all duration-300 text-center text-sm"
     >
-      🏀 Veure horaris
+      <Icon name="uil:clock" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5" />{T.horaris}
     </Link>
     
   </div>

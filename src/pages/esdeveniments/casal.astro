@@ -5,6 +5,15 @@ import BloqueigPagina from "@/components/BloqueigPagina.astro";
 import { bloqueig } from "@/config/bloqueig";
 import Container from "@/components/container.astro";
 import { Icon } from "astro-icon/components";
+import { idiomaDe, ruta } from "@/i18n";
+
+const idioma = idiomaDe(Astro);
+// Textos fixos (títol, serveis, torns i tarifes venen de Sanity, en català)
+const T = {
+  ca: { etiqueta: "Estiu 2026 • Inscripcions Obertes", inscriure: "Inscriure's ara", mesInfo: "Més informació", altPortada: "Imatge promocional del Casal d'Estiu", ple: ["Un casal ple d'", "activitats"], combinem: "Combinem l'esport de la canasta amb activitats d'estiu divertides i refrescants, dirigides per monitors titulats de la casa.", planificacio: "Planificació setmanal", torns: ["Torns de l'Estiu ", "2026"], tornsText: "Podeu inscriure els vostres fills per setmanes individuals. Adaptem les activitats a les diferents franges d'edat.", tarifes: "Tarifes i Horaris", descomptes: "Descomptes disponibles:", fes: ["Fes la teva ", "Inscripció"], proces: "El procés de sol·licitud de plaça es realitza completament en línia. Omple el nostre formulari de Google de forma ràpida i còmoda des de qualsevol dispositiu.", omplir: "Omplir el Formulari de Google", ajuda: ["Un cop enviat el formulari, l'equip de coordinació es posarà en contacte amb vosaltres per confirmar la plaça.", "Per a qualsevol dubte tècnic, pots contactar trucant al ", " o escrivint a ", "."] },
+  es: { etiqueta: "Verano 2026 • Inscripciones Abiertas", inscriure: "Inscribirse ahora", mesInfo: "Más información", altPortada: "Imagen promocional del Casal de Verano", ple: ["Un casal lleno de ", "actividades"], combinem: "Combinamos el baloncesto con actividades de verano divertidas y refrescantes, dirigidas por monitores titulados del club.", planificacio: "Planificación semanal", torns: ["Turnos del Verano ", "2026"], tornsText: "Podéis inscribir a vuestros hijos por semanas sueltas. Adaptamos las actividades a las diferentes franjas de edad.", tarifes: "Tarifas y Horarios", descomptes: "Descuentos disponibles:", fes: ["Haz tu ", "Inscripción"], proces: "El proceso de solicitud de plaza se realiza completamente online. Rellena nuestro formulario de Google de forma rápida y cómoda desde cualquier dispositivo.", omplir: "Rellenar el Formulario de Google", ajuda: ["Una vez enviado el formulario, el equipo de coordinación se pondrá en contacto con vosotros para confirmar la plaza.", "Para cualquier duda técnica, puedes llamar al ", " o escribir a ", "."] },
+  en: { etiqueta: "Summer 2026 • Registration Open", inscriure: "Sign up now", mesInfo: "More information", altPortada: "Summer Camp promotional image", ple: ["A camp packed with ", "activities"], combinem: "We combine basketball with fun, refreshing summer activities led by the club's qualified instructors.", planificacio: "Weekly planning", torns: ["Summer Sessions ", "2026"], tornsText: "You can sign your children up for individual weeks. Activities are adapted to each age group.", tarifes: "Fees and Times", descomptes: "Available discounts:", fes: ["Complete your ", "Registration"], proces: "Applying for a place is done entirely online. Fill in our Google form quickly and easily from any device.", omplir: "Fill in the Google Form", ajuda: ["Once the form has been sent, the coordination team will contact you to confirm the place.", "For any technical questions, call ", " or write to ", "."] },
+}[idioma];
 
 // 🌟 Importem el client i el generador d'imatges de Sanity
 import { sanityClient } from "sanity:client";
@@ -64,7 +73,7 @@ const telefonContacte = dadesCasal?.telefonContacte || "93 000 00 00";
 ---
 
 <Layout title={`${titolHero} - ${subtitolHero}`}>
-  <BloqueigPagina actiu={bloqueig.esdeveniments} missatge="Esdeveniments encara no disponibles" />
+  <BloqueigPagina actiu={bloqueig.esdeveniments} />
   <Container>
     <div class="mt-14 relative z-10">
       
@@ -73,8 +82,8 @@ const telefonContacte = dadesCasal?.telefonContacte || "93 000 00 00";
       ========================================= */}
       <section class="grid lg:grid-cols-2 gap-8 items-center pt-8 pb-12">
         <div>
-          <span class="bg-amarilloClub text-azulOscuro uppercase tracking-wider text-xs font-black px-3 py-1 rounded-full shadow-sm">
-            Estiu 2026 • Inscripcions Obertes
+          <span class="bg-amarilloClub text-azulOscuro uppercase tracking-wider text-xs font-black px-3 py-1 rounded-none shadow-sm">
+            {T.etiqueta}
           </span>
           <h1 class="text-5xl lg:text-6xl font-black text-slate-50 mt-4 uppercase tracking-tight leading-none">
             {titolHero} <br />
@@ -87,16 +96,16 @@ const telefonContacte = dadesCasal?.telefonContacte || "93 000 00 00";
           <div class="mt-8 flex flex-col sm:flex-row gap-4">
             <a 
               href={linkInscripcio}
-              class="inline-flex items-center justify-center gap-2 bg-azulElectrico hover:bg-azulOscuro text-white font-black px-8 py-4 rounded-2xl transition duration-200 shadow-lg"
+              class="boto boto-blau inline-flex items-center justify-center gap-2 bg-azulElectrico hover:bg-azulOscuro text-white font-black px-8 py-4 rounded-2xl transition duration-200 shadow-lg"
             >
               <Icon class="w-5 h-5" name="uil:file-edit-alt" />
-              Inscriure's ara
+              {T.inscriure}
             </a>
             <a 
               href="#info" 
-              class="inline-flex items-center justify-center gap-2 border-2 border-slate-700 hover:border-amarilloClub bg-slate-900/40 text-slate-300 hover:text-amarilloClub font-bold px-8 py-4 rounded-2xl transition duration-200"
+              class="boto boto-fosc inline-flex items-center justify-center gap-2 border-2 border-slate-700 hover:border-amarilloClub bg-slate-900/65 text-slate-300 hover:text-amarilloClub font-bold px-8 py-4 rounded-2xl transition duration-200"
             >
-              Més informació
+              {T.mesInfo}
             </a>
           </div>
         </div>
@@ -106,7 +115,7 @@ const telefonContacte = dadesCasal?.telefonContacte || "93 000 00 00";
           <div class="absolute -inset-1.5 bg-gradient-to-r from-azulElectrico to-amarilloClub rounded-3xl blur opacity-30"></div>
           <img 
             src={imatgePortada} 
-            alt="Imatge promocional del Casal d'Estiu" 
+            alt={T.altPortada} 
             class="relative w-full h-[350px] md:h-[450px] object-cover rounded-3xl border border-slate-800 shadow-2xl"
           />
         </div>
@@ -120,10 +129,10 @@ const telefonContacte = dadesCasal?.telefonContacte || "93 000 00 00";
       <section id="info" class="scroll-mt-20">
         <div class="text-center max-w-2xl mx-auto">
           <h2 class="text-3xl lg:text-4xl font-black text-slate-50 uppercase">
-            Un casal ple d'<span class="text-azulClaro">activitats</span>
+            {T.ple[0]}<span class="text-azulClaro">{T.ple[1]}</span>
           </h2>
           <p class="text-slate-400 mt-3">
-            Combinem l'esport de la canasta amb activitats d'estiu divertides i refrescants, dirigides per monitors titulats de la casa.
+            {T.combinem}
           </p>
         </div>
 
@@ -134,8 +143,8 @@ const telefonContacte = dadesCasal?.telefonContacte || "93 000 00 00";
             
             return (
               <Contenidor 
-                href={servei.enllac}
-                class={`bg-slate-900/60 p-6 rounded-2xl border border-slate-800/80 shadow-sm transition duration-200 flex flex-col items-start group ${
+                href={ruta(idioma, servei.enllac)}
+                class={`bg-slate-900/80 p-6 rounded-2xl border border-slate-800/80 shadow-sm transition duration-200 flex flex-col items-start group ${
                   téEnllac ? 'hover:shadow-md hover:border-slate-700 cursor-pointer' : ''
                 }`}
               >
@@ -162,23 +171,23 @@ const telefonContacte = dadesCasal?.telefonContacte || "93 000 00 00";
       {/* =========================================
           SECCIÓ: CALENDARI I PREUS (DINÀMICS)
       ========================================= */}
-      <section class="mt-24 bg-slate-900/60 text-white p-8 md:p-12 rounded-3xl border border-slate-800 shadow-xl">
+      <section class="mt-24 bg-slate-900/80 text-white p-8 md:p-12 rounded-3xl border border-slate-800 shadow-xl">
         <div class="grid lg:grid-cols-2 gap-12 items-start">
           
           <div>
             <span class="text-amarilloClub font-black text-xs uppercase tracking-widest">
-              Planificació setmanal
+              {T.planificacio}
             </span>
             <h2 class="text-3xl lg:text-4xl font-black text-white uppercase mt-2">
-              Torns de l'Estiu <span class="text-amarilloClub">2026</span>
+              {T.torns[0]}<span class="text-amarilloClub">{T.torns[1]}</span>
             </h2>
             <p class="text-slate-300 mt-4 leading-relaxed">
-              Podeu inscriure els vostres fills per setmanes individuals. Adaptem les activitats a les diferents franges d'edat.
+              {T.tornsText}
             </p>
 
             <div class="mt-8 space-y-3">
               {torns.map((torn) => (
-                <div class="flex items-center justify-between bg-slate-950/60 px-4 py-3 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between bg-slate-950/80 px-4 py-3 rounded-xl border border-slate-800">
                   <div>
                     <p class="font-bold text-white text-sm md:text-base">{torn.setmana}</p>
                     <p class="text-xs text-slate-400">{torn.dates}</p>
@@ -195,9 +204,9 @@ const telefonContacte = dadesCasal?.telefonContacte || "93 000 00 00";
           </div>
 
           {/* Tarifes i descomptes dinàmics */}
-          <div class="bg-slate-950/80 p-6 md:p-8 rounded-2xl border border-slate-800 shadow-inner">
+          <div class="bg-slate-950/90 p-6 md:p-8 rounded-2xl border border-slate-800 shadow-inner">
             <h3 class="text-2xl font-black text-amarilloClub uppercase mb-4">
-              Tarifes i Horaris
+              {T.tarifes}
             </h3>
             
             <div class="space-y-4 text-slate-300 text-sm md:text-base">
@@ -210,8 +219,8 @@ const telefonContacte = dadesCasal?.telefonContacte || "93 000 00 00";
             </div>
 
             {descomptes.length > 0 && (
-              <div class="mt-6 bg-slate-900/50 p-4 rounded-xl border border-slate-800">
-                <h4 class="font-bold text-white text-sm mb-1">🎁 Descomptes disponibles:</h4>
+              <div class="mt-6 bg-slate-900/75 p-4 rounded-xl border border-slate-800">
+                <h4 class="font-bold text-white text-sm mb-1"><Icon name="uil:gift" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5 text-amarilloClub" />{T.descomptes}</h4>
                 <ul class="text-xs text-slate-400 list-disc list-inside space-y-1">
                   {descomptes.map((descompte) => (
                     <li>{descompte}</li>
@@ -227,9 +236,9 @@ const telefonContacte = dadesCasal?.telefonContacte || "93 000 00 00";
       {/* =========================================
           SECCIÓ: INSCRIPCIONS (FORMULARI ÚNIC)
       ========================================= */}
-      <section id="inscripcio" class="mt-24 bg-slate-900/60 text-white p-8 md:p-12 rounded-3xl border border-slate-800 shadow-xl">
+      <section id="inscripcio" class="mt-24 bg-slate-900/80 text-white p-8 md:p-12 rounded-3xl border border-slate-800 shadow-xl">
         {/* 🔴 CORREGIT: Ara utilitza la mateixa estructura de targeta que "Tarifes i Horaris" */}
-        <div class="bg-slate-950/80 border border-slate-800 p-8 md:p-12 rounded-2xl shadow-inner text-center">
+        <div class="bg-slate-950/90 border border-slate-800 p-8 md:p-12 rounded-2xl shadow-inner text-center">
           
           {/* Icona adaptada al mode fosc */}
           <div class="bg-azulElectrico/15 text-azulClaro w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-6 border border-azulElectrico/20">
@@ -238,10 +247,10 @@ const telefonContacte = dadesCasal?.telefonContacte || "93 000 00 00";
           
           {/* Títols d'alt contrast */}
           <h2 class="text-3xl lg:text-4xl font-black text-white uppercase">
-            Fes la teva <span class="text-amarilloClub">Inscripció</span>
+            {T.fes[0]}<span class="text-amarilloClub">{T.fes[1]}</span>
           </h2>
           <p class="text-slate-300 mt-4 max-w-xl mx-auto leading-relaxed text-sm md:text-base">
-            El procés de sol·licitud de plaça es realitza completament en línia. Omple el nostre formulari de Google de forma ràpida i còmoda des de qualsevol dispositiu.
+            {T.proces}
           </p>
 
           <div class="mt-8 flex justify-center">
@@ -249,17 +258,17 @@ const telefonContacte = dadesCasal?.telefonContacte || "93 000 00 00";
               href={linkInscripcio} 
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-3 bg-azulElectrico hover:bg-azulOscuro text-white font-black px-10 py-5 rounded-2xl transition duration-200 shadow-lg hover:shadow-azulElectrico/25"
+              class="boto boto-blau inline-flex items-center justify-center gap-3 bg-azulElectrico hover:bg-azulOscuro text-white font-black px-10 py-5 rounded-2xl transition duration-200 shadow-lg hover:shadow-azulElectrico/25"
             >
               <Icon class="w-6 h-6" name="uil:external-link-alt" />
-              Omplir el Formulari de Google
+              {T.omplir}
             </a>
           </div>
 
           {/* Text d'ajuda amb contrast òptic excel·lent */}
           <p class="text-xs text-slate-400 mt-8 leading-relaxed">
-            Un cop enviat el formulari, l'equip de coordinació es posarà en contacte amb vosaltres per confirmar la plaça. <br class="hidden sm:inline" />
-            Per a qualsevol dubte tècnic, pots contactar trucant al <span class="font-bold text-white">{telefonContacte}</span> o escrivint a <span class="font-bold text-white">{emailContacte}</span>.
+            {T.ajuda[0]} <br class="hidden sm:inline" />
+            {T.ajuda[1]}<span class="font-bold text-white">{telefonContacte}</span>{T.ajuda[2]}<span class="font-bold text-white">{emailContacte}</span>{T.ajuda[3]}
           </p>
         </div>
       </section>

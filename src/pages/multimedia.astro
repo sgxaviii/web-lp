@@ -4,6 +4,14 @@ import Layout from "../layouts/Layout.astro";
 import Container from "../components/container.astro"; // 🔴 Afegit per mantenir la consistència de marges
 import { Icon } from "astro-icon/components";
 import { createClient } from "@sanity/client";
+import { idiomaDe } from "@/i18n";
+
+// Textos fixos (els àlbums venen de Sanity, en català)
+const T = {
+  ca: { pagina: "Multimèdia - AEB La Palma", etiqueta: "Galeria Oficial", titol: ["ELS NOSTRES ", "MOMENTS EN IMATGES"], text: "Accedeix a totes les nostres carpetes compartides d'Amazon Photos. Memòria gràfica dels partits, presentacions, tornejos i activitats del club.", veure: "Veure àlbum" },
+  es: { pagina: "Multimedia - AEB La Palma", etiqueta: "Galería Oficial", titol: ["NUESTROS ", "MOMENTOS EN IMÁGENES"], text: "Accede a todas nuestras carpetas compartidas de Amazon Photos. Memoria gráfica de los partidos, presentaciones, torneos y actividades del club.", veure: "Ver álbum" },
+  en: { pagina: "Media - AEB La Palma", etiqueta: "Official Gallery", titol: ["OUR ", "MOMENTS IN PICTURES"], text: "Browse all our shared Amazon Photos folders: a visual record of the club's games, presentations, tournaments and activities.", veure: "View album" },
+}[idiomaDe(Astro)];
 
 // 1. Connexió amb el teu Sanity (en JS pur)
 const client = createClient({
@@ -61,7 +69,7 @@ const colorMap = {
 };
 ---
 
-<Layout title="Multimèdia - AEB La Palma">
+<Layout title={T.pagina}>
   <Container>
     {/* 🌟 CORREGIT: Afegit 'overflow-x-clip' per seguretat addicional contra desbordaments mòbils */}
     <div class="mt-14 relative z-10 overflow-x-clip">
@@ -76,16 +84,16 @@ const colorMap = {
           HERO DE LA PÀGINA
       ========================================= */}
       <section class="text-center max-w-3xl mx-auto pt-8 pb-12 relative z-10 px-4">
-        <span class="inline-block bg-slate-950/90 border border-slate-800 text-amarilloClub uppercase tracking-wider text-xs font-black px-4 py-1.5 rounded-full shadow-inner mb-4">
-          Galeria Oficial
+        <span class="inline-block bg-slate-950/95 border border-slate-800 text-amarilloClub uppercase tracking-wider text-xs font-black px-4 py-1.5 rounded-none shadow-inner mb-4">
+          {T.etiqueta}
         </span>
         {/* 🌟 CORREGIT: Reduïda la mida del text a 'text-4xl' en dispositius petits perquè es llegeixi correctament */}
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white mt-4 uppercase tracking-tight leading-none">
-          ELS NOSTRES <br/>
-          <span class="text-azulClaro">MOMENTS EN IMATGES</span>
+          {T.titol[0]}<br/>
+          <span class="text-azulClaro">{T.titol[1]}</span>
         </h1>
         <p class="text-base sm:text-lg mt-6 text-slate-300 max-w-xl mx-auto leading-relaxed">
-          Accedeix a totes les nostres carpetes compartides d'Amazon Photos. Memòria gràfica dels partits, presentacions, tornejos i activitats del club.
+          {T.text}
         </p>
       </section>
 
@@ -106,7 +114,7 @@ const colorMap = {
                 href={album.enllac_amazon}
                 target="_blank"
                 rel="noopener noreferrer"
-                class={`group relative flex flex-col justify-between bg-slate-950/60 backdrop-blur-md border border-slate-800/80 rounded-[2rem] overflow-hidden transition-all duration-500 min-h-[420px] ${styles.border} ${styles.shadow}`}
+                class={`group relative flex flex-col justify-between bg-slate-950/80 backdrop-blur-md border border-slate-800/80 rounded-none overflow-hidden transition-all duration-500 min-h-[420px] ${styles.border} ${styles.shadow}`}
               >
                 <div class={`absolute inset-0 bg-gradient-to-br ${styles.gradient} via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
                 
@@ -122,7 +130,7 @@ const colorMap = {
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
                     
                     {album.categoria && (
-                      <span class="absolute top-4 left-4 text-xs font-black uppercase tracking-wider bg-slate-950/90 border border-slate-850 text-white px-3 py-1 rounded-full backdrop-blur-sm">
+                      <span class="absolute top-4 left-4 text-xs font-black uppercase tracking-wider bg-slate-950/95 border border-slate-850 text-white px-3 py-1 rounded-none backdrop-blur-sm">
                         {album.categoria}
                       </span>
                     )}
@@ -155,7 +163,7 @@ const colorMap = {
                 {/* Footer de la targeta */}
                 <div class="px-6 pb-6 pt-2 flex items-center justify-between relative z-10">
                   <div class="flex items-center gap-2 text-white font-bold text-sm tracking-wider uppercase group-hover:text-white transition-colors duration-300">
-                    <span>Veure àlbum</span>
+                    <span>{T.veure}</span>
                     <Icon class="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform duration-300" name="uil:external-link-alt" />
                   </div>
                   

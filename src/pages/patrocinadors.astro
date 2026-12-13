@@ -1,8 +1,18 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import { logoLocal, webDe, dominiDe } from "@/config/patrocinadors";
+import { Icon } from "astro-icon/components";
 import Container from "@/components/container.astro";
 import { sanityClient } from "sanity:client";
 import imageUrlBuilder from "@sanity/image-url";
+import { idiomaDe, ruta } from "@/i18n";
+
+const idioma = idiomaDe(Astro);
+const T = {
+  ca: { pagina: "Patrocinador Oficial - AEB La Palma", titol: ["Patrocinador ", "Oficial"], text: "Gràcies al seu compromís i suport, fem possible que l'esport, la competició i els nostres valors segueixin creixent dia a dia a La Palma de Cervelló.", novaPestanya: "s'obre en una pestanya nova", logo: (n) => `Logo de ${n}`, principal: "Patrocinador principal de l'AEB La Palma", visitar: "Visitar web oficial", buit: "Actualment estem actualitzant la informació del patrocinador.", vols: ["Vols patrocinar l'AEB La Palma? ", "Posa't en contacte", " amb la junta directiva del club!"] },
+  es: { pagina: "Patrocinador Oficial - AEB La Palma", titol: ["Patrocinador ", "Oficial"], text: "Gracias a su compromiso y apoyo, hacemos posible que el deporte, la competición y nuestros valores sigan creciendo día a día en La Palma de Cervelló.", novaPestanya: "se abre en una pestaña nueva", logo: (n) => `Logo de ${n}`, principal: "Patrocinador principal del AEB La Palma", visitar: "Visitar web oficial", buit: "Actualmente estamos actualizando la información del patrocinador.", vols: ["¿Quieres patrocinar al AEB La Palma? ", "Ponte en contacto", " con la junta directiva del club."] },
+  en: { pagina: "Official Sponsor - AEB La Palma", titol: ["Official ", "Sponsor"], text: "Thanks to their commitment and support, sport, competition and our values keep growing every day in La Palma de Cervelló.", novaPestanya: "opens in a new tab", logo: (n) => `${n} logo`, principal: "Main sponsor of AEB La Palma", visitar: "Visit official website", buit: "We are currently updating the sponsor information.", vols: ["Want to sponsor AEB La Palma? ", "Get in touch", " with the club board!"] },
+}[idioma];
 
 const builder = imageUrlBuilder(sanityClient);
 function urlFor(source) {
@@ -13,80 +23,69 @@ function urlFor(source) {
 const patrocinadors = await sanityClient.fetch(`*[_type == "patrocinador"] | order(nom asc)`);
 ---
 
-<Layout title="Patrocinadors Oficials - AEB La Palma">
+<Layout title={T.pagina}>
   <Container>
-    <div class="mx-auto max-w-6xl mt-16 relative z-10 mb-28">
-      
-      {/* 🌟 Capçalera de la pàgina estilitzada amb fons fosc i vora de contrast blau */}
-      <div class="bg-slate-900/50 border border-slate-800 p-10 rounded-[2.5rem] mb-12 text-center shadow-xl shadow-slate-950/10 relative overflow-hidden">
-        {/* Detall decoratiu de fons (Glow Blau) */}
-        <div class="absolute -top-12 -left-12 w-48 h-48 bg-azulElectrico/10 rounded-full blur-[80px] pointer-events-none z-0"></div>
-        
-        <h1 class="relative z-10 text-4xl lg:text-5xl font-black text-white uppercase tracking-tighter leading-none select-none text-transparent bg-clip-text bg-gradient-to-b from-white to-slate-200">
-          Patrocinadors <span class="text-azulClaro">Oficials</span><span class="text-amarilloClub">.</span>
+    <div class="mx-auto max-w-5xl mt-16 relative z-10 mb-28">
+
+      {/* Capçalera */}
+      <div class="text-center mb-12">
+        <h1 class="text-4xl lg:text-5xl font-black text-white uppercase tracking-tighter leading-none">
+          {T.titol[0]}<span class="text-azulClaro">{T.titol[1]}</span><span class="text-amarilloClub">.</span>
         </h1>
-        <p class="relative z-10 text-slate-400 mt-5 text-lg max-w-3xl mx-auto leading-relaxed">
-          Gràcies al compromís i suport d'aquestes empreses i entitats, fem possible que l'esport, la competició i els nostres valors segueixin creixent dia a dia a La Palma de Cervelló.
+        <p class="text-slate-300 mt-5 text-lg max-w-2xl mx-auto leading-relaxed">
+          {T.text}
         </p>
       </div>
 
-      {/* Grid de patrocinadors */}
       {patrocinadors.length > 0 ? (
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {patrocinadors.map((patro) => {
-            // Si té link, la targeta sencera esdevé una etiqueta <a>, si no, un <div>
-            const CardTag = patro.link ? "a" : "div";
-            
-            return (
-              <CardTag 
-                href={patro.link} 
-                target={patro.link ? "_blank" : undefined} 
-                rel={patro.link ? "noopener noreferrer" : undefined}
-                /* 🌟 Targeta Fosc d'Alt Contrast: Fons fosc, vora fina, hover de focus blau */
-                class="bg-slate-950/40 p-6 rounded-3xl border border-slate-800/80 shadow-lg shadow-slate-950/5 flex flex-col justify-between transition-all duration-300 hover:border-azulElectrico hover:bg-slate-950/80 hover:scale-[1.03] group block cursor-pointer text-left h-full"
+        patrocinadors.map((patro) => {
+          const web = webDe(patro.nom, patro.link);
+          const logo = logoLocal(patro.nom) ?? urlFor(patro.logo).width(1200).fit("max").url();
+          return (
+            <article class="bg-slate-900/80 backdrop-blur-sm border border-slate-800/80 overflow-hidden">
+              {/* Franja groc → taronja, com les franges de la samarreta */}
+              <div class="h-[3px] bg-gradient-to-r from-amarilloClub to-naranjaClub" aria-hidden="true"></div>
+
+              {/* Logo gran, protagonista */}
+              <a
+                href={web}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex justify-center px-8 py-14 md:px-16 md:py-20 transition-opacity duration-300 hover:opacity-80"
+                aria-label={`${patro.nom} (${T.novaPestanya})`}
               >
-                
+                <img src={logo} alt={T.logo(patro.nom)} class="w-full max-w-2xl h-auto object-contain" />
+              </a>
+
+              {/* Nom, web i botó */}
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 px-8 md:px-12 py-6 border-t border-slate-800/80">
                 <div>
-                  {/* 🌟 Contenidor del Logo: Fons encara més fosc (shadow-inner) per fer ressaltar logos blancs */}
-                  <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800/60 h-36 flex items-center justify-center mb-6 shadow-inner relative overflow-hidden">
-                    <img 
-                      src={urlFor(patro.logo).width(400).url()} 
-                      alt={`Logo de ${patro.nom}`} 
-                      /* 🌟 Efecte d'Imatge: Opacitat inicial baixa i grayscale. Al hover, color total i escala suau */
-                      class="max-h-full max-w-full object-contain filter drop-shadow-sm opacity-50 grayscale group-hover:opacity-100 group-hover:grayscale-0 group-hover:scale-105 transition duration-300"
-                      loading="lazy"
-                    />
-                  </div>
-
-                  {/* Títol: Canvi a Groc Club en hover */}
-                  <h2 class="text-xl sm:text-2xl font-black text-white mb-2 leading-tight group-hover:text-amarilloClub transition-colors">
-                    {patro.nom}
-                  </h2>
-
-                  {/* Descripció opcional: Text slate-400 clàssic */}
-                  {patro.descripcio && (
-                    <p class="text-sm text-slate-400 line-clamp-3 mb-5 leading-relaxed font-medium">
-                      {patro.descripcio}
-                    </p>
-                  )}
+                  <h2 class="text-2xl md:text-3xl font-black text-white uppercase leading-none">{patro.nom}</h2>
+                  <p class="mt-2 text-sm text-slate-400">
+                    {T.principal}{web && <> · {dominiDe(web)}</>}
+                  </p>
+                  {patro.descripcio && patro.descripcio.trim() !== patro.nom && <p class="mt-3 text-sm text-slate-300 leading-relaxed max-w-xl">{patro.descripcio}</p>}
                 </div>
-
-                {/* 🌟 Botó d'enllaç web visual (Estil Botó Principal optimitzat) */}
-                {patro.link && (
-                  <span class="mt-auto inline-flex items-center justify-center gap-2 bg-azulElectrico group-hover:bg-amarilloClub group-hover:text-slate-950 text-white text-xs font-black px-5 py-3.5 rounded-xl transition-all duration-300 shadow-md w-full uppercase tracking-wider">
-                    Visitar Web Oficial ↗
-                  </span>
+                {web && (
+                  <a
+                    href={web}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="boto boto-blau inline-flex items-center justify-center gap-2 shrink-0 bg-azulElectrico hover:bg-amarilloClub hover:text-slate-950 text-white text-xs font-black uppercase tracking-wider px-6 py-4 transition-colors duration-300"
+                  >
+                    {T.visitar}
+                    <Icon name="uil:external-link-alt" class="w-4 h-4" />
+                  </a>
                 )}
-
-              </CardTag>
-            );
-          })}
-        </div>
+              </div>
+            </article>
+          );
+        })
       ) : (
-        /* 🌟 Estat Buit (Empty State): Fons fosc, vora dashed i text integrat */
-        <div class="text-center bg-slate-950/30 p-16 rounded-[2rem] border-2 border-slate-800 border-dashed max-w-2xl mx-auto shadow-xl shadow-slate-950/10">
-          <p class="text-white text-xl font-bold tracking-tight">Actualment estem actualitzant la llista de patrocinadors Oficials.</p>
-          <p class="text-slate-400 text-base mt-3 leading-relaxed">Vols patrocinar a l'AEB La Palma i aparèixer en aquesta llista? <a href="/contact" class="text-amarilloClub hover:text-white font-semibold transition-colors">Posa't en contacte</a> amb la junta directiva del club!</p>
+        /* Estat buit */
+        <div class="text-center bg-slate-950/80 p-16 border-2 border-slate-800 border-dashed max-w-2xl mx-auto">
+          <p class="text-white text-xl font-bold tracking-tight">{T.buit}</p>
+          <p class="text-slate-400 text-base mt-3 leading-relaxed">{T.vols[0]}<a href={ruta(idioma, "/contact")} class="text-amarilloClub hover:text-white font-semibold transition-colors">{T.vols[1]}</a>{T.vols[2]}</p>
         </div>
       )}
 

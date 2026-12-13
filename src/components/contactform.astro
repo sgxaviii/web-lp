@@ -1,5 +1,13 @@
 ---
 import Button from "./ui/button.astro";
+import { idiomaDe } from "@/i18n";
+
+// Textos del formulari; els missatges del script van als atributs data-* del <form>
+const T = {
+  ca: { nom: "Nom complet", errNom: "Si us plau, introdueix el teu nom complet.", correu: "Correu electrònic", errCorreu: "Si us plau, introdueix la teva adreça de correu electrònic.", errCorreuValid: "Si us plau, introdueix una adreça vàlida.", telefon: "Número de telèfon", telefonEx: "Telèfon (Ex: +34 600 000 000)", errTelefon: "Si us plau, introdueix el teu número de telèfon.", errTelefonValid: "Introdueix un telèfon espanyol vàlid de 9 dígits (amb o sense prefix +34).", missatge: "El teu missatge...", errMissatge: "Si us plau, introdueix el teu missatge.", noDisponible: "Formulari no disponible actualment", enviar: "Envia el missatge", enviant: "Enviant missatge...", enviat: "Missatge enviat correctament!", error: "Hi ha hagut un error.", fallada: "Alguna cosa ha anat malament!" },
+  es: { nom: "Nombre completo", errNom: "Por favor, introduce tu nombre completo.", correu: "Correo electrónico", errCorreu: "Por favor, introduce tu dirección de correo electrónico.", errCorreuValid: "Por favor, introduce una dirección válida.", telefon: "Número de teléfono", telefonEx: "Teléfono (Ej.: +34 600 000 000)", errTelefon: "Por favor, introduce tu número de teléfono.", errTelefonValid: "Introduce un teléfono español válido de 9 dígitos (con o sin prefijo +34).", missatge: "Tu mensaje...", errMissatge: "Por favor, introduce tu mensaje.", noDisponible: "Formulario no disponible actualmente", enviar: "Enviar mensaje", enviant: "Enviando mensaje...", enviat: "¡Mensaje enviado correctamente!", error: "Ha habido un error.", fallada: "¡Algo ha salido mal!" },
+  en: { nom: "Full name", errNom: "Please enter your full name.", correu: "Email address", errCorreu: "Please enter your email address.", errCorreuValid: "Please enter a valid email address.", telefon: "Phone number", telefonEx: "Phone (e.g. +34 600 000 000)", errTelefon: "Please enter your phone number.", errTelefonValid: "Enter a valid 9-digit Spanish phone number (with or without the +34 prefix).", missatge: "Your message...", errMissatge: "Please enter your message.", noDisponible: "Form currently unavailable", enviar: "Send message", enviant: "Sending message...", enviat: "Message sent successfully!", error: "Something went wrong.", fallada: "Something went wrong!" },
+}[idiomaDe(Astro)];
 ---
 
 <form
@@ -7,6 +15,10 @@ import Button from "./ui/button.astro";
   method="POST"
   id="form"
   class="needs-validation"
+  data-enviant={T.enviant}
+  data-enviat={T.enviat}
+  data-error={T.error}
+  data-fallada={T.fallada}
   novalidate>
   <input type="hidden" name="access_key" value="3f81fd19-0787-4354-b21f-10bf9dcb7648" />
   <input type="checkbox" class="hidden" style="display:none" name="botcheck" />
@@ -15,52 +27,52 @@ import Button from "./ui/button.astro";
   <div class="mb-5">
     <input
       type="text"
-      placeholder="Nom complet"
+      placeholder={T.nom}
       required
-      class="w-full px-4 py-3 bg-slate-950/40 text-white border-2 placeholder:text-slate-500 rounded-xl outline-hidden focus:ring-4 border-slate-800 focus:border-azulElectrico focus:bg-slate-950/80 ring-azulElectrico/25 transition duration-200"
+      class="w-full px-4 py-3 bg-slate-950/65 text-white border-2 placeholder:text-slate-500 rounded-xl outline-hidden focus:ring-4 border-slate-800 focus:border-azulElectrico focus:bg-slate-950/90 ring-azulElectrico/25 transition duration-200"
       name="name"
     />
     <div class="empty-feedback invalid-feedback text-red-500 text-sm mt-1 font-medium">
-      Si us plau, introdueix el teu nom complet.
+      {T.errNom}
     </div>
   </div>
 
   {/* Input: Correu electrònic */}
   <div class="mb-5">
-    <label for="email_address" class="sr-only">Correu electrònic</label>
+    <label for="email_address" class="sr-only">{T.correu}</label>
     <input
       id="email_address"
       type="email"
-      placeholder="Correu electrònic"
+      placeholder={T.correu}
       name="email"
       required
-      class="w-full px-4 py-3 bg-slate-950/40 text-white border-2 placeholder:text-slate-500 rounded-xl outline-hidden focus:ring-4 border-slate-800 focus:border-azulElectrico focus:bg-slate-950/80 ring-azulElectrico/25 transition duration-200"
+      class="w-full px-4 py-3 bg-slate-950/65 text-white border-2 placeholder:text-slate-500 rounded-xl outline-hidden focus:ring-4 border-slate-800 focus:border-azulElectrico focus:bg-slate-950/90 ring-azulElectrico/25 transition duration-200"
     />
     <div class="empty-feedback text-red-500 text-sm mt-1 font-medium">
-      Si us plau, introdueix la teva adreça de correu electrònic.
+      {T.errCorreu}
     </div>
     <div class="invalid-feedback text-red-500 text-sm mt-1 font-medium">
-      Si us plau, introdueix una adreça vàlida.
+      {T.errCorreuValid}
     </div>
   </div>
 
   {/* 📞 Input: Número de telèfon */}
   <div class="mb-5">
-    <label for="phone_number" class="sr-only">Número de telèfon</label>
+    <label for="phone_number" class="sr-only">{T.telefon}</label>
     <input
       id="phone_number"
       type="tel"
-      placeholder="Telèfon (Ex: +34 600 000 000)"
+      placeholder={T.telefonEx}
       name="phone"
       required
       pattern="^(?:\+34|0034|34)?[6789]\d{8}$"
-      class="w-full px-4 py-3 bg-slate-950/40 text-white border-2 placeholder:text-slate-500 rounded-xl outline-hidden focus:ring-4 border-slate-800 focus:border-azulElectrico focus:bg-slate-950/80 ring-azulElectrico/25 transition duration-200"
+      class="w-full px-4 py-3 bg-slate-950/65 text-white border-2 placeholder:text-slate-500 rounded-xl outline-hidden focus:ring-4 border-slate-800 focus:border-azulElectrico focus:bg-slate-950/90 ring-azulElectrico/25 transition duration-200"
     />
     <div class="empty-feedback text-red-500 text-sm mt-1 font-medium">
-      Si us plau, introdueix el teu número de telèfon.
+      {T.errTelefon}
     </div>
     <div class="invalid-feedback text-red-500 text-sm mt-1 font-medium">
-      Introdueix un telèfon espanyol vàlid de 9 dígits (amb o sense prefix +34).
+      {T.errTelefonValid}
     </div>
   </div>
 
@@ -69,27 +81,27 @@ import Button from "./ui/button.astro";
     <textarea
       name="message"
       required
-      placeholder="El teu missatge..."
-      class="w-full px-4 py-3 bg-slate-950/40 text-white border-2 placeholder:text-slate-500 rounded-xl outline-hidden h-36 focus:ring-4 border-slate-800 focus:border-azulElectrico focus:bg-slate-950/80 ring-azulElectrico/25 transition duration-200 resize-none"
+      placeholder={T.missatge}
+      class="w-full px-4 py-3 bg-slate-950/65 text-white border-2 placeholder:text-slate-500 rounded-xl outline-hidden h-36 focus:ring-4 border-slate-800 focus:border-azulElectrico focus:bg-slate-950/90 ring-azulElectrico/25 transition duration-200 resize-none"
     ></textarea>
     <div class="empty-feedback invalid-feedback text-red-500 text-sm mt-1 font-medium">
-      Si us plau, introdueix el teu missatge.
+      {T.errMissatge}
     </div>
   </div>
 
   {/* Botó d'enviament */}
   <div class="relative group">
     {/* 🚧 Botó desactivat temporalment: l'adreça de destinació del formulari encara no està actualitzada */}
-    <Button 
+    <Button class="boto boto-blau" 
       type="submit" 
       size="lg" 
       block 
       disabled
       aria-disabled="true"
-      title="Formulari no disponible actualment"
+      title={T.noDisponible}
       class="bg-azulElectrico text-white font-black uppercase tracking-wider py-3.5 px-6 rounded-xl shadow-md shadow-azulElectrico/10 transition duration-200 opacity-40 grayscale cursor-not-allowed pointer-events-none"
     >
-      Envia el missatge
+      {T.enviar}
     </Button>
   </div>
 
@@ -144,7 +156,7 @@ import Button from "./ui/button.astro";
 
       result.style.display = "block";
       result.className = "mt-4 text-center font-bold text-sm text-amarilloClub animate-pulse";
-      result.innerHTML = "Enviant missatge...";
+      result.innerHTML = form.dataset.enviant || "Enviant missatge...";
 
       fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -158,17 +170,17 @@ import Button from "./ui/button.astro";
           let json = await response.json();
           if (response.status == 200) {
             result.className = "mt-4 text-center font-bold text-sm text-emerald-500";
-            result.innerHTML = "Missatge enviat correctament!";
+            result.innerHTML = form.dataset.enviat || "Missatge enviat correctament!";
           } else {
             console.log(response);
             result.className = "mt-4 text-center font-bold text-sm text-red-500";
-            result.innerHTML = json.message || "Hi ha hagut un error.";
+            result.innerHTML = json.message || form.dataset.error || "Hi ha hagut un error.";
           }
         })
         .catch((error) => {
           console.log(error);
           result.className = "mt-4 text-center font-bold text-sm text-red-500";
-          result.innerHTML = "Alguna cosa ha anat malament!";
+          result.innerHTML = form.dataset.fallada || "Alguna cosa ha anat malament!";
         })
         .then(function () {
           form.reset();

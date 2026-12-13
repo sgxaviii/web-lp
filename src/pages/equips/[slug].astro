@@ -1,10 +1,20 @@
 ---
 export const prerender = false; // 👈 AFEGEIX AIXÒ AQUÍ DALT
 
-import { sanityClient } from "sanity:client";
+import { sanityClient } from "sanity:client";
+import { Icon } from "astro-icon/components";
 import imageUrlBuilder from "@sanity/image-url";
 import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/container.astro";
+import { idiomaDe, ruta } from "@/i18n";
+
+const idioma = idiomaDe(Astro);
+// Textos fixos de la fitxa (nom, categoria, horaris, rivals i pistes venen de Sanity, en català)
+const T = {
+  ca: { locale: "ca-ES", tornar: "← Tornar a la llista d'equips", entrenador: "Entrenador/a:", equip: "L'Equip", fotoEquip: (n) => `Fotografia de l'equip ${n}`, horaris: "Horaris d'Entrenament", horarisPendents: "Horaris pendents de confirmar.", plantilla: "Plantilla de Jugadors", capita: "Capità Ⓒ", proxims: "Pròxims Partits", convocatoria: "Veure convocatòria i partit oficial", local: "Local", visitant: "Visitant", capPartit: "No hi ha partits oficials programats pròximament.", resultats: "Resultats Anteriors", acta: "Veure acta i dades oficials a la Federació", galeria: "Galeria Destacada", fotoPartit: (r) => `Fotografia del partit contra ${r}`, capJugat: "Encara no hi ha partits jugats.", ampliada: "Imatge ampliada", descarregar: "Descarregar Imatge", tancar: "Tancar" },
+  es: { locale: "es-ES", tornar: "← Volver a la lista de equipos", entrenador: "Entrenador/a:", equip: "El Equipo", fotoEquip: (n) => `Fotografía del equipo ${n}`, horaris: "Horarios de Entrenamiento", horarisPendents: "Horarios pendientes de confirmar.", plantilla: "Plantilla de Jugadores", capita: "Capitán Ⓒ", proxims: "Próximos Partidos", convocatoria: "Ver convocatoria y partido oficial", local: "Local", visitant: "Visitante", capPartit: "No hay partidos oficiales programados próximamente.", resultats: "Resultados Anteriores", acta: "Ver acta y datos oficiales en la Federació", galeria: "Galería Destacada", fotoPartit: (r) => `Fotografía del partido contra ${r}`, capJugat: "Todavía no hay partidos jugados.", ampliada: "Imagen ampliada", descarregar: "Descargar imagen", tancar: "Cerrar" },
+  en: { locale: "en-GB", tornar: "← Back to the team list", entrenador: "Coach:", equip: "The Team", fotoEquip: (n) => `Photo of the ${n} team`, horaris: "Training Schedule", horarisPendents: "Schedule to be confirmed.", plantilla: "Squad", capita: "Captain Ⓒ", proxims: "Upcoming Games", convocatoria: "See the call-up and official game", local: "Home", visitant: "Away", capPartit: "No official games scheduled yet.", resultats: "Past Results", acta: "See the official scoresheet and data at the Federation", galeria: "Featured Gallery", fotoPartit: (r) => `Photo of the game against ${r}`, capJugat: "No games played yet.", ampliada: "Enlarged image", descarregar: "Download image", tancar: "Close" },
+}[idioma];
 
 // 🌟 Configura el generador d'enllaços de les imatges de Sanity
 const builder = imageUrlBuilder(sanityClient);
@@ -54,14 +64,14 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
     <div class="mx-auto max-w-5xl mt-14 relative z-10">
       
       {/* 🌟 ENLLAÇ TORNAR: groc del club amb hover brillant */}
-      <a href="/equips" class="text-amarilloClub hover:text-amarilloBrillante text-sm font-bold mb-6 inline-block transition">
-        ← Tornar a la llista d'equips
+      <a href={ruta(idioma, "/equips")} class="text-amarilloClub hover:text-amarilloBrillante text-sm font-bold mb-6 inline-block transition">
+        {T.tornar}
       </a>
       
       <div class="border-b border-slate-900 pb-6 mb-8">
         {/* 🌟 ETIQUETA CATEGORIA: fons groc de club amb text blau fosc */}
         {equip.categoria && (
-          <span class="bg-amarilloClub text-azulOscuro uppercase tracking-wider text-xs font-black px-3 py-1 rounded-full shadow-sm">
+          <span class="bg-amarilloClub text-azulOscuro uppercase tracking-wider text-xs font-black px-3 py-1 rounded-none shadow-sm">
             {equip.categoria}
           </span>
         )}
@@ -71,7 +81,7 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
         
         {equip.entrenador && (
           <p class="text-gray-400 mt-3 font-medium text-lg">
-            Entrenador/a: <span class="text-gray-300">{equip.entrenador}</span>
+            {T.entrenador} <span class="text-gray-300">{equip.entrenador}</span>
           </p>
         )}
 
@@ -90,7 +100,7 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
         <div class="mb-12">
           {/* 🌟 TÍTOL: color groc del club */}
           <h2 class="text-2xl font-bold text-amarilloClub mb-4 flex items-center gap-2">
-            📸 L'Equip
+            <Icon name="uil:camera" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5 text-amarilloClub" />{T.equip}
           </h2>
           
           <div class="flex overflow-x-auto gap-4 snap-x snap-mandatory pb-4 scrollbar-hide">
@@ -98,7 +108,7 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
               <img 
                 src={urlFor(foto).width(800).height(500).fit("crop").url()} 
                 data-full-src={urlFor(foto).url()} 
-                alt={`Fotografia de l'equip ${equip.nom}`} 
+                alt={T.fotoEquip(equip.nom)} 
                 class="img-galeria cursor-pointer hover:opacity-90 transition-opacity w-72 md:w-96 h-48 md:h-64 object-cover rounded-2xl snap-center shrink-0 border border-slate-700 shadow-lg" 
                 loading="lazy"
               />
@@ -110,25 +120,25 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
       {/* =========================================
           CAIXA 0: HORARIS D'ENTRENAMENT (A dalt)
       ========================================= */}
-      <div class="bg-slate-900/60 p-6 rounded-2xl border border-slate-800 shadow-md backdrop-blur-sm mb-12">
+      <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 shadow-md backdrop-blur-sm mb-12">
         {/* 🌟 TÍTOL SECCIÓ: color groc del club */}
         <h2 class="text-2xl font-bold text-amarilloClub mb-4 flex items-center gap-2">
-          📅 Horaris d'Entrenament
+          <Icon name="uil:calendar-alt" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5 text-amarilloClub" />{T.horaris}
         </h2>
         
         {equip.horaris && equip.horaris.length > 0 ? (
           <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {equip.horaris.map((horari) => (
-              <li class="bg-slate-950/60 text-gray-200 p-4 rounded-xl border border-slate-800 shadow-inner flex items-start gap-3">
+              <li class="bg-slate-950/80 text-gray-200 p-4 rounded-xl border border-slate-800 shadow-inner flex items-start gap-3">
                 {/* 🌟 ICONA ENTRENAMENT: blau elèctric personalitzat */}
-                <span class="text-azulClaro mt-0.5">🏀</span>
+                <Icon name="uil:basketball" class="w-4 h-4 text-azulClaro mt-0.5 shrink-0" />
                 <span class="font-medium">{horari}</span>
               </li>
             ))}
           </ul>
         ) : (
-          <div class="bg-slate-950/40 p-4 rounded-xl border border-slate-800 border-dashed text-slate-400 italic">
-            Horaris pendents de confirmar.
+          <div class="bg-slate-950/65 p-4 rounded-xl border border-slate-800 border-dashed text-slate-400 italic">
+            {T.horarisPendents}
           </div>
         )}
       </div>
@@ -137,16 +147,16 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
           CAIXA JUGADORS: LLISTA DE JUGADORS (Plantilla)
       ========================================= */}
       {equip.llistaJugadors && equip.llistaJugadors.length > 0 && (
-        <div class="bg-slate-900/60 p-6 rounded-2xl border border-slate-800 shadow-md backdrop-blur-sm mb-12">
+        <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 shadow-md backdrop-blur-sm mb-12">
           <h2 class="text-2xl font-bold text-amarilloClub mb-6 flex items-center gap-2">
-            👥 Plantilla de Jugadors
+            <Icon name="uil:users-alt" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5 text-amarilloClub" />{T.plantilla}
           </h2>
           
           <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
             {[...equip.llistaJugadors]
               .sort((a, b) => (a.numero ?? 99) - (b.numero ?? 99))
               .map((jugador) => (
-                <div class={`relative overflow-hidden bg-slate-950/60 p-5 rounded-xl border transition-all duration-300 hover:scale-[1.02] hover:shadow-lg flex flex-col justify-between min-h-[135px] ${jugador.capita ? 'border-amarilloClub/60 shadow-md shadow-amarilloClub/5' : 'border-slate-800/80'}`}>
+                <div class={`relative overflow-hidden bg-slate-950/80 p-5 rounded-xl border transition-all duration-300 hover:scale-[1.02] hover:shadow-lg flex flex-col justify-between min-h-[135px] ${jugador.capita ? 'border-amarilloClub/60 shadow-md shadow-amarilloClub/5' : 'border-slate-800/80'}`}>
                   
                   {/* Dorsal i Distinció de Capità */}
                   <div class="flex justify-between items-start mb-4">
@@ -155,7 +165,7 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
                     </span>
                     {jugador.capita && (
                       <span class="bg-amarilloClub text-azulOscuro text-[10px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider shadow-sm">
-                        Capità Ⓒ
+                        {T.capita}
                       </span>
                     )}
                   </div>
@@ -184,16 +194,16 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
         {/* =========================================
             CAIXA 1: PRÒXIMS PARTITS (FUTURS)
         ========================================= */}
-        <div class="bg-slate-900/60 p-6 rounded-2xl border border-slate-800 shadow-md backdrop-blur-sm">
+        <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 shadow-md backdrop-blur-sm">
           {/* 🌟 TÍTOL SECCIÓ: color groc del club */}
           <h2 class="text-2xl font-bold text-amarilloClub mb-4 flex items-center gap-2">
-            🏆 Pròxims Partits
+            <Icon name="uil:trophy" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5 text-amarilloClub" />{T.proxims}
           </h2>
           
           <div class="space-y-4">
             {partitsFuturs.length > 0 ? (
               partitsFuturs.map((partit) => (
-                <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800 shadow-inner">
+                <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 shadow-inner">
                   <div class="flex justify-between items-center mb-2">
                     <span class="font-bold text-white text-lg">{partit.rival}</span>
                     
@@ -204,26 +214,26 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
                         target="_blank" 
                         rel="noopener noreferrer" 
                         class={`text-xs font-black px-2.5 py-1 rounded-md uppercase tracking-wider transition duration-250 hover:scale-105 inline-flex items-center gap-1 ${partit.local ? 'bg-azulElectrico hover:bg-azulElectrico/80 text-white shadow-md shadow-azulElectrico/15' : 'bg-gray-700 hover:bg-gray-600 text-gray-200'}`}
-                        title="Veure convocatòria i partit oficial"
+                        title={T.convocatoria}
                       >
-                        {partit.local ? 'Local ↗' : 'Visitant ↗'}
+                        {partit.local ? T.local : T.visitant}
                       </a>
                     ) : (
                       <span class={`text-xs font-black px-2.5 py-1 rounded-md uppercase tracking-wider ${partit.local ? 'bg-azulElectrico text-white' : 'bg-gray-700 text-gray-200'}`}>
-                        {partit.local ? 'Local' : 'Visitant'}
+                        {partit.local ? T.local : T.visitant}
                       </span>
                     )}
                   </div>
                   <div class="text-sm text-gray-200 mt-2 space-y-1">
-                    <p>📅 {new Date(partit.data).toLocaleDateString('ca-ES', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}</p>
-                    <p>⏰ {partit.hora}</p>
-                    <p>📍 {partit.pista}</p>
+                    <p class="flex items-center gap-1.5"><Icon name="uil:calendar-alt" class="w-4 h-4 shrink-0 text-azulClaro" />{new Date(partit.data).toLocaleDateString(T.locale, { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}</p>
+                    <p class="flex items-center gap-1.5"><Icon name="uil:clock" class="w-4 h-4 shrink-0 text-azulClaro" />{partit.hora}</p>
+                    <p class="flex items-center gap-1.5"><Icon name="uil:map-marker" class="w-4 h-4 shrink-0 text-azulClaro" />{partit.pista}</p>
                   </div>
                 </div>
               ))
             ) : (
-              <div class="text-center bg-slate-950/40 p-6 rounded-xl border border-slate-800 border-dashed">
-                <p class="text-gray-400">No hi ha partits oficials programats pròximament.</p>
+              <div class="text-center bg-slate-950/65 p-6 rounded-xl border border-slate-800 border-dashed">
+                <p class="text-gray-400">{T.capPartit}</p>
               </div>
             )}
           </div>
@@ -232,16 +242,16 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
         {/* =========================================
             CAIXA 2: RESULTATS I PARTITS PASSATS
         ========================================= */}
-        <div class="bg-slate-900/60 p-6 rounded-2xl border border-slate-800 shadow-md backdrop-blur-sm">
+        <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 shadow-md backdrop-blur-sm">
           {/* 🌟 TÍTOL SECCIÓ: color groc del club */}
           <h2 class="text-2xl font-bold text-amarilloClub mb-4 flex items-center gap-2">
-            ✅ Resultats Anteriors
+            <Icon name="uil:check-circle" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5 text-amarilloClub" />{T.resultats}
           </h2>
           
           <div class="space-y-6">
             {partitsPassats.length > 0 ? (
               partitsPassats.map((partit, index) => (
-                <div class="bg-slate-950/60 p-5 rounded-xl border border-slate-800 shadow-inner">
+                <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-800 shadow-inner">
                   
                   {/* Capçalera del partit */}
                   <div class="flex justify-between items-center mb-3">
@@ -254,33 +264,33 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
                         target="_blank" 
                         rel="noopener noreferrer" 
                         class={`text-xs font-black px-2.5 py-1 rounded-md uppercase tracking-wider transition duration-250 hover:scale-105 inline-flex items-center gap-1 ${partit.local ? 'bg-azulElectrico hover:bg-azulElectrico/80 text-white shadow-md shadow-azulElectrico/15' : 'bg-gray-700 hover:bg-gray-600 text-gray-200'}`}
-                        title="Veure acta i dades oficials a la Federació"
+                        title={T.acta}
                       >
-                        {partit.local ? 'Local ↗' : 'Visitant ↗'}
+                        {partit.local ? T.local : T.visitant}
                       </a>
                     ) : (
                       <span class={`text-xs font-black px-2.5 py-1 rounded-md uppercase tracking-wider ${partit.local ? 'bg-azulElectrico text-white' : 'bg-gray-700 text-gray-200'}`}>
-                        {partit.local ? 'Local' : 'Visitant'}
+                        {partit.local ? T.local : T.visitant}
                       </span>
                     )}
                   </div>
                   
                   {/* Data */}
                   <div class="text-sm text-gray-400 mb-4">
-                    <p>📅 {new Date(partit.data).toLocaleDateString('ca-ES', { day: '2-digit', month: 'long', year: 'numeric' })} - {partit.pista}</p>
+                    <p class="flex items-center gap-1.5"><Icon name="uil:calendar-alt" class="w-4 h-4 shrink-0 text-azulClaro" />{new Date(partit.data).toLocaleDateString(T.locale, { day: '2-digit', month: 'long', year: 'numeric' })} - {partit.pista}</p>
                   </div>
 
                   {/* Marcador i YouTube */}
                   <div class="flex flex-wrap items-center gap-4 mb-2">
                     <div class="flex items-center gap-3 bg-slate-900 py-2 px-4 rounded-lg border border-slate-700 w-fit">
                       <div class="text-center">
-                        <p class="text-[10px] text-slate-400 font-bold uppercase">Local</p>
+                        <p class="text-[10px] text-slate-400 font-bold uppercase">{T.local}</p>
                         <p class="text-xl font-black text-white">{partit.resultatLocal ?? '-'}</p>
                       </div>
                       {/* 🌟 DIVISOR VS: color groc del club */}
                       <div class="text-amarilloClub font-black text-lg">VS</div>
                       <div class="text-center">
-                        <p class="text-[10px] text-slate-400 font-bold uppercase">Visitant</p>
+                        <p class="text-[10px] text-slate-400 font-bold uppercase">{T.visitant}</p>
                         <p class="text-xl font-black text-white">{partit.resultatVisitant ?? '-'}</p>
                       </div>
                     </div>
@@ -293,7 +303,7 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
                         rel="noopener noreferrer" 
                         class="inline-flex items-center gap-2 bg-red-650 hover:bg-red-750 text-white font-bold text-xs px-3 py-2.5 rounded-lg transition shadow-md"
                       >
-                        🎥 YouTube
+                        <Icon name="uil:youtube" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5" />YouTube
                       </a>
                     )}
                   </div>
@@ -301,13 +311,13 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
                   {/* Galeria D'Imatges (Només pel partit més recent on index === 0) */}
                   {index === 0 && (partit.galeria || equip.galeria) && (
                     <div class="mt-5 pt-4 border-t border-slate-800/80">
-                      <h3 class="text-sm font-bold text-white mb-3">📸 Galeria Destacada</h3>
+                      <h3 class="text-sm font-bold text-white mb-3"><Icon name="uil:images" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5 text-amarilloClub" />{T.galeria}</h3>
                       <div class="flex overflow-x-auto gap-3 snap-x pb-2 scrollbar-hide">
                         {(partit.galeria || equip.galeria).map((foto) => (
                           <img 
                             src={urlFor(foto).width(400).height(300).fit("crop").url()} 
                             data-full-src={urlFor(foto).url()} 
-                            alt={`Fotografia del partit contra ${partit.rival}`} 
+                            alt={T.fotoPartit(partit.rival)} 
                             class="img-galeria cursor-pointer hover:opacity-80 transition-opacity w-40 h-28 object-cover rounded-xl snap-center shrink-0 border border-slate-700 shadow-sm" 
                             loading="lazy"
                           />
@@ -319,8 +329,8 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
                 </div>
               ))
             ) : (
-              <div class="text-center bg-slate-950/40 p-6 rounded-xl border border-slate-800 border-dashed">
-                <p class="text-slate-400">Encara no hi ha partits jugats.</p>
+              <div class="text-center bg-slate-950/65 p-6 rounded-xl border border-slate-800 border-dashed">
+                <p class="text-slate-400">{T.capJugat}</p>
               </div>
             )}
           </div>
@@ -336,17 +346,17 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
   <div id="imageModal" class="fixed inset-0 z-50 hidden bg-black/95 flex-col items-center justify-center p-4 opacity-0 transition-opacity duration-300">
     <div class="relative max-w-5xl w-full flex flex-col items-center">
       {/* 🌟 BOTÓ TANCAR MODAL: efecte hover groc del club */}
-      <button id="closeModal" class="absolute -top-12 right-0 md:-right-8 text-white hover:text-amarilloClub text-4xl font-bold cursor-pointer z-50 transition">
+      <button id="closeModal" aria-label={T.tancar} title={T.tancar} class="absolute -top-12 right-0 md:-right-8 text-white hover:text-amarilloClub text-4xl font-bold cursor-pointer z-50 transition">
         &times;
       </button>
       
       {/* Imatge ampliada */}
-      <img id="modalImage" src="" alt="Imatge ampliada" class="max-h-[80vh] w-auto object-contain rounded-lg shadow-2xl mb-6" />
+      <img id="modalImage" src="" alt={T.ampliada} class="max-h-[80vh] w-auto object-contain rounded-lg shadow-2xl mb-6" />
       
       {/* 🌟 BOTÓ DESCARREGAR: fons groc del club amb text fosc i hover a brillant */}
-      <a id="downloadBtn" href="" download class="bg-amarilloClub hover:bg-amarilloBrillante text-azulOscuro font-black py-2.5 px-6 rounded-full flex items-center gap-2 transition shadow-lg">
+      <a id="downloadBtn" href="" download class="boto boto-groc bg-amarilloClub hover:bg-amarilloBrillante text-azulOscuro font-black py-2.5 px-6 rounded-none flex items-center gap-2 transition shadow-lg">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-        Descarregar Imatge
+        {T.descarregar}
       </a>
     </div>
   </div>

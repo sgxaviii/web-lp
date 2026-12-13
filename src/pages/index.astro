@@ -3,6 +3,7 @@
 import Container from "../components/container.astro";
 import Cta from "../components/cta.astro";
 import Features from "../components/features.astro";
+import XifresClub from "../components/xifres-club.astro";
 import Hero from "../components/hero.astro";
 import Logos from "../components/logos.astro";
 import Layout from "../layouts/Layout.astro";
@@ -12,6 +13,13 @@ import { sanityClient } from "sanity:client";
 import PatrocinadorsLogos from "../components/patrocinadors.astro";
 import Gallery from "../components/gallery.astro"; 
 import AvisosUrgents from "../components/AvisosUrgents.astro"; // 👈 AFEGEIX AIXÒ AQUÍ
+import { idiomaDe } from "@/i18n";
+
+const titolPagina = {
+  ca: "AEB La Palma - Més que un club, una família",
+  es: "AEB La Palma - Más que un club, una familia",
+  en: "AEB La Palma - More than a club, a family",
+}[idiomaDe(Astro)];
 
 // 🌟 Petició de patrocinadors
 const patrocinadors = await sanityClient.fetch(`*[_type == "patrocinador"]{ nom, logo, link }`);
@@ -27,7 +35,7 @@ const configuracioWeb = await sanityClient.fetch(`
 const fonsDePantalla = configuracioWeb?.imatge_fons || "https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=1920&auto=format&fit=crop";
 ---
 
-<Layout title="AEB La Palma - Més que un club, una família" bgImage={fonsDePantalla}>
+<Layout title={titolPagina} bgImage={fonsDePantalla}>
   
   {/* 🔴 MODIFICAT: La tira d'avisos es col·loca aquí, a dalt de tot de la pàgina */}
   <AvisosUrgents />
@@ -35,6 +43,7 @@ const fonsDePantalla = configuracioWeb?.imatge_fons || "https://images.unsplash.
   <Container>
     <Hero />
     <Features />
+    <XifresClub />
     
     {/* La teva nova finestra al club des de la Base de Dades */}
     <Gallery />

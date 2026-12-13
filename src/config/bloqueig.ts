@@ -5,8 +5,6 @@ export const bloqueig = {
   imatges: true,
   // Pàgines d'esdeveniments atenuades, amb un avís que desapareix tot sol
   esdeveniments: true,
-  // Pàgina d'equipaments atenuada, amb un avís que desapareix tot sol
-  equipaments: true,
 };
 
 export const missatgeImatges = "Imatges no disponibles actualment";

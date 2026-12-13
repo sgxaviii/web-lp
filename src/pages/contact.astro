@@ -4,16 +4,23 @@ import Container from "@/components/container.astro";
 import Sectionhead from "@/components/sectionhead.astro";
 import Layout from "@/layouts/Layout.astro";
 import { Icon } from "astro-icon/components";
+import { idiomaDe } from "@/i18n";
+
+const T = {
+  ca: { pagina: "Contacte", titol: "CONTACTE", desc: "Estem aquí per ajudar-te. Troba'ns ràpidament.", contacta: "Contacta amb nosaltres", text: "Tens cap dubte sobre les inscripcions, equips o activitats? Fes servir el formulari o connecta directament a través dels nostres canals oficials.", pavello: "Pavelló", correu: "Correu electrònic" },
+  es: { pagina: "Contacto", titol: "CONTACTO", desc: "Estamos aquí para ayudarte. Encuéntranos rápidamente.", contacta: "Contacta con nosotros", text: "¿Tienes alguna duda sobre las inscripciones, equipos o actividades? Usa el formulario o contacta directamente a través de nuestros canales oficiales.", pavello: "Pabellón", correu: "Correo electrónico" },
+  en: { pagina: "Contact", titol: "CONTACT", desc: "We're here to help. Find us quickly.", contacta: "Get in touch", text: "Any questions about registration, teams or activities? Use the form or reach us directly through our official channels.", pavello: "Sports hall", correu: "Email" },
+}[idiomaDe(Astro)];
 ---
 
-<Layout title="Contact">
+<Layout title={T.pagina}>
   <Container>
     <Sectionhead>
       {/* Títol estilitzat amb el groc corporatiu */}
       <Fragment slot="title">
-        <span class="text-white">CONTACTE</span><span class="text-amarilloClub">.</span>
+        <span class="text-white">{T.titol}</span><span class="text-amarilloClub">.</span>
       </Fragment>
-      <Fragment slot="desc">Estem aquí per ajudar-te. Troba'ns ràpidament.</Fragment>
+      <Fragment slot="desc">{T.desc}</Fragment>
     </Sectionhead>
 
     <div class="grid md:grid-cols-2 gap-12 mx-auto max-w-5xl mt-16 items-start">
@@ -22,10 +29,10 @@ import { Icon } from "astro-icon/components";
       <div class="space-y-6">
         <div>
           <h2 class="font-black text-2xl text-white uppercase tracking-wider">
-            Contacta amb nosaltres
+            {T.contacta}
           </h2>
           <p class="text-base leading-relaxed text-slate-400 mt-3">
-            Tens cap dubte sobre les inscripcions, equips o activitats? Fes servir el formulari o connecta directament a través dels nostres canals oficials.
+            {T.text}
           </p>
         </div>
 
@@ -37,13 +44,13 @@ import { Icon } from "astro-icon/components";
             href="https://www.google.com/maps/search/?api=1&query=Carrer+del+Canigo%2C+9%2C+08756+La+Palma+de+Cervello%2C+Barcelona%2C+Spain" 
             target="_blank" 
             rel="noopener noreferrer" 
-            class="flex items-center gap-4 p-3.5 rounded-2xl bg-slate-900/50 border border-slate-800/80 hover:border-azulElectrico hover:bg-slate-900 transition duration-200 group"
+            class="flex items-center gap-4 p-3.5 rounded-2xl bg-slate-900/75 border border-slate-800/80 hover:border-azulElectrico hover:bg-slate-900 transition duration-200 group"
           >
             <div class="bg-slate-800 p-2.5 rounded-xl text-amarilloClub group-hover:bg-azulElectrico group-hover:text-white transition duration-200 shrink-0">
               <Icon class="w-5 h-5" name="uil:map-marker" />
             </div>
             <div class="flex flex-col min-w-0">
-              <span class="text-xs text-slate-500 font-medium uppercase tracking-wider">Pavelló</span>
+              <span class="text-xs text-slate-500 font-medium uppercase tracking-wider">{T.pavello}</span>
               <span class="text-sm text-slate-300 font-semibold group-hover:text-white transition truncate">Carrer del Canigó, 9, La Palma</span>
             </div>
           </a>
@@ -51,13 +58,13 @@ import { Icon } from "astro-icon/components";
           {/* Email */}
           <a 
             href="mailto:info@aeblapalma.cat" 
-            class="flex items-center gap-4 p-3.5 rounded-2xl bg-slate-900/50 border border-slate-800/80 hover:border-azulElectrico hover:bg-slate-900 transition duration-200 group"
+            class="flex items-center gap-4 p-3.5 rounded-2xl bg-slate-900/75 border border-slate-800/80 hover:border-azulElectrico hover:bg-slate-900 transition duration-200 group"
           >
             <div class="bg-slate-800 p-2.5 rounded-xl text-amarilloClub group-hover:bg-azulElectrico group-hover:text-white transition duration-200 shrink-0">
               <Icon class="w-5 h-5" name="uil:envelope" />
             </div>
             <div class="flex flex-col min-w-0">
-              <span class="text-xs text-slate-500 font-medium uppercase tracking-wider">Correu electrònic</span>
+              <span class="text-xs text-slate-500 font-medium uppercase tracking-wider">{T.correu}</span>
               <span class="text-sm text-slate-300 font-semibold group-hover:text-white transition truncate">info@aeblapalma.cat</span>
             </div>
           </a>
@@ -67,7 +74,7 @@ import { Icon } from "astro-icon/components";
             href="https://api.whatsapp.com/send/?phone=34644279680&text&type=phone_number&app_absent=0" 
             target="_blank" 
             rel="noopener noreferrer" 
-            class="flex items-center gap-4 p-3.5 rounded-2xl bg-slate-900/50 border border-slate-800/80 hover:border-emerald-600 hover:bg-slate-900 transition duration-200 group"
+            class="flex items-center gap-4 p-3.5 rounded-2xl bg-slate-900/75 border border-slate-800/80 hover:border-emerald-600 hover:bg-slate-900 transition duration-200 group"
           >
             <div class="bg-slate-800 p-2.5 rounded-xl text-emerald-500 group-hover:bg-emerald-600 group-hover:text-white transition duration-200 shrink-0">
               <Icon class="w-5 h-5" name="uil:whatsapp" />
@@ -85,7 +92,7 @@ import { Icon } from "astro-icon/components";
               target="_blank" 
               rel="noopener noreferrer" 
               title="Instagram"
-              class="flex justify-center items-center p-4 rounded-xl bg-slate-900/50 border border-slate-800 hover:border-pink-500 text-slate-400 hover:text-pink-500 hover:bg-slate-900 transition duration-200"
+              class="flex justify-center items-center p-4 rounded-xl bg-slate-900/75 border border-slate-800 hover:border-pink-500 text-slate-400 hover:text-pink-500 hover:bg-slate-900 transition duration-200"
             >
               <Icon class="w-6 h-6" name="uil:instagram" />
             </a>
@@ -95,7 +102,7 @@ import { Icon } from "astro-icon/components";
               target="_blank" 
               rel="noopener noreferrer" 
               title="Facebook"
-              class="flex justify-center items-center p-4 rounded-xl bg-slate-900/50 border border-slate-800 hover:border-blue-500 text-slate-400 hover:text-blue-500 hover:bg-slate-900 transition duration-200"
+              class="flex justify-center items-center p-4 rounded-xl bg-slate-900/75 border border-slate-800 hover:border-blue-500 text-slate-400 hover:text-blue-500 hover:bg-slate-900 transition duration-200"
             >
               <Icon class="w-6 h-6" name="uil:facebook" />
             </a>
@@ -105,7 +112,7 @@ import { Icon } from "astro-icon/components";
               target="_blank" 
               rel="noopener noreferrer" 
               title="TikTok"
-              class="flex justify-center items-center p-4 rounded-xl bg-slate-900/50 border border-slate-800 hover:border-red-500 text-slate-400 hover:text-red-500 hover:bg-slate-900 transition duration-200"
+              class="flex justify-center items-center p-4 rounded-xl bg-slate-900/75 border border-slate-800 hover:border-red-500 text-slate-400 hover:text-red-500 hover:bg-slate-900 transition duration-200"
             >
               <Icon class="w-6 h-6" name="simple-icons:tiktok" />
             </a>
@@ -115,7 +122,7 @@ import { Icon } from "astro-icon/components";
               target="_blank" 
               rel="noopener noreferrer" 
               title="Twitter / X"
-              class="flex justify-center items-center p-4 rounded-xl bg-slate-900/50 border border-slate-800 hover:border-sky-400 text-slate-400 hover:text-sky-400 hover:bg-slate-900 transition duration-200"
+              class="flex justify-center items-center p-4 rounded-xl bg-slate-900/75 border border-slate-800 hover:border-sky-400 text-slate-400 hover:text-sky-400 hover:bg-slate-900 transition duration-200"
             >
               <Icon class="w-6 h-6" name="uil:twitter" />
             </a>
@@ -125,7 +132,7 @@ import { Icon } from "astro-icon/components";
       </div>
 
       {/* COLUMNA DRETA: Formulari estilitzat fosc */}
-      <div class="bg-slate-900/40 border border-slate-800 p-6 md:p-8 rounded-3xl shadow-xl shadow-slate-950/20">
+      <div class="bg-slate-900/65 border border-slate-800 p-6 md:p-8 rounded-3xl shadow-xl shadow-slate-950/20">
         <Contactform />
       </div>
 

@@ -5,6 +5,49 @@ import BloqueigPagina from "@/components/BloqueigPagina.astro";
 import { bloqueig } from "@/config/bloqueig";
 import Container from "@/components/container.astro";
 import { Icon } from "astro-icon/components";
+import { idiomaDe } from "@/i18n";
+
+const idioma = idiomaDe(Astro);
+// Textos fixos i contingut per defecte (mentre no hi hagi la presentació a Sanity).
+// A l'escaleta, `tipus` decideix el color de l'etiqueta (directe, destacat) sigui quin sigui l'idioma.
+const T = {
+  ca: {
+    titolHero: "Presentació Oficial", subtitolHero: "Equips Temporada 2026", descripcioHero: "Tornem a omplir el poliesportiu d'il·lusió! Vine a gaudir de la gran festa del club on presentarem tots els equips, jugadors, jugadores i cos tècnic que defensaran els nostres colors aquesta temporada.",
+    detalls: [["Ubicació", "Poliesportiu Municipal de La Palma"], ["Hora d'Inici", "17:30 h (Obertura de portes 17:00 h)"], ["Fotografia Oficial", "Sessió de fotos individual i d'equip."], ["Sorteig i Rifa", "Gran sorteig de material esportiu del club."]],
+    escaleta: [["Obertura de portes i concentració de jugadors/es", "Confirmat"], ["Inici de la desfilada d'equips (de l'Escoleta al Sènior)", "En directe"], ["Parlaments oficials i foto de família de la junta i tècnics", "Destacat"], ["Sorteig de la rifa de la temporada i cloenda", "Final"]],
+    recomanacions: ["Els jugadors/es han de venir equipats amb l'equipació oficial de joc.", "Es prega als familiars i aficionats ocupar les meitats superiors de la graderia.", "Servei de bar actiu durant tot l'esdeveniment a càrrec del club."],
+    etiqueta: "Esdeveniment Oficial • Poliesportiu Municipal", veureHoraris: "Veure Horaris", mesInfo: "Més informació", altPortada: "Imatge promocional de la Presentació dels Equips",
+    diada: ["Una diada de ", "Bàsquet i Festa"], diadaText: "Gaudirem tots junts de la foto de família, el reconeixement als nostres equips i activitats per a tota la massa social del club.",
+    horariDiada: "Horari de la diada", programa: ["Programa de l'", "Esdeveniment"], programaText: "Consulteu els horaris de convocatòria per a jugadors, tècnics i familiars per al correcte desenvolupament de la festa.",
+    instruccions: "Instruccions d'Interès", infoFamilies: "Informació per a famílies i esportistes:", dubtes: "Per a dubtes de darrera hora sobre la convocatòria dels jugadors, contacteu directament amb el coordinador o l'entrenador del vostre equip.",
+    descarrega: ["Descarrega el ", "Programa Oficial"], dossier: "Obté el dossier digital amb l'ordre complet de la presentació, el llistat d'equips i informació dels patrocinadors.", descarregarPdf: "Descarregar Programa (PDF)",
+    final: ["Us esperem a tots per fer d'aquesta jornada una gran festa del bàsquet.", "Si teniu qualsevol consulta organitzativa, escriviu a ", " o truca al ", "."],
+  },
+  es: {
+    titolHero: "Presentación Oficial", subtitolHero: "Equipos Temporada 2026", descripcioHero: "¡Volvemos a llenar el polideportivo de ilusión! Ven a disfrutar de la gran fiesta del club, donde presentaremos a todos los equipos, jugadores, jugadoras y cuerpo técnico que defenderán nuestros colores esta temporada.",
+    detalls: [["Ubicación", "Polideportivo Municipal de La Palma"], ["Hora de Inicio", "17:30 h (Apertura de puertas 17:00 h)"], ["Fotografía Oficial", "Sesión de fotos individual y de equipo."], ["Sorteo y Rifa", "Gran sorteo de material deportivo del club."]],
+    escaleta: [["Apertura de puertas y concentración de jugadores/as", "Confirmado"], ["Inicio del desfile de equipos (de la Escuelita al Sénior)", "En directo"], ["Discursos oficiales y foto de familia de la junta y técnicos", "Destacado"], ["Sorteo de la rifa de la temporada y clausura", "Final"]],
+    recomanacions: ["Los jugadores/as deben venir con la equipación oficial de juego.", "Se ruega a familiares y aficionados que ocupen la mitad superior de la grada.", "Servicio de bar activo durante todo el evento a cargo del club."],
+    etiqueta: "Evento Oficial • Polideportivo Municipal", veureHoraris: "Ver Horarios", mesInfo: "Más información", altPortada: "Imagen promocional de la Presentación de los Equipos",
+    diada: ["Una jornada de ", "Baloncesto y Fiesta"], diadaText: "Disfrutaremos todos juntos de la foto de familia, el reconocimiento a nuestros equipos y actividades para toda la masa social del club.",
+    horariDiada: "Horario de la jornada", programa: ["Programa del ", "Evento"], programaText: "Consultad los horarios de convocatoria para jugadores, técnicos y familiares para el buen desarrollo de la fiesta.",
+    instruccions: "Instrucciones de Interés", infoFamilies: "Información para familias y deportistas:", dubtes: "Para dudas de última hora sobre la convocatoria de los jugadores, contactad directamente con el coordinador o el entrenador de vuestro equipo.",
+    descarrega: ["Descarga el ", "Programa Oficial"], dossier: "Consigue el dosier digital con el orden completo de la presentación, el listado de equipos e información de los patrocinadores.", descarregarPdf: "Descargar Programa (PDF)",
+    final: ["Os esperamos a todos para hacer de esta jornada una gran fiesta del baloncesto.", "Si tenéis cualquier consulta organizativa, escribid a ", " o llamad al ", "."],
+  },
+  en: {
+    titolHero: "Official Presentation", subtitolHero: "2026 Season Teams", descripcioHero: "We're filling the sports hall with excitement again! Come and enjoy the club's big celebration, where we'll present all the teams, players and coaching staff who will wear our colours this season.",
+    detalls: [["Location", "La Palma Municipal Sports Hall"], ["Start Time", "17:30 (doors open at 17:00)"], ["Official Photos", "Individual and team photo session."], ["Prize Draw", "Big draw for club sports gear."]],
+    escaleta: [["Doors open and players gather", "Confirmed"], ["Team parade begins (from the Basketball School to the Seniors)", "Live"], ["Official speeches and family photo of the board and coaches", "Highlight"], ["Season raffle draw and closing", "Closing"]],
+    recomanacions: ["Players must come wearing the official match kit.", "Families and fans are kindly asked to sit in the upper half of the stands.", "The club will run a bar throughout the event."],
+    etiqueta: "Official Event • Municipal Sports Hall", veureHoraris: "See Schedule", mesInfo: "More information", altPortada: "Team Presentation promotional image",
+    diada: ["A day of ", "Basketball and Celebration"], diadaText: "Together we'll enjoy the family photo, recognition for our teams and activities for the whole club community.",
+    horariDiada: "Schedule of the day", programa: ["Event ", "Programme"], programaText: "Check the call times for players, coaches and families so the celebration runs smoothly.",
+    instruccions: "Useful Instructions", infoFamilies: "Information for families and players:", dubtes: "For last-minute questions about player call-ups, contact your team's coordinator or coach directly.",
+    descarrega: ["Download the ", "Official Programme"], dossier: "Get the digital booklet with the full running order, the team list and sponsor information.", descarregarPdf: "Download Programme (PDF)",
+    final: ["We look forward to seeing you all at this big basketball celebration.", "For any organisational questions, write to ", " or call ", "."],
+  },
+}[idioma];
 
 // 🌟 Importem el client i el generador d'imatges de Sanity
 import { sanityClient } from "sanity:client";
@@ -28,50 +71,34 @@ const dadesPresentacio = await sanityClient.fetch(`*[_type == "presentacioEquips
 }`);
 
 // 🌟 Dades de seguretat (Fallbacks) per si encara no estan definides a Sanity
-const titolHero = dadesPresentacio?.titolHero || "Presentació Oficial";
-const subtitolHero = dadesPresentacio?.subtitolHero || "Equips Temporada 2026";
-const descripcioHero = dadesPresentacio?.descripcioHero || "Tornem a omplir el poliesportiu d'il·lusió! Vine a gaudir de la gran festa del club on presentarem tots els equips, jugadors, jugadores i cos tècnic que defensaran els nostres colors aquesta temporada.";
+const titolHero = dadesPresentacio?.titolHero || T.titolHero;
+const subtitolHero = dadesPresentacio?.subtitolHero || T.subtitolHero;
+const descripcioHero = dadesPresentacio?.descripcioHero || T.descripcioHero;
 
 const imatgePortada = dadesPresentacio?.imatgePortada 
   ? urlFor(dadesPresentacio.imatgePortada).width(800).height(600).fit("crop").url()
   : "https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=800&auto=format&fit=crop";
 
-const detallsEsdeveniment = dadesPresentacio?.detalls || [
-  { 
-    titol: "Ubicació", 
-    descripcio: "Poliesportiu Municipal de La Palma", 
-    icona: "uil:map-marker",
-    enllac: "https://maps.google.com" 
-  },
-  { 
-    titol: "Hora d'Inici", 
-    descripcio: "17:30 h (Obertura de portes 17:00 h)", 
-    icona: "uil:clock" 
-  },
-  { 
-    titol: "Fotografia Oficial", 
-    descripcio: "Sessió de fotos individual i d'equip.", 
-    icona: "uil:camera" 
-  },
-  { 
-    titol: "Sorteig i Rifa", 
-    descripcio: "Gran sorteig de material esportiu del club.", 
-    icona: "uil:ticket" 
-  }
-];
+const iconesDetalls = ["uil:map-marker", "uil:clock", "uil:camera", "uil:ticket"];
+const detallsEsdeveniment = dadesPresentacio?.detalls || T.detalls.map(([titol, descripcio], i) => ({
+  titol,
+  descripcio,
+  icona: iconesDetalls[i],
+  enllac: i === 0 ? "https://maps.google.com" : undefined,
+}));
 
-const escaleta = dadesPresentacio?.escaleta || [
-  { hora: "17:00 h", activitat: "Obertura de portes i concentració de jugadors/es", estat: "Confirmat" },
-  { hora: "17:30 h", activitat: "Inici de la desfilada d'equips (de l'Escoleta al Sènior)", estat: "En directe" },
-  { hora: "18:45 h", activitat: "Parlaments oficials i foto de família de la junta i tècnics", estat: "Destacat" },
-  { hora: "19:15 h", activitat: "Sorteig de la rifa de la temporada i cloenda", estat: "Final" }
-];
+const horesEscaleta = ["17:00 h", "17:30 h", "18:45 h", "19:15 h"];
+const tipusEscaleta = ["", "directe", "destacat", ""];
+const escaleta = dadesPresentacio?.escaleta || T.escaleta.map(([activitat, estat], i) => ({
+  hora: horesEscaleta[i],
+  activitat,
+  estat,
+  tipus: tipusEscaleta[i],
+}));
+// Color de l'etiqueta: pel `tipus` (contingut per defecte) o pel text en català (contingut de Sanity)
+const tipusDe = (item) => item.tipus ?? (item.estat === "En directe" ? "directe" : item.estat === "Destacat" ? "destacat" : "");
 
-const recomanacions = dadesPresentacio?.recomanacions || [
-  "Els jugadors/es han de venir equipats amb l'equipació oficial de joc.",
-  "Es prega als familiars i aficionats ocupar les meitats superiors de la graderia.",
-  "Servei de bar actiu durant tot l'esdeveniment a càrrec del club."
-];
+const recomanacions = dadesPresentacio?.recomanacions || T.recomanacions;
 
 const linkPrograma = dadesPresentacio?.linkPrograma || dadesPresentacio?.programaUrl || "#";
 const emailContacte = dadesPresentacio?.emailContacte || "info@aeblapalma.cat";
@@ -79,7 +106,7 @@ const telefonContacte = dadesPresentacio?.telefonContacte || "93 000 00 00";
 ---
 
 <Layout title={`${titolHero} - ${subtitolHero}`}>
-  <BloqueigPagina actiu={bloqueig.esdeveniments} missatge="Esdeveniments encara no disponibles" />
+  <BloqueigPagina actiu={bloqueig.esdeveniments} />
   <Container>
     <div class="mt-14 relative z-10">
       
@@ -88,8 +115,8 @@ const telefonContacte = dadesPresentacio?.telefonContacte || "93 000 00 00";
       ========================================= */}
       <section class="grid lg:grid-cols-2 gap-8 items-center pt-8 pb-12">
         <div>
-          <span class="bg-amarilloClub text-azulOscuro uppercase tracking-wider text-xs font-black px-3 py-1 rounded-full shadow-sm">
-            Esdeveniment Oficial • Poliesportiu Municipal
+          <span class="bg-amarilloClub text-azulOscuro uppercase tracking-wider text-xs font-black px-3 py-1 rounded-none shadow-sm">
+            {T.etiqueta}
           </span>
           <h1 class="text-5xl lg:text-6xl font-black text-slate-50 mt-4 uppercase tracking-tight leading-none">
             {titolHero} <br />
@@ -102,16 +129,16 @@ const telefonContacte = dadesPresentacio?.telefonContacte || "93 000 00 00";
           <div class="mt-8 flex flex-col sm:flex-row gap-4">
             <a 
               href="#programa"
-              class="inline-flex items-center justify-center gap-2 bg-azulElectrico hover:bg-azulOscuro text-white font-black px-8 py-4 rounded-2xl transition duration-200 shadow-lg"
+              class="boto boto-blau inline-flex items-center justify-center gap-2 bg-azulElectrico hover:bg-azulOscuro text-white font-black px-8 py-4 rounded-2xl transition duration-200 shadow-lg"
             >
               <Icon class="w-5 h-5" name="uil:schedule" />
-              Veure Horaris
+              {T.veureHoraris}
             </a>
             <a 
               href="#info" 
-              class="inline-flex items-center justify-center gap-2 border-2 border-slate-700 hover:border-amarilloClub bg-slate-900/40 text-slate-300 hover:text-amarilloClub font-bold px-8 py-4 rounded-2xl transition duration-200"
+              class="boto boto-fosc inline-flex items-center justify-center gap-2 border-2 border-slate-700 hover:border-amarilloClub bg-slate-900/65 text-slate-300 hover:text-amarilloClub font-bold px-8 py-4 rounded-2xl transition duration-200"
             >
-              Més informació
+              {T.mesInfo}
             </a>
           </div>
         </div>
@@ -121,7 +148,7 @@ const telefonContacte = dadesPresentacio?.telefonContacte || "93 000 00 00";
           <div class="absolute -inset-1.5 bg-gradient-to-r from-azulElectrico to-amarilloClub rounded-3xl blur opacity-30"></div>
           <img 
             src={imatgePortada} 
-            alt="Imatge promocional de la Presentació dels Equips" 
+            alt={T.altPortada} 
             class="relative w-full h-[350px] md:h-[450px] object-cover rounded-3xl border border-slate-800 shadow-2xl"
           />
         </div>
@@ -135,10 +162,10 @@ const telefonContacte = dadesPresentacio?.telefonContacte || "93 000 00 00";
       <section id="info" class="scroll-mt-20">
         <div class="text-center max-w-2xl mx-auto">
           <h2 class="text-3xl lg:text-4xl font-black text-slate-50 uppercase">
-            Una diada de <span class="text-azulClaro">Bàsquet i Festa</span>
+            {T.diada[0]}<span class="text-azulClaro">{T.diada[1]}</span>
           </h2>
           <p class="text-slate-400 mt-3">
-            Gaudirem tots junts de la foto de família, el reconeixement als nostres equips i activitats per a tota la massa social del club.
+            {T.diadaText}
           </p>
         </div>
 
@@ -152,7 +179,7 @@ const telefonContacte = dadesPresentacio?.telefonContacte || "93 000 00 00";
                 href={detall.enllac}
                 target={téEnllac ? "_blank" : undefined}
                 rel={téEnllac ? "noopener noreferrer" : undefined}
-                class={`bg-slate-900/60 p-6 rounded-2xl border border-slate-800/80 shadow-sm transition duration-200 flex flex-col items-start group ${
+                class={`bg-slate-900/80 p-6 rounded-2xl border border-slate-800/80 shadow-sm transition duration-200 flex flex-col items-start group ${
                   téEnllac ? 'hover:shadow-md hover:border-slate-700 cursor-pointer' : ''
                 }`}
               >
@@ -179,30 +206,30 @@ const telefonContacte = dadesPresentacio?.telefonContacte || "93 000 00 00";
       {/* =========================================
           SECCIÓ: PROGRAMA I RECOMANACIONS
       ========================================= */}
-      <section id="programa" class="mt-24 bg-slate-900/60 text-white p-8 md:p-12 rounded-3xl border border-slate-800 shadow-xl scroll-mt-20">
+      <section id="programa" class="mt-24 bg-slate-900/80 text-white p-8 md:p-12 rounded-3xl border border-slate-800 shadow-xl scroll-mt-20">
         <div class="grid lg:grid-cols-2 gap-12 items-start">
           
           <div>
             <span class="text-amarilloClub font-black text-xs uppercase tracking-widest">
-              Horari de la diada
+              {T.horariDiada}
             </span>
             <h2 class="text-3xl lg:text-4xl font-black text-white uppercase mt-2">
-              Programa de l'<span class="text-amarilloClub">Esdeveniment</span>
+              {T.programa[0]}<span class="text-amarilloClub">{T.programa[1]}</span>
             </h2>
             <p class="text-slate-300 mt-4 leading-relaxed">
-              Consulteu els horaris de convocatòria per a jugadors, tècnics i familiars per al correcte desenvolupament de la festa.
+              {T.programaText}
             </p>
 
             <div class="mt-8 space-y-3">
               {escaleta.map((item) => (
-                <div class="flex items-center justify-between bg-slate-950/60 px-4 py-3 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between bg-slate-950/80 px-4 py-3 rounded-xl border border-slate-800">
                   <div>
                     <p class="font-bold text-white text-sm md:text-base">{item.activitat}</p>
                     <p class="text-xs text-slate-400">{item.hora}</p>
                   </div>
                   <span class={`text-[10px] font-black uppercase px-2.5 py-1 rounded-md ${
-                    item.estat === "En directe" ? 'bg-orange-950/40 text-orange-400 border border-orange-800/40' : 
-                    item.estat === "Destacat" ? 'bg-amarilloClub text-azulOscuro' : 'bg-azulElectrico text-white'
+                    tipusDe(item) === "directe" ? 'bg-orange-950/40 text-orange-400 border border-orange-800/40' : 
+                    tipusDe(item) === "destacat" ? 'bg-amarilloClub text-azulOscuro' : 'bg-azulElectrico text-white'
                   }`}>
                     {item.estat}
                   </span>
@@ -212,14 +239,14 @@ const telefonContacte = dadesPresentacio?.telefonContacte || "93 000 00 00";
           </div>
 
           {/* Recomanacions i notes organitzatives */}
-          <div class="bg-slate-950/80 p-6 md:p-8 rounded-2xl border border-slate-800 shadow-inner">
+          <div class="bg-slate-950/90 p-6 md:p-8 rounded-2xl border border-slate-800 shadow-inner">
             <h3 class="text-2xl font-black text-amarilloClub uppercase mb-4">
-              Instruccions d'Interès
+              {T.instruccions}
             </h3>
             
             {recomanacions.length > 0 && (
-              <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-800">
-                <h4 class="font-bold text-white text-sm mb-3">📢 Informació per a famílies i esportistes:</h4>
+              <div class="bg-slate-900/75 p-4 rounded-xl border border-slate-800">
+                <h4 class="font-bold text-white text-sm mb-3"><Icon name="uil:megaphone" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5 text-amarilloClub" />{T.infoFamilies}</h4>
                 <ul class="text-xs md:text-sm text-slate-300 list-disc list-inside space-y-2 leading-relaxed">
                   {recomanacions.map((recomanacio) => (
                     <li>{recomanacio}</li>
@@ -229,7 +256,7 @@ const telefonContacte = dadesPresentacio?.telefonContacte || "93 000 00 00";
             )}
 
             <div class="mt-6 pt-4 border-t border-slate-800/80 text-xs text-slate-400">
-              <p>Per a dubtes de darrera hora sobre la convocatòria dels jugadors, contacteu directament amb el coordinador o l'entrenador del vostre equip.</p>
+              <p>{T.dubtes}</p>
             </div>
           </div>
 
@@ -239,18 +266,18 @@ const telefonContacte = dadesPresentacio?.telefonContacte || "93 000 00 00";
       {/* =========================================
           SECCIÓ: DESCARREGAR PROGRAMA / CONTACTE
       ========================================= */}
-      <section id="descarrega" class="mt-24 bg-slate-900/60 text-white p-8 md:p-12 rounded-3xl border border-slate-800 shadow-xl">
-        <div class="bg-slate-950/80 border border-slate-800 p-8 md:p-12 rounded-2xl shadow-inner text-center">
+      <section id="descarrega" class="mt-24 bg-slate-900/80 text-white p-8 md:p-12 rounded-3xl border border-slate-800 shadow-xl">
+        <div class="bg-slate-950/90 border border-slate-800 p-8 md:p-12 rounded-2xl shadow-inner text-center">
           
           <div class="bg-azulElectrico/15 text-azulClaro w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-6 border border-azulElectrico/20">
             <Icon class="w-7 h-7" name="uil:file-download-alt" />
           </div>
           
           <h2 class="text-3xl lg:text-4xl font-black text-white uppercase">
-            Descarrega el <span class="text-amarilloClub">Programa Oficial</span>
+            {T.descarrega[0]}<span class="text-amarilloClub">{T.descarrega[1]}</span>
           </h2>
           <p class="text-slate-300 mt-4 max-w-xl mx-auto leading-relaxed text-sm md:text-base">
-            Obté el dossier digital amb l'ordre complet de la presentació, el llistat d'equips i informació dels patrocinadors.
+            {T.dossier}
           </p>
 
           <div class="mt-8 flex justify-center">
@@ -258,16 +285,16 @@ const telefonContacte = dadesPresentacio?.telefonContacte || "93 000 00 00";
               href={linkPrograma} 
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-3 bg-azulElectrico hover:bg-azulOscuro text-white font-black px-10 py-5 rounded-2xl transition duration-200 shadow-lg hover:shadow-azulElectrico/25"
+              class="boto boto-blau inline-flex items-center justify-center gap-3 bg-azulElectrico hover:bg-azulOscuro text-white font-black px-10 py-5 rounded-2xl transition duration-200 shadow-lg hover:shadow-azulElectrico/25"
             >
               <Icon class="w-6 h-6" name="uil:document-info" />
-              Descarregar Programa (PDF)
+              {T.descarregarPdf}
             </a>
           </div>
 
           <p class="text-xs text-slate-400 mt-8 leading-relaxed">
-            Us esperem a tots per fer d'aquesta jornada una gran festa del bàsquet. <br class="hidden sm:inline" />
-            Si teniu qualsevol consulta organitzativa, escriviu a <span class="font-bold text-white">{emailContacte}</span> o truca al <span class="font-bold text-white">{telefonContacte}</span>.
+            {T.final[0]} <br class="hidden sm:inline" />
+            {T.final[1]}<span class="font-bold text-white">{emailContacte}</span>{T.final[2]}<span class="font-bold text-white">{telefonContacte}</span>{T.final[3]}
           </p>
         </div>
       </section>

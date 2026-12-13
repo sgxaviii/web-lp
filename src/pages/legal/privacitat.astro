@@ -1,75 +1,149 @@
 ---
 // src/pages/legal/privacitat.astro
+// Política de privacitat en català, castellà i anglès. Els textos amb <strong> són HTML (set:html).
+// Dades de l'entitat iguals que a l'Avís legal (NIF i domicili).
 import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/container.astro";
+import { idiomaDe } from "@/i18n";
+
+const CORREU = '<strong>info@aeblapalma.cat</strong>';
+const CORREU_CAIXA = '<strong class="text-amber-950">info@aeblapalma.cat</strong>';
+
+const T = {
+  ca: {
+    pagina: "Política de Privacitat - AEB La Palma",
+    etiqueta: "Protecció de dades personals (RGPD)",
+    titol: "Política de Privacitat",
+    intro: "A l'<strong>AEB La Palma</strong> ens prenem molt seriosament la privacitat i la protecció de les dades personals dels nostres jugadors, familiars, socis i usuaris del web. D'acord amb el Reglament (UE) 2016/679 (RGPD) i la Llei Orgànica 3/2018 (LOPDGDD), us informem de com tractem les vostres dades.",
+    responsable: ["1. Responsable del Tractament", `L'entitat responsable de les vostres dades és l'<strong>ASSOCIACIO ESPORTIVA BASQUETBOL LA PALMA DE CERVELLO</strong> (AEB La Palma), amb NIF <strong>G66940214</strong> i domicili al Carrer del Canigó, 9, 08756 La Palma de Cervelló. Correu electrònic de contacte: ${CORREU}.`],
+    finalitat: ["2. Finalitat del Tractament", "Tractem les dades personals amb les següents finalitats:"],
+    finalitats: [
+      "<strong>Gestió esportiva i administrativa:</strong> Inscripció de jugadors/es, llicències federatives, cobrament de quotes i planificació d'equips.",
+      "<strong>Comunicació amb les famílies:</strong> Enviament de notificacions d'entrenaments, partits, convocatòries i activitats extraordinàries.",
+      "<strong>Gestió d'esdeveniments i inscripcions:</strong> Tràmits d'inscripció per al Torneig 3x3 d'Estiu, casals o activitats socials.",
+      "<strong>Drets d'imatge i difusió de les nostres activitats:</strong> Publicació de fotografies i vídeos a la pàgina web i xarxes socials del club (vegeu el detall a sota).",
+    ],
+    imatges: [
+      "Tractament d'imatges i drets d'imatge de l'entitat",
+      "Atesa la naturalesa de la nostra entitat esportiva, durant la temporada, entrenaments, partits oficials, presentacions i esdeveniments especials (com el Torneig 3x3), es realitzen materials gràfics i audiovisuals per tal de publicar-los i difondre'ls a la nostra web i xarxes socials oficials amb motiu informatiu, històric o de promoció.",
+    ],
+    imatgesPunts: [
+      "<strong>Consentiment explícit i signat:</strong> Totes les fotografies i vídeos dels nostres jugadors, entrenadors, delegats i col·laboradors es publiquen sota el consentiment signat prèviament en la fitxa d'inscripció anual del club o en el formulari d'inscripció als nostres esdeveniments (com el 3x3 d'estiu).",
+      "<strong>Menors de 14 anys:</strong> Per a la publicació d'imatges on apareguin clarament identificables jugadors o participants menors de 14 anys, disposem de l'autorització explícita i per escrit signada pels pares, mares o tutors legals del menor.",
+      "<strong>Finalitat d'ús:</strong> Les imatges s'utilitzen exclusivament per il·lustrar l'activitat esportiva de l'AEB La Palma (galeries de fotos, llistats de plantilles, notícies de partits o difusió d'esdeveniments). Mai es cediran ni es vendran a tercers amb fins comercials o lucratius.",
+      `<strong>Dret de revocació (Dret d'Imatge i Oblit):</strong> Qualsevol jugador/a, entrenador/a (o pare/mare/tutor legal en cas de menors) pot sol·licitar en qualsevol moment la retirada immediata d'una fotografia publicada a la pàgina web o a les xarxes socials si considera que afecta la seva intimitat. Només cal que enviï un correu indicant la foto a ${CORREU_CAIXA} i procedirem a retirar-la en un termini màxim de 48 hores laborables.`,
+    ],
+    seccions: [
+      ["3. Legitimació del Tractament", "La base legal per al tractament de les vostres dades identificatives d'inscripció és el compliment de la relació esportiva/contractual. El tractament i publicació de fotografies es realitza exclusivament sota la legitimació del vostre consentiment lliure i exprés."],
+      ["4. Destinataris de les dades", "Les dades no seran comunicades a tercers excepte obligació legal, tramitació de llicències amb la Federació Catalana de Basquetbol, o a les nostres plataformes de gestió administrativa i proveïdors de serveis web sota rigorosos contractes de confidencialitat."],
+      ["5. Conservació de les dades", "Les dades administratives es conservaran durant la relació de soci/jugador de la temporada i, posteriorment, durant els terminis legals d'obligació. Les imatges i records de la història de l'AEB La Palma a les galeries d'edicions passades es conservaran com a arxiu històric de l'entitat, excepte si un interessat exerceix el seu dret de supressió."],
+      ["6. Drets dels usuaris", `Podeu exercir els vostres drets d'<strong>accés, rectificació, supressió, oposició, limitació del tractament i portabilitat</strong> de les vostres dades enviant un correu a ${CORREU}, adjuntant-hi una còpia del DNI de l'afectat per tal de validar la identitat. Si creieu que els vostres drets no han estat atesos correctament, podeu interposar una reclamació davant l'Autoritat Catalana de Protecció de Dades (APDCAT).`],
+    ],
+  },
+  es: {
+    pagina: "Política de Privacidad - AEB La Palma",
+    etiqueta: "Protección de datos personales (RGPD)",
+    titol: "Política de Privacidad",
+    intro: "En el <strong>AEB La Palma</strong> nos tomamos muy en serio la privacidad y la protección de los datos personales de nuestros jugadores, familiares, socios y usuarios de la web. De acuerdo con el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD), os informamos de cómo tratamos vuestros datos.",
+    responsable: ["1. Responsable del Tratamiento", `La entidad responsable de vuestros datos es la <strong>ASSOCIACIO ESPORTIVA BASQUETBOL LA PALMA DE CERVELLO</strong> (AEB La Palma), con NIF <strong>G66940214</strong> y domicilio en Carrer del Canigó, 9, 08756 La Palma de Cervelló. Correo electrónico de contacto: ${CORREU}.`],
+    finalitat: ["2. Finalidad del Tratamiento", "Tratamos los datos personales con las siguientes finalidades:"],
+    finalitats: [
+      "<strong>Gestión deportiva y administrativa:</strong> Inscripción de jugadores/as, licencias federativas, cobro de cuotas y planificación de equipos.",
+      "<strong>Comunicación con las familias:</strong> Envío de notificaciones de entrenamientos, partidos, convocatorias y actividades extraordinarias.",
+      "<strong>Gestión de eventos e inscripciones:</strong> Trámites de inscripción para el Torneo 3x3 de Verano, casales o actividades sociales.",
+      "<strong>Derechos de imagen y difusión de nuestras actividades:</strong> Publicación de fotografías y vídeos en la página web y las redes sociales del club (véase el detalle más abajo).",
+    ],
+    imatges: [
+      "Tratamiento de imágenes y derechos de imagen de la entidad",
+      "Dada la naturaleza de nuestra entidad deportiva, durante la temporada, los entrenamientos, los partidos oficiales, las presentaciones y los eventos especiales (como el Torneo 3x3) se realizan materiales gráficos y audiovisuales para publicarlos y difundirlos en nuestra web y redes sociales oficiales con fines informativos, históricos o de promoción.",
+    ],
+    imatgesPunts: [
+      "<strong>Consentimiento explícito y firmado:</strong> Todas las fotografías y vídeos de nuestros jugadores, entrenadores, delegados y colaboradores se publican bajo el consentimiento firmado previamente en la ficha de inscripción anual del club o en el formulario de inscripción a nuestros eventos (como el 3x3 de verano).",
+      "<strong>Menores de 14 años:</strong> Para publicar imágenes en las que aparezcan claramente identificables jugadores o participantes menores de 14 años, disponemos de la autorización explícita y por escrito firmada por los padres, madres o tutores legales del menor.",
+      "<strong>Finalidad de uso:</strong> Las imágenes se utilizan exclusivamente para ilustrar la actividad deportiva del AEB La Palma (galerías de fotos, listados de plantillas, noticias de partidos o difusión de eventos). Nunca se cederán ni se venderán a terceros con fines comerciales o lucrativos.",
+      `<strong>Derecho de revocación (Derecho de Imagen y Olvido):</strong> Cualquier jugador/a o entrenador/a (o padre/madre/tutor legal en el caso de menores) puede solicitar en cualquier momento la retirada inmediata de una fotografía publicada en la página web o en las redes sociales si considera que afecta a su intimidad. Solo tiene que enviar un correo indicando la foto a ${CORREU_CAIXA} y procederemos a retirarla en un plazo máximo de 48 horas laborables.`,
+    ],
+    seccions: [
+      ["3. Legitimación del Tratamiento", "La base legal para el tratamiento de vuestros datos identificativos de inscripción es el cumplimiento de la relación deportiva/contractual. El tratamiento y la publicación de fotografías se realizan exclusivamente bajo la legitimación de vuestro consentimiento libre y expreso."],
+      ["4. Destinatarios de los datos", "Los datos no se comunicarán a terceros salvo obligación legal, tramitación de licencias con la Federació Catalana de Basquetbol, o a nuestras plataformas de gestión administrativa y proveedores de servicios web bajo rigurosos contratos de confidencialidad."],
+      ["5. Conservación de los datos", "Los datos administrativos se conservarán durante la relación de socio/jugador de la temporada y, posteriormente, durante los plazos legalmente obligatorios. Las imágenes y los recuerdos de la historia del AEB La Palma en las galerías de ediciones pasadas se conservarán como archivo histórico de la entidad, salvo que una persona interesada ejerza su derecho de supresión."],
+      ["6. Derechos de los usuarios", `Podéis ejercer vuestros derechos de <strong>acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad</strong> de vuestros datos enviando un correo a ${CORREU}, adjuntando una copia del DNI de la persona afectada para validar su identidad. Si creéis que vuestros derechos no han sido atendidos correctamente, podéis presentar una reclamación ante la Autoritat Catalana de Protecció de Dades (APDCAT).`],
+    ],
+  },
+  en: {
+    pagina: "Privacy Policy - AEB La Palma",
+    etiqueta: "Personal data protection (GDPR)",
+    titol: "Privacy Policy",
+    intro: "At <strong>AEB La Palma</strong> we take the privacy and protection of the personal data of our players, families, members and website users very seriously. In accordance with Regulation (EU) 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD), we explain below how we process your data.",
+    responsable: ["1. Data Controller", `The entity responsible for your data is the <strong>ASSOCIACIO ESPORTIVA BASQUETBOL LA PALMA DE CERVELLO</strong> (AEB La Palma), tax ID (NIF) <strong>G66940214</strong>, with its registered address at Carrer del Canigó, 9, 08756 La Palma de Cervelló (Spain). Contact email: ${CORREU}.`],
+    finalitat: ["2. Purposes of Processing", "We process personal data for the following purposes:"],
+    finalitats: [
+      "<strong>Sports and administrative management:</strong> player registration, federation licences, fee collection and team planning.",
+      "<strong>Communication with families:</strong> notifications about practices, games, call-ups and special activities.",
+      "<strong>Event and registration management:</strong> registration procedures for the Summer 3x3 Tournament, holiday camps or social activities.",
+      "<strong>Image rights and promotion of our activities:</strong> publication of photos and videos on the club's website and social media (see the details below).",
+    ],
+    imatges: [
+      "Processing of images and image rights",
+      "Given the nature of our sports club, photos and videos are produced during the season, practices, official games, presentations and special events (such as the 3x3 Tournament) to be published and shared on our website and official social media for informational, historical or promotional purposes.",
+    ],
+    imatgesPunts: [
+      "<strong>Explicit, signed consent:</strong> All photos and videos of our players, coaches, team delegates and collaborators are published under the consent previously signed on the club's annual registration form or on the registration form for our events (such as the summer 3x3).",
+      "<strong>Children under 14:</strong> To publish images in which players or participants under 14 are clearly identifiable, we hold explicit written authorisation signed by the child's parents or legal guardians.",
+      "<strong>Purpose of use:</strong> Images are used exclusively to illustrate AEB La Palma's sporting activity (photo galleries, squad lists, game reports or event promotion). They will never be transferred or sold to third parties for commercial or profit-making purposes.",
+      `<strong>Right to withdraw consent (image rights and right to be forgotten):</strong> Any player or coach (or parent or legal guardian, in the case of minors) may at any time request the immediate removal of a photo published on the website or on social media if they feel it affects their privacy. Simply send an email identifying the photo to ${CORREU_CAIXA} and we will remove it within a maximum of 48 working hours.`,
+    ],
+    seccions: [
+      ["3. Legal Basis for Processing", "The legal basis for processing your registration and identification data is the performance of the sporting/contractual relationship. Photos are processed and published solely on the basis of your free and express consent."],
+      ["4. Recipients of the Data", "Data will not be disclosed to third parties except where required by law, for processing licences with the Catalan Basketball Federation (Federació Catalana de Basquetbol), or to our administrative management platforms and web service providers under strict confidentiality agreements."],
+      ["5. Data Retention", "Administrative data will be kept for the duration of the member/player relationship during the season and, afterwards, for the legally required periods. Images and memories of AEB La Palma's history in the galleries of past editions will be kept as the club's historical archive, unless a data subject exercises their right to erasure."],
+      ["6. Users' Rights", `You can exercise your rights of <strong>access, rectification, erasure, objection, restriction of processing and portability</strong> by emailing ${CORREU} with a copy of the data subject's ID document to verify their identity. If you believe your rights have not been properly handled, you can lodge a complaint with the Catalan Data Protection Authority (Autoritat Catalana de Protecció de Dades, APDCAT).`],
+    ],
+  },
+}[idiomaDe(Astro)];
 ---
 
-<Layout title="Política de Privacitat - AEB La Palma">
+<Layout title={T.pagina}>
   <Container>
-    <div class="mt-14 max-w-3xl mx-auto py-12">
-      <span class="bg-slate-100 text-slate-800 uppercase tracking-widest text-xs font-bold px-3 py-1 rounded-full">
-        Protecció de dades personals (RGPD)
+    <div class="mt-14 mb-16 max-w-3xl mx-auto px-6 py-10 md:px-10 md:py-12 bg-slate-900/80 backdrop-blur-sm border border-slate-800/80">
+      <span class="bg-slate-100 text-slate-800 uppercase tracking-widest text-xs font-bold px-3 py-1 rounded-none">
+        {T.etiqueta}
       </span>
       <h1 class="text-4xl lg:text-5xl font-black text-slate-50 mt-4 uppercase tracking-tight mb-8">
-        Política de Privacitat
+        {T.titol}
       </h1>
 
-      <div class="space-y-6 text-slate-600 leading-relaxed text-sm">
-        <p>
-          A l'<strong>AEB La Palma</strong> ens prenem molt seriosament la privacitat i la protecció de les dades personals dels nostres jugadors, familiars, socis i usuaris del web. D'acord amb el Reglament (UE) 2016/679 (RGPD) i la Llei Orgànica 3/2018 (LOPDGDD), us informem de com tractem les vostres dades.
-        </p>
+      <div class="space-y-6 text-slate-300 leading-relaxed text-sm">
+        <p set:html={T.intro} />
 
-        <h2 class="text-xl font-black text-slate-50 uppercase tracking-tight pt-4">1. Responsable del Tractament</h2>
-        <p>
-          L'entitat responsable de les vostres dades és l'<strong>ASSOCIACIO ESPORTIVA BASQUETBOL LA PALMA DE CERVELLO</strong> (AEB La Palma), amb NIF <strong>[Introdueix NIF]</strong> i domicili a Pavelló Municipal, Carrer de l'Esport, s/n, 08756 La Palma de Cervelló. Correu electrònic de contacte: <strong>info@aeblapalma.cat</strong>.
-        </p>
+        <h2 class="text-xl font-black text-slate-50 uppercase tracking-tight pt-4">{T.responsable[0]}</h2>
+        <p set:html={T.responsable[1]} />
 
-        <h2 class="text-xl font-black text-slate-50 uppercase tracking-tight pt-4">2. Finalitat del Tractament</h2>
-        <p>
-          Tractem les dades personals amb les següents finalitats:
-        </p>
+        <h2 class="text-xl font-black text-slate-50 uppercase tracking-tight pt-4">{T.finalitat[0]}</h2>
+        <p>{T.finalitat[1]}</p>
         <ul class="list-disc pl-6 space-y-2">
-          <li><strong>Gestió esportiva i administrativa:</strong> Inscripció de jugadors/es, llicències federatives, cobrament de quotes i planificació d'equips.</li>
-          <li><strong>Comunicació amb les famílies:</strong> Enviament de notificacions d'entrenaments, partits, convocatòries i activitats extraordinàries.</li>
-          <li><strong>Gestió d'esdeveniments i inscripcions:</strong> Tràmits d'inscripció per al Torneig 3x3 d'Estiu, casals o activitats socials.</li>
-          <li><strong>Drets d'imatge i difusió de les nostres activitats:</strong> Publicació de fotografies i vídeos a la pàgina web i xarxes socials del club (vegeu el detall a sota).</li>
+          {T.finalitats.map((punt) => <li set:html={punt} />)}
         </ul>
 
         {/* 📸 SECCIÓ ESPECIAL I DETALLADA PER AL TRACTAMENT D'IMATGES */}
         <div class="bg-amber-50/60 border border-amber-200 p-6 rounded-2xl my-8">
           <h3 class="text-base font-black text-amber-950 uppercase tracking-tight mb-3 flex items-center gap-2">
-            📸 Tractament d'imatges i drets d'imatge de l'entitat
+            {T.imatges[0]}
           </h3>
           <p class="text-amber-900 text-xs leading-relaxed mb-3">
-            Atesa la naturalesa de la nostra entitat esportiva, durant la temporada, entrenaments, partits oficials, presentacions i esdeveniments especials (com el Torneig 3x3), es realitzen materials gràfics i audiovisuals per tal de publicar-los i difondre'ls a la nostra web i xarxes socials oficials amb motiu informatiu, històric o de promoció.
+            {T.imatges[1]}
           </p>
           <ul class="list-disc pl-5 text-amber-900 text-xs space-y-2">
-            <li><strong>Consentiment explícit i signat:</strong> Totes les fotografies i vídeos dels nostres jugadors, entrenadors, delegats i col·laboradors es publiquen sota el consentiment signat prèviament en la fitxa d'inscripció anual del club o en el formulari d'inscripció als nostres esdeveniments (com el 3x3 d'estiu).</li>
-            <li><strong>Menors de 14 anys:</strong> Per a la publicació d'imatges on apareguin clarament identificables jugadors o participants menors de 14 anys, disposem de l'autorització explícita i per escrit signada pels pares, mares o tutors legals del menor.</li>
-            <li><strong>Finalitat d'ús:</strong> Les imatges s'utilitzen exclusivament per il·lustrar l'activitat esportiva de l'AEB La Palma (galeries de fotos, llistats de plantilles, notícies de partits o difusió d'esdeveniments). Mai es cediran ni es vendran a tercers amb fins comercials o lucratius.</li>
-            <li><strong>Dret de revocació (Dret d'Imatge i Oblit):</strong> Qualsevol jugador/a, entrenador/a (o pare/mare/tutor legal en cas de menors) pot sol·licitar en qualsevol moment la retirada immediata d'una fotografia publicada a la pàgina web o a les xarxes socials si considera que afecta la seva intimitat. Només cal que enviï un correu indicant la foto a <strong class="text-amber-950">info@aeblapalma.cat</strong> i procedirem a retirar-la en un termini màxim de 48 hores laborables.</li>
+            {T.imatgesPunts.map((punt) => <li set:html={punt} />)}
           </ul>
         </div>
 
-        <h2 class="text-xl font-black text-slate-50 uppercase tracking-tight pt-4">3. Legitimació del Tractament</h2>
-        <p>
-          La base legal per al tractament de les vostres dades identificatives d'inscripció és el compliment de la relació esportiva/contractual. El tractament i publicació de fotografies es realitza exclusivament sota la legitimació del vostre consentiment lliure i exprés.
-        </p>
-
-        <h2 class="text-xl font-black text-slate-50 uppercase tracking-tight pt-4">4. Destinataris de les dades</h2>
-        <p>
-          Les dades no seran comunicades a tercers excepte obligació legal, tramitació de llicències amb la Federació Catalana de Basquetbol, o a les nostres plataformes de gestió administrativa i proveïdors de serveis web sota rigorosos contractes de confidencialitat.
-        </p>
-
-        <h2 class="text-xl font-black text-slate-50 uppercase tracking-tight pt-4">5. Conservació de les dades</h2>
-        <p>
-          Les dades administratives es conservaran durant la relació de soci/jugador de la temporada i, posteriorment, durant els terminis legals d'obligació. Les imatges i records de la història de l'AEB La Palma a les galeries d'edicions passades es conservaran com a arxiu històric de l'entitat, excepte si un interessat exerceix el seu dret de supressió.
-        </p>
-
-        <h2 class="text-xl font-black text-slate-50 uppercase tracking-tight pt-4">6. Drets dels usuaris</h2>
-        <p>
-          Podeu exercir els vostres drets d'<strong>accés, rectificació, supressió, oposició, limitació del tractament i portabilitat</strong> de les vostres dades enviant un correu a <strong>info@aeblapalma.cat</strong>, adjuntant-hi una còpia del DNI de l'afectat per tal de validar la identitat. Si creieu que els vostres drets no han estat atesos correctament, podeu interposar una reclamació davant l'Autoritat Catalana de Protecció de Dades (APDCAT).
-        </p>
+        {T.seccions.map(([titol, text]) => (
+          <>
+            <h2 class="text-xl font-black text-slate-50 uppercase tracking-tight pt-4">{titol}</h2>
+            <p set:html={text} />
+          </>
+        ))}
       </div>
     </div>
   </Container>

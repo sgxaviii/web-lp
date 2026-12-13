@@ -1,15 +1,92 @@
 ---
 // src/pages/inscripcions.astro
 import { sanityClient } from "sanity:client";
+import { Icon } from "astro-icon/components";
 import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/container.astro";
 import Sectionhead from "@/components/sectionhead.astro";
+import { idiomaDe } from "@/i18n";
+
+const idioma = idiomaDe(Astro);
+// Textos fixos de la pàgina (els noms i categories dels equips venen de Sanity, en català).
+// Els que porten <strong> o <br/> són HTML i es pinten amb set:html.
+const T = {
+  ca: {
+    pagina: "Inscripcions - AEB La Palma", titol: "Inscripcions AEB La Palma",
+    benvinguda: "Benvingut/da al club, estem molt contents de rebre’t!", senzill: "Formalitzar la inscripció és molt senzill. Només has de seguir aquests passos:",
+    passos: "Passos per a la Inscripció", pas: "PAS",
+    p1titol: "Drets d'Imatge", p1text: "Omple el formulari on pots autoritzar o no al club a fer servir imatges per promocionar la nostra activitat (i d’altres usos legals detallats).", p1boto: "Formulari d'Imatge",
+    p2titol: "Tria Equip i Descarrega", p2text: "Cerca el teu equip a la llista de baix, descarrega els documents d'inscripció que hi trobaràs i emplena'ls.", p2enllac: "Fer clic per anar als equips",
+    p3titol: "Envia els Documents", p3text: "Envia tots els documents d'inscripció escanejats o fotografiats per correu electrònic o WhatsApp a'n Jofre.", p3nota: "Email o WhatsApp disponibles",
+    opcioA: "Opció A: Via Correu Electrònic", assumpte: "Inscripció AEB La Palma", enviarMail: "Enviar Mail", opcioB: (n) => `Opció B: Via WhatsApp (${n})`, missatgeWhatsapp: "Hola! Vull enviar la documentació d'inscripció",
+    interes: "Informació d'interès", asseguranca: "La inscripció de l'AEB La Palma inclou una assegurança d’accidents amb cobertura mèdica.",
+    aclariments: "Aclariments Específics per Categoria", veterans: "Veterans",
+    quotaVeterans: "<strong>Benvingut al club!</strong> La quota per participar de l’activitat 1 dia a la setmana és de <strong>15 €/mes</strong> i de <strong>25 €/mes</strong> per fer-ho dos dies. El primer mes es cobra una <strong>matrícula de 10 €</strong>.",
+    quotaMqb: "<strong>Benvinguda al club!</strong> La quota per participar de l’activitat 1 dia a la setmana és de <strong>15 €/mes</strong> i de <strong>25 €/mes</strong> per fer-ho dos dies. El primer mes es cobra una <strong>matrícula de 10 €</strong>.",
+    cistella: "Informació Cistella Petita", thInfo: "Info Cistella Petita", thEdat: "Edat", thDies: "Dies d'entrenament i horaris", thServeis: "Serveis",
+    escola: "Escola de Bàsquet", edatEscola: "I4 i I5", edatEscobol: "1r i 2 de primària", edatPreminiBlau: "2n i 3r de primària", edatPreminiGroc: "4t de primària", edatMini: "5è de primària en endavant",
+    horariEscola: "<strong>Dilluns:</strong> 16:45 a 18:00 h<br/><strong>Dijous:</strong> 16:45 a 18:00 h",
+    horariPreminiBlau: "<strong>Dilluns:</strong> 16:45 a 18:00 h<br/><strong>Dimecres:</strong> 19 a 20 h (opcional)<br/><strong>Dijous:</strong> 16:45 a 18:00 h",
+    horariPreminiGroc: "<strong>Dilluns:</strong> 17:45 a 19:00 h<br/><strong>Dimecres:</strong> de 19 a 20 h (opcional)<br/><strong>Dijous:</strong> 17:45 a 19:00 h",
+    serveis1: "Recollida al Solell a les 16:30 i transport fins al poliesportiu", serveis2: "Possibilitat de recollida al Solell a les 16:30, transport fins al poliesportiu i Acadèmia de 16:45 a 17:45",
+    notaRecollida: "El document d’<strong>Autorització de Recollida</strong> només l’heu d’omplir i adjuntar si necessiteu fer ús d'aquest servei des de l'escola El Solell.",
+    equipsTitol: "Equips i Activitats", equipsText: "Selecciona el teu equip per accedir al formulari online i descarregar la documentació corresponent.",
+    formulari: "Formulari online", pdf: "PDF Inscripció", recollida: "Autorització Recollida",
+    familia: "Benvingut/da a la família de l'AEB La Palma!", xarxes: "No oblidis seguir-nos a les xarxes socials per estar al dia de tota l'actualitat i partits del club.", instagram: "Segueix-nos a Instagram",
+  },
+  es: {
+    pagina: "Inscripciones - AEB La Palma", titol: "Inscripciones AEB La Palma",
+    benvinguda: "¡Bienvenido/a al club, estamos muy contentos de recibirte!", senzill: "Formalizar la inscripción es muy sencillo. Solo tienes que seguir estos pasos:",
+    passos: "Pasos para la Inscripción", pas: "PASO",
+    p1titol: "Derechos de Imagen", p1text: "Rellena el formulario en el que puedes autorizar o no al club a usar imágenes para promocionar nuestra actividad (y otros usos legales detallados).", p1boto: "Formulario de Imagen",
+    p2titol: "Elige Equipo y Descarga", p2text: "Busca tu equipo en la lista de abajo, descarga los documentos de inscripción que encontrarás y rellénalos.", p2enllac: "Haz clic para ir a los equipos",
+    p3titol: "Envía los Documentos", p3text: "Envía todos los documentos de inscripción escaneados o fotografiados por correo electrónico o WhatsApp a Jofre.", p3nota: "Email o WhatsApp disponibles",
+    opcioA: "Opción A: Por Correo Electrónico", assumpte: "Inscripción AEB La Palma", enviarMail: "Enviar Mail", opcioB: (n) => `Opción B: Por WhatsApp (${n})`, missatgeWhatsapp: "¡Hola! Quiero enviar la documentación de inscripción",
+    interes: "Información de interés", asseguranca: "La inscripción del AEB La Palma incluye un seguro de accidentes con cobertura médica.",
+    aclariments: "Aclaraciones Específicas por Categoría", veterans: "Veteranos",
+    quotaVeterans: "<strong>¡Bienvenido al club!</strong> La cuota para participar en la actividad 1 día a la semana es de <strong>15 €/mes</strong> y de <strong>25 €/mes</strong> para hacerlo dos días. El primer mes se cobra una <strong>matrícula de 10 €</strong>.",
+    quotaMqb: "<strong>¡Bienvenida al club!</strong> La cuota para participar en la actividad 1 día a la semana es de <strong>15 €/mes</strong> y de <strong>25 €/mes</strong> para hacerlo dos días. El primer mes se cobra una <strong>matrícula de 10 €</strong>.",
+    cistella: "Información Cistella Petita", thInfo: "Info Cistella Petita", thEdat: "Edad", thDies: "Días de entrenamiento y horarios", thServeis: "Servicios",
+    escola: "Escuela de Baloncesto", edatEscola: "I4 e I5", edatEscobol: "1.º y 2.º de primaria", edatPreminiBlau: "2.º y 3.º de primaria", edatPreminiGroc: "4.º de primaria", edatMini: "De 5.º de primaria en adelante",
+    horariEscola: "<strong>Lunes:</strong> 16:45 a 18:00 h<br/><strong>Jueves:</strong> 16:45 a 18:00 h",
+    horariPreminiBlau: "<strong>Lunes:</strong> 16:45 a 18:00 h<br/><strong>Miércoles:</strong> 19 a 20 h (opcional)<br/><strong>Jueves:</strong> 16:45 a 18:00 h",
+    horariPreminiGroc: "<strong>Lunes:</strong> 17:45 a 19:00 h<br/><strong>Miércoles:</strong> de 19 a 20 h (opcional)<br/><strong>Jueves:</strong> 17:45 a 19:00 h",
+    serveis1: "Recogida en El Solell a las 16:30 y transporte hasta el polideportivo", serveis2: "Posibilidad de recogida en El Solell a las 16:30, transporte hasta el polideportivo y Academia de 16:45 a 17:45",
+    notaRecollida: "El documento de <strong>Autorización de Recogida</strong> solo tenéis que rellenarlo y adjuntarlo si necesitáis usar este servicio desde la escuela El Solell.",
+    equipsTitol: "Equipos y Actividades", equipsText: "Selecciona tu equipo para acceder al formulario online y descargar la documentación correspondiente.",
+    formulari: "Formulario online", pdf: "PDF Inscripción", recollida: "Autorización Recogida",
+    familia: "¡Bienvenido/a a la familia del AEB La Palma!", xarxes: "No olvides seguirnos en las redes sociales para estar al día de toda la actualidad y los partidos del club.", instagram: "Síguenos en Instagram",
+  },
+  en: {
+    pagina: "Registration - AEB La Palma", titol: "AEB La Palma Registration",
+    benvinguda: "Welcome to the club, we are delighted to have you!", senzill: "Registering is very easy. Just follow these steps:",
+    passos: "Registration Steps", pas: "STEP",
+    p1titol: "Image Rights", p1text: "Fill in the form where you can choose whether the club may use images to promote our activity (and the other legal uses described there).", p1boto: "Image Rights Form",
+    p2titol: "Choose a Team and Download", p2text: "Find your team in the list below, download the registration documents you'll find there and fill them in.", p2enllac: "Click to go to the teams",
+    p3titol: "Send the Documents", p3text: "Send all the registration documents, scanned or photographed, by email or WhatsApp to Jofre.", p3nota: "Email or WhatsApp available",
+    opcioA: "Option A: By Email", assumpte: "AEB La Palma Registration", enviarMail: "Send Email", opcioB: (n) => `Option B: By WhatsApp (${n})`, missatgeWhatsapp: "Hi! I'd like to send the registration documents",
+    interes: "Useful information", asseguranca: "AEB La Palma registration includes accident insurance with medical cover.",
+    aclariments: "Category-Specific Notes", veterans: "Veterans",
+    quotaVeterans: "<strong>Welcome to the club!</strong> The fee to take part one day a week is <strong>€15/month</strong>, or <strong>€25/month</strong> for two days. A <strong>€10 enrolment fee</strong> is charged in the first month.",
+    quotaMqb: "<strong>Welcome to the club!</strong> The fee to take part one day a week is <strong>€15/month</strong>, or <strong>€25/month</strong> for two days. A <strong>€10 enrolment fee</strong> is charged in the first month.",
+    cistella: "Cistella Petita (mini-basketball) information", thInfo: "Cistella Petita", thEdat: "Age", thDies: "Training days and times", thServeis: "Services",
+    escola: "Basketball School", edatEscola: "Ages 4 and 5 (I4, I5)", edatEscobol: "1st and 2nd year of primary school", edatPreminiBlau: "2nd and 3rd year of primary school", edatPreminiGroc: "4th year of primary school", edatMini: "5th year of primary school and up",
+    horariEscola: "<strong>Monday:</strong> 16:45 to 18:00<br/><strong>Thursday:</strong> 16:45 to 18:00",
+    horariPreminiBlau: "<strong>Monday:</strong> 16:45 to 18:00<br/><strong>Wednesday:</strong> 19:00 to 20:00 (optional)<br/><strong>Thursday:</strong> 16:45 to 18:00",
+    horariPreminiGroc: "<strong>Monday:</strong> 17:45 to 19:00<br/><strong>Wednesday:</strong> 19:00 to 20:00 (optional)<br/><strong>Thursday:</strong> 17:45 to 19:00",
+    serveis1: "Pick-up at El Solell school at 16:30 and transport to the sports hall", serveis2: "Optional pick-up at El Solell at 16:30, transport to the sports hall and Academy from 16:45 to 17:45",
+    notaRecollida: "You only need to fill in and attach the <strong>Pick-up Authorisation</strong> form if you will use this service from El Solell school.",
+    equipsTitol: "Teams and Activities", equipsText: "Select your team to open the online form and download the relevant documents.",
+    formulari: "Online form", pdf: "Registration PDF", recollida: "Pick-up Authorisation",
+    familia: "Welcome to the AEB La Palma family!", xarxes: "Don't forget to follow us on social media to keep up with all the club news and games.", instagram: "Follow us on Instagram",
+  },
+}[idioma];
 
 // 📧 Dades de contacte i enllaços oficials
 const EMAIL_CLUB = "aeblapalma@gmail.com";
 const WHATSAPP_NUM = "646 09 52 89";
 const WHATSAPP_NOM = "Jofre";
-const WHATSAPP_LINK = "https://wa.me/34646095289?text=Hola!%20Vull%20enviar%20la%20documentaci%C3%B3%20d'inscripci%C3%B3";
+const WHATSAPP_LINK = `https://wa.me/34646095289?text=${encodeURIComponent(T.missatgeWhatsapp)}`;
 const FORMULARI_DRETS_IMATGE = "https://forms.gle/DjeHuUuAuNynWgDv7";
 const INSTAGRAM_USER = "@aeblapalma";
 const INSTAGRAM_LINK = "https://www.instagram.com/aeblapalma";
@@ -43,84 +120,84 @@ function esEquipMenors(equipo) {
 }
 ---
 
-<Layout title="Inscripcions - AEB La Palma">
+<Layout title={T.pagina}>
   <Container>
     <div class="mt-14 relative z-10">
       
       {/* Capçalera de benvinguda */}
       <Sectionhead>
         <Fragment slot="title">
-          <span class="text-slate-50 uppercase tracking-tight font-black">Inscripcions AEB La Palma</span>
+          <span class="text-slate-50 uppercase tracking-tight font-black">{T.titol}</span>
         </Fragment>
         <Fragment slot="desc">
           <span class="text-amarilloClub font-bold text-xl block mb-2">
-            Benvingut/da al club, estem molt contents de rebre’t! 💙💛
+            {T.benvinguda}
           </span>
           <span class="text-gray-400 text-base block">
-            Formalitzar la inscripció és molt senzill. Només has de seguir aquests passos:
+            {T.senzill}
           </span>
         </Fragment>
       </Sectionhead>
 
       {/* 📋 SECCIÓ 1: Procés pas a pas d'inscripció */}
       <section class="mt-10 mb-12 max-w-5xl mx-auto">
-        <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 md:p-8 shadow-2xl backdrop-blur-sm">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 md:p-8 shadow-2xl backdrop-blur-sm">
           <h2 class="text-xl md:text-2xl font-black text-white uppercase tracking-tight mb-6 flex items-center gap-3">
-            <span class="text-amarilloClub">📌</span> Passos per a la Inscripció
+            <Icon name="uil:clipboard-notes" class="w-5 h-5 text-amarilloClub shrink-0" /> {T.passos}
           </h2>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             
             <!-- Pas 1: Drets d'imatge -->
-            <div class="bg-slate-950/70 p-5 rounded-2xl border border-slate-800/80 flex flex-col justify-between group hover:border-amarilloClub/50 transition duration-300">
+            <div class="bg-slate-950/85 p-5 rounded-2xl border border-slate-800/80 flex flex-col justify-between group hover:border-amarilloClub/50 transition duration-300">
               <div>
-                <span class="inline-block bg-amarilloClub/20 text-amarilloClub border border-amarilloClub/30 font-black text-xs px-3 py-1 rounded-full mb-3">
-                  PAS 1
+                <span class="inline-block bg-amarilloClub/20 text-amarilloClub border border-amarilloClub/30 font-black text-xs px-3 py-1 rounded-none mb-3">
+                  {T.pas} 1
                 </span>
-                <h3 class="text-white font-bold text-base mb-2">Drets d'Imatge</h3>
+                <h3 class="text-white font-bold text-base mb-2">{T.p1titol}</h3>
                 <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                  Omple el formulari on pots autoritzar o no al club a fer servir imatges per promocionar la nostra activitat (i d’altres usos legals detallats).
+                  {T.p1text}
                 </p>
               </div>
               <a
                 href={FORMULARI_DRETS_IMATGE}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="w-full text-center bg-amarilloClub hover:bg-amarilloBrillante text-azulOscuro font-bold py-2 px-4 rounded-xl text-xs transition duration-200 flex items-center justify-center gap-1.5 shadow-md"
+                class="boto boto-groc w-full text-center bg-amarilloClub hover:bg-amarilloBrillante text-azulOscuro font-bold py-2 px-4 rounded-xl text-xs transition duration-200 flex items-center justify-center gap-1.5 shadow-md"
               >
-                <span>📝 Formulari d'Imatge</span>
-                <span>↗</span>
+                <Icon name="uil:file-edit-alt" class="w-4 h-4 shrink-0" /><span>{T.p1boto}</span>
+                <Icon name="uil:external-link-alt" class="w-3.5 h-3.5 shrink-0" />
               </a>
             </div>
 
             <!-- Pas 2: Descarregar documents (Ara és un enllaç cap avall) -->
-            <a href="#equips" class="bg-slate-950/70 p-5 rounded-2xl border border-slate-800/80 flex flex-col justify-between group hover:border-azulElectrico/50 transition duration-300 cursor-pointer">
+            <a href="#equips" class="bg-slate-950/85 p-5 rounded-2xl border border-slate-800/80 flex flex-col justify-between group hover:border-azulElectrico/50 transition duration-300 cursor-pointer">
               <div>
-                <span class="inline-block bg-azulElectrico/20 text-azulClaro border border-azulElectrico/30 font-black text-xs px-3 py-1 rounded-full mb-3">
-                  PAS 2
+                <span class="inline-block bg-azulElectrico/20 text-azulClaro border border-azulElectrico/30 font-black text-xs px-3 py-1 rounded-none mb-3">
+                  {T.pas} 2
                 </span>
-                <h3 class="text-white font-bold text-base mb-2 group-hover:text-azulClaro transition-colors duration-200">Tria Equip i Descarrega</h3>
+                <h3 class="text-white font-bold text-base mb-2 group-hover:text-azulClaro transition-colors duration-200">{T.p2titol}</h3>
                 <p class="text-gray-400 text-sm leading-relaxed">
-                  Cerca el teu equip a la llista de baix, descarrega els documents d'inscripció que hi trobaràs i emplena'ls.
+                  {T.p2text}
                 </p>
               </div>
               <span class="text-xs text-azulClaro font-semibold mt-4 flex items-center gap-1">
-                <span>↓</span> Fer clic per anar als equips
+                <Icon name="uil:arrow-down" class="w-4 h-4 shrink-0" /> {T.p2enllac}
               </span>
             </a>
 
             <!-- Pas 3: Enviar la documentació -->
-            <div class="bg-slate-950/70 p-5 rounded-2xl border border-slate-800/80 flex flex-col justify-between group hover:border-emerald-500/50 transition duration-300">
+            <div class="bg-slate-950/85 p-5 rounded-2xl border border-slate-800/80 flex flex-col justify-between group hover:border-emerald-500/50 transition duration-300">
               <div>
-                <span class="inline-block bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-black text-xs px-3 py-1 rounded-full mb-3">
-                  PAS 3
+                <span class="inline-block bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-black text-xs px-3 py-1 rounded-none mb-3">
+                  {T.pas} 3
                 </span>
-                <h3 class="text-white font-bold text-base mb-2">Envia els Documents</h3>
+                <h3 class="text-white font-bold text-base mb-2">{T.p3titol}</h3>
                 <p class="text-gray-400 text-sm leading-relaxed">
-                  Envia tots els documents d'inscripció escanejats o fotografiats per correu electrònic o WhatsApp a'n Jofre.
+                  {T.p3text}
                 </p>
               </div>
-              <span class="text-xs text-emerald-400 font-semibold mt-4">✉️ Email o WhatsApp disponibles</span>
+              <span class="text-xs text-emerald-400 font-semibold mt-4 inline-flex items-center gap-1.5"><Icon name="uil:envelope" class="w-4 h-4" />{T.p3nota}</span>
             </div>
 
           </div>
@@ -131,30 +208,30 @@ function esEquipMenors(equipo) {
             {/* Opcio Correu */}
             <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 flex items-center justify-between gap-3">
               <div>
-                <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Opció A: Via Correu Electrònic</p>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400">{T.opcioA}</p>
                 <p class="text-white font-mono font-bold text-sm md:text-base mt-0.5">{EMAIL_CLUB}</p>
               </div>
               <a
-                href={`mailto:${EMAIL_CLUB}?subject=Inscripció%20AEB%20La%20Palma`}
-                class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition duration-200 shrink-0 border border-slate-700"
+                href={`mailto:${EMAIL_CLUB}?subject=${encodeURIComponent(T.assumpte)}`}
+                class="boto boto-fosc bg-slate-800 hover:bg-slate-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition duration-200 shrink-0 border border-slate-700"
               >
-                ✉️ Enviar Mail
+                <Icon name="uil:envelope" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5" />{T.enviarMail}
               </a>
             </div>
 
             {/* Opcio WhatsApp */}
             <div class="bg-slate-950 border border-emerald-500/30 rounded-xl p-4 flex items-center justify-between gap-3">
               <div>
-                <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Opció B: Via WhatsApp ({WHATSAPP_NOM})</p>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">{T.opcioB(WHATSAPP_NOM)}</p>
                 <p class="text-white font-mono font-bold text-sm md:text-base mt-0.5">+34 {WHATSAPP_NUM}</p>
               </div>
               <a
                 href={WHATSAPP_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition duration-200 shrink-0"
+                class="boto boto-whatsapp bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition duration-200 shrink-0"
               >
-                💬 WhatsApp
+                <Icon name="uil:whatsapp" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5" />WhatsApp
               </a>
             </div>
 
@@ -168,111 +245,94 @@ function esEquipMenors(equipo) {
         <!-- Blocs de text informatius -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <!-- Bloc Informació General -->
-          <div class="md:col-span-1 bg-slate-900/90 border border-amarilloClub/40 rounded-3xl p-6 shadow-xl flex flex-col justify-between">
+          <div class="md:col-span-1 bg-slate-900/95 border border-amarilloClub/40 rounded-3xl p-6 shadow-xl flex flex-col justify-between">
             <div>
               <div class="flex items-center gap-2 mb-3">
-                <span class="text-xl">ℹ️</span>
-                <h3 class="text-lg font-black text-white uppercase tracking-tight">Informació d'interès</h3>
+                <Icon name="uil:info-circle" class="w-5 h-5 text-amarilloClub shrink-0" />
+                <h3 class="text-lg font-black text-white uppercase tracking-tight">{T.interes}</h3>
               </div>
               <p class="text-gray-300 text-sm leading-relaxed mb-4">
-                La inscripció de l'AEB La Palma inclou una assegurança d’accidents amb cobertura mèdica.
+                {T.asseguranca}
               </p>
             </div>
           </div>
 
           <!-- Bloc Aclariments per Categoria -->
-          <div class="md:col-span-2 bg-slate-900/80 border border-slate-800 rounded-3xl p-6 shadow-xl">
+          <div class="md:col-span-2 bg-slate-900/90 border border-slate-800 rounded-3xl p-6 shadow-xl">
             <h3 class="text-lg font-black text-white uppercase tracking-tight mb-4 flex items-center gap-2">
-              <span>📌</span> Aclariments Específics per Categoria
+              <Icon name="uil:info-circle" class="w-5 h-5 text-amarilloClub shrink-0" /> {T.aclariments}
             </h3>
             <div class="space-y-4 text-xs text-gray-300">
               {/* Veterans */}
-              <div class="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800">
-                <p class="font-bold text-white text-sm mb-1 text-amarilloClub">🏀 Veterans</p>
-                <p>
-                  <strong>Benvingut al club!</strong> La quota per participar de l’activitat 1 dia a la setmana és de <strong>15 €/mes</strong> i de <strong>25 €/mes</strong> per fer-ho dos dies. El primer mes es cobra una <strong>matrícula de 10 €</strong>.
-                </p>
+              <div class="p-3.5 bg-slate-950/90 rounded-xl border border-slate-800">
+                <p class="font-bold text-white text-sm mb-1 text-amarilloClub"><Icon name="uil:basketball" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5" />{T.veterans}</p>
+                <p set:html={T.quotaVeterans} />
               </div>
               {/* Més Que Bàsquet */}
-              <div class="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800">
-                <p class="font-bold text-white text-sm mb-1 text-amarilloClub">🏀 Més Que Bàsquet</p>
-                <p>
-                  <strong>Benvinguda al club!</strong> La quota per participar de l’activitat 1 dia a la setmana és de <strong>15 €/mes</strong> i de <strong>25 €/mes</strong> per fer-ho dos dies. El primer mes es cobra una <strong>matrícula de 10 €</strong>.
-                </p>
+              <div class="p-3.5 bg-slate-950/90 rounded-xl border border-slate-800">
+                <p class="font-bold text-white text-sm mb-1 text-amarilloClub"><Icon name="uil:basketball" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5" />Més Que Bàsquet</p>
+                <p set:html={T.quotaMqb} />
               </div>
             </div>
           </div>
         </div>
 
         <!-- 📅 Taula Cistella Petita -->
-        <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 shadow-xl overflow-hidden">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 shadow-xl overflow-hidden">
           <h3 class="text-lg font-black text-white uppercase tracking-tight mb-4 flex items-center gap-2">
-            <span>📅</span> Informació Cistella Petita
+            <Icon name="uil:calendar-alt" class="w-5 h-5 text-amarilloClub shrink-0" /> {T.cistella}
           </h3>
           
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-left text-gray-300 border-collapse min-w-[700px]">
               <thead class="text-xs text-white uppercase bg-slate-800">
                 <tr>
-                  <th class="border border-slate-700 p-3 text-center w-1/4">Info Cistella Petita</th>
-                  <th class="border border-slate-700 p-3 text-center">Edat</th>
-                  <th class="border border-slate-700 p-3 text-center w-1/3">Dies d'entrenament i horaris</th>
-                  <th class="border border-slate-700 p-3 text-center w-1/4">Serveis</th>
+                  <th class="border border-slate-700 p-3 text-center w-1/4">{T.thInfo}</th>
+                  <th class="border border-slate-700 p-3 text-center">{T.thEdat}</th>
+                  <th class="border border-slate-700 p-3 text-center w-1/3">{T.thDies}</th>
+                  <th class="border border-slate-700 p-3 text-center w-1/4">{T.thServeis}</th>
                 </tr>
               </thead>
               <tbody class="text-center">
                 <!-- Row 1: Escola de Bàsquet -->
                 <tr>
-                  <td class="border border-slate-700 p-3 bg-green-500/20 font-bold text-green-300">Escola de Bàsquet</td>
-                  <td class="border border-slate-700 p-3 bg-slate-900/50">I4 i I5</td>
-                  <td class="border border-slate-700 p-3 bg-slate-900/50" rowspan="2">
-                    <strong>Dilluns:</strong> 16:45 a 18:00 h<br/>
-                    <strong>Dijous:</strong> 16:45 a 18:00 h
-                  </td>
-                  <td class="border border-slate-700 p-3 bg-slate-900/50" rowspan="3">
-                    Recollida al Solell a les 16:30 i transport fins al poliesportiu
+                  <td class="border border-slate-700 p-3 bg-green-500/20 font-bold text-green-300">{T.escola}</td>
+                  <td class="border border-slate-700 p-3 bg-slate-900/75">{T.edatEscola}</td>
+                  <td class="border border-slate-700 p-3 bg-slate-900/75" rowspan="2" set:html={T.horariEscola} />
+                  <td class="border border-slate-700 p-3 bg-slate-900/75" rowspan="3">
+                    {T.serveis1}
                   </td>
                 </tr>
                 <!-- Row 2: Escobol -->
                 <tr>
                   <td class="border border-slate-700 p-3 bg-red-400/20 font-bold text-red-300">Escobol</td>
-                  <td class="border border-slate-700 p-3 bg-slate-900/50">1r i 2 de primària</td>
+                  <td class="border border-slate-700 p-3 bg-slate-900/75">{T.edatEscobol}</td>
                 </tr>
                 <!-- Row 3: Premini Blau -->
                 <tr>
                   <td class="border border-slate-700 p-3 bg-blue-400/20 font-bold text-blue-300">Premini Blau</td>
-                  <td class="border border-slate-700 p-3 bg-slate-900/50">2n i 3r de primària</td>
-                  <td class="border border-slate-700 p-3 bg-slate-900/50">
-                    <strong>Dilluns:</strong> 16:45 a 18:00 h<br/>
-                    <strong>Dimecres:</strong> 19 a 20 h (opcional)<br/>
-                    <strong>Dijous:</strong> 16:45 a 18:00 h
-                  </td>
+                  <td class="border border-slate-700 p-3 bg-slate-900/75">{T.edatPreminiBlau}</td>
+                  <td class="border border-slate-700 p-3 bg-slate-900/75" set:html={T.horariPreminiBlau} />
                 </tr>
                 <!-- Row 4: Premini Groc -->
                 <tr>
                   <td class="border border-slate-700 p-3 bg-yellow-500/20 font-bold text-yellow-300">Premini Groc</td>
-                  <td class="border border-slate-700 p-3 bg-slate-900/50">4t de primària</td>
-                  <td class="border border-slate-700 p-3 bg-slate-900/50" rowspan="2">
-                    <strong>Dilluns:</strong> 17:45 a 19:00 h<br/>
-                    <strong>Dimecres:</strong> de 19 a 20 h (opcional)<br/>
-                    <strong>Dijous:</strong> 17:45 a 19:00 h
-                  </td>
-                  <td class="border border-slate-700 p-3 bg-slate-900/50" rowspan="2">
-                    Possibilitat de recollida al Solell a les 16:30, transport fins al poliesportiu i Acadèmia de 16:45 a 17:45
+                  <td class="border border-slate-700 p-3 bg-slate-900/75">{T.edatPreminiGroc}</td>
+                  <td class="border border-slate-700 p-3 bg-slate-900/75" rowspan="2" set:html={T.horariPreminiGroc} />
+                  <td class="border border-slate-700 p-3 bg-slate-900/75" rowspan="2">
+                    {T.serveis2}
                   </td>
                 </tr>
                 <!-- Row 5: Mini Blau -->
                 <tr>
                   <td class="border border-slate-700 p-3 bg-blue-600/30 font-bold text-blue-400">Mini Blau</td>
-                  <td class="border border-slate-700 p-3 bg-slate-900/50">5è de primària en endavant</td>
+                  <td class="border border-slate-700 p-3 bg-slate-900/75">{T.edatMini}</td>
                 </tr>
               </tbody>
             </table>
           </div>
           
-          <div class="mt-4 text-xs text-gray-400 italic">
-            El document d’<strong>Autorització de Recollida</strong> només l’heu d’omplir i adjuntar si necessiteu fer ús d'aquest servei des de l'escola El Solell.
-          </div>
+          <div class="mt-4 text-xs text-gray-400 italic" set:html={T.notaRecollida} />
         </div>
 
       </section>
@@ -280,8 +340,8 @@ function esEquipMenors(equipo) {
       {/* 🏀 SECCIÓ 3: Graella de Targetes d'Equips (Amb ID "equips" per al salt i scroll-mt-24 per evitar encavalcaments) */}
       <main id="equips" class="mb-20 scroll-mt-24">
         <div class="max-w-6xl mx-auto mb-8">
-          <h2 class="text-2xl font-black text-white uppercase tracking-tight">Equips i Activitats</h2>
-          <p class="text-gray-400 text-sm mt-1">Selecciona el teu equip per accedir al formulari online i descarregar la documentació corresponent.</p>
+          <h2 class="text-2xl font-black text-white uppercase tracking-tight">{T.equipsTitol}</h2>
+          <p class="text-gray-400 text-sm mt-1">{T.equipsText}</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-6xl mx-auto">
@@ -293,7 +353,7 @@ function esEquipMenors(equipo) {
               const requereixRecollida = esEquipMenors(equipo);
 
               return (
-                <div class="bg-slate-900/60 rounded-2xl shadow-lg border border-slate-800 overflow-hidden group hover:border-amarilloClub transition-all duration-300 flex flex-col justify-between p-5">
+                <div class="bg-slate-900/80 rounded-2xl shadow-lg border border-slate-800 overflow-hidden group hover:border-amarilloClub transition-all duration-300 flex flex-col justify-between p-5">
                   
                   {/* Capçalera de la targeta */}
                   <div>
@@ -317,11 +377,11 @@ function esEquipMenors(equipo) {
                         href={googleFormUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="w-full text-center bg-azulElectrico hover:bg-azulOscuro text-white font-bold py-2 px-3 rounded-xl text-xs shadow-md transition duration-200 border border-azulElectrico/20 flex items-center justify-center gap-2"
+                        class="boto boto-blau w-full text-center bg-azulElectrico hover:bg-azulOscuro text-white font-bold py-2 px-3 rounded-xl text-xs shadow-md transition duration-200 border border-azulElectrico/20 flex items-center justify-center gap-2"
                       >
-                        <span>📝</span>
-                        <span>Formulari online</span>
-                        <span class="text-[10px] opacity-70">↗</span>
+                        <Icon name="uil:file-edit-alt" class="w-4 h-4 shrink-0" />
+                        <span>{T.formulari}</span>
+                        <Icon name="uil:external-link-alt" class="w-3.5 h-3.5 opacity-70 shrink-0" />
                       </a>
                     )}
 
@@ -331,10 +391,10 @@ function esEquipMenors(equipo) {
                       download
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="w-full text-center bg-slate-800 hover:bg-slate-700 text-gray-200 hover:text-white font-semibold py-2 px-3 rounded-xl text-xs transition duration-200 border border-slate-700 flex items-center justify-center gap-2"
+                      class="boto boto-fosc w-full text-center bg-slate-800 hover:bg-slate-700 text-gray-200 hover:text-white font-semibold py-2 px-3 rounded-xl text-xs transition duration-200 border border-slate-700 flex items-center justify-center gap-2"
                     >
-                      <span>📄</span>
-                      <span>PDF Inscripció</span>
+                      <Icon name="uil:file-download-alt" class="w-4 h-4 shrink-0" />
+                      <span>{T.pdf}</span>
                     </a>
 
                     {/* 3. PDF Recollida de Menors (Només si no és equip d'adults) */}
@@ -344,10 +404,10 @@ function esEquipMenors(equipo) {
                         download
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="w-full text-center bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 hover:text-amber-200 font-semibold py-2 px-3 rounded-xl text-xs transition duration-200 border border-amber-500/30 flex items-center justify-center gap-2"
+                        class="boto boto-fosc w-full text-center bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 hover:text-amber-200 font-semibold py-2 px-3 rounded-xl text-xs transition duration-200 border border-amber-500/30 flex items-center justify-center gap-2"
                       >
-                        <span>🚸</span>
-                        <span>Autorització Recollida</span>
+                        <Icon name="uil:kid" class="w-4 h-4 shrink-0" />
+                        <span>{T.recollida}</span>
                       </a>
                     )}
 
@@ -356,10 +416,10 @@ function esEquipMenors(equipo) {
                       href={FORMULARI_DRETS_IMATGE}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="w-full text-center bg-amarilloClub/10 hover:bg-amarilloClub/20 text-amarilloClub font-semibold py-2 px-3 rounded-xl text-xs transition duration-200 border border-amarilloClub/30 flex items-center justify-center gap-2"
+                      class="boto boto-groc w-full text-center bg-amarilloClub/10 hover:bg-amarilloClub/20 text-amarilloClub font-semibold py-2 px-3 rounded-xl text-xs transition duration-200 border border-amarilloClub/30 flex items-center justify-center gap-2"
                     >
-                      <span>📸</span>
-                      <span>Drets d'Imatge</span>
+                      <Icon name="uil:camera" class="w-4 h-4 shrink-0" />
+                      <span>{T.p1titol}</span>
                     </a>
 
                   </div>
@@ -375,19 +435,19 @@ function esEquipMenors(equipo) {
       <section class="max-w-4xl mx-auto mb-16 text-center">
         <div class="bg-gradient-to-r from-slate-900 via-slate-900/90 to-slate-900 border border-slate-800 rounded-3xl p-8 shadow-xl">
           <p class="text-white text-xl font-black uppercase tracking-tight mb-2">
-            Benvingut/da a la família de l'AEB La Palma! 💙💛
+            {T.familia}
           </p>
           <p class="text-gray-400 text-sm mb-6">
-            No oblidis seguir-nos a les xarxes socials per estar al dia de tota l'actualitat i partits del club.
+            {T.xarxes}
           </p>
           <a
             href={INSTAGRAM_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 via-pink-600 to-yellow-500 text-white font-bold px-6 py-3 rounded-full text-sm hover:opacity-90 transition duration-200 shadow-lg"
+            class="boto boto-instagram inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 via-pink-600 to-yellow-500 text-white font-bold px-6 py-3 rounded-none text-sm hover:opacity-90 transition duration-200 shadow-lg"
           >
-            <span>📸 Segueix-nos a Instagram {INSTAGRAM_USER}</span>
-            <span>↗</span>
+            <Icon name="uil:instagram" class="w-4 h-4 shrink-0" /><span>{T.instagram} {INSTAGRAM_USER}</span>
+            <Icon name="uil:external-link-alt" class="w-3.5 h-3.5 shrink-0" />
           </a>
         </div>
       </section>

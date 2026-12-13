@@ -1,12 +1,19 @@
 ---
 // Atenua el contingut de la pàgina i mostra un avís que desapareix tot sol.
 // Si es fa clic al contingut atenuat, l'avís torna a aparèixer.
+import { idiomaDe } from "@/i18n";
+
 interface Props {
-  missatge: string;
+  missatge?: string; // si no se'n passa cap, es fa servir el missatge per defecte en l'idioma de la pàgina
   actiu?: boolean;
   segons?: number;
 }
-const { missatge, actiu = true, segons = 5 } = Astro.props;
+const perDefecte = {
+  ca: "Esdeveniments encara no disponibles",
+  es: "Eventos todavía no disponibles",
+  en: "Events not available yet",
+}[idiomaDe(Astro)];
+const { missatge = perDefecte, actiu = true, segons = 5 } = Astro.props;
 ---
 
 {actiu && (
@@ -36,7 +43,7 @@ const { missatge, actiu = true, segons = 5 } = Astro.props;
         z-index: 100;
         max-width: calc(100vw - 2rem);
         padding: 0.9rem 1.6rem;
-        border-radius: 1rem;
+        border-radius: 0;
         background: color-mix(in srgb, var(--color-slate-900) 96%, transparent);
         color: var(--color-amarilloClub);
         border: 1px solid color-mix(in srgb, var(--color-amarilloClub) 50%, transparent);

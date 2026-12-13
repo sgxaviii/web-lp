@@ -9,6 +9,30 @@ import { sanityClient } from "sanity:client";
 // 🚧 Interruptors de bloqueig temporal (src/config/bloqueig.ts)
 import { bloqueig } from "@/config/bloqueig";
 
+// Idioma de la pàgina: textos de la barra i prefix dels enllaços (/es/…, /en/…)
+import { idiomaDe, rutaDe, ruta } from "@/i18n";
+const idioma = idiomaDe(Astro);
+const T = {
+  ca: {
+    inici: "Inici", equips: "Equips", esdeveniments: "Esdeveniments", inscripcions: "Inscripcions",
+    botiga: "Botiga", contacte: "Contacte", patrocinadors: "Patrocinadors",
+    menu: "Menú principal", seccions: "Seccions", logo: "AEB La Palma · Inici",
+    mostrar: (t) => `Mostrar apartats de ${t}`, plegar: "Plegar menú", desplegar: "Desplegar menú",
+  },
+  es: {
+    inici: "Inicio", equips: "Equipos", esdeveniments: "Eventos", inscripcions: "Inscripciones",
+    botiga: "Tienda", contacte: "Contacto", patrocinadors: "Patrocinadores",
+    menu: "Menú principal", seccions: "Secciones", logo: "AEB La Palma · Inicio",
+    mostrar: (t) => `Mostrar apartados de ${t}`, plegar: "Plegar menú", desplegar: "Desplegar menú",
+  },
+  en: {
+    inici: "Home", equips: "Teams", esdeveniments: "Events", inscripcions: "Registration",
+    botiga: "Shop", contacte: "Contact", patrocinadors: "Sponsors",
+    menu: "Main menu", seccions: "Sections", logo: "AEB La Palma · Home",
+    mostrar: (t) => `Show ${t} sections`, plegar: "Collapse menu", desplegar: "Expand menu",
+  },
+}[idioma];
+
 const equipsBaseDeDades = await sanityClient.fetch(
   `*[_type == "equip"] | order(posicio asc){ nom, posicio, "slug": slug.current }`
 );
@@ -18,8 +42,9 @@ const esdevenimentsBaseDeDades = await sanityClient.fetch(
 );
 
 const menuitems = [
+  { title: T.inici, path: "/", icon: "uil:home" },
   {
-    title: "Equips",
+    title: T.equips,
     path: "/equips",
     icon: "uil:basketball",
     children: equipsBaseDeDades.map((equip) => ({
@@ -28,16 +53,7 @@ const menuitems = [
     })),
   },
   {
-    title: "Club",
-    path: "/club",
-    icon: "uil:shield",
-    children: [
-      { title: "Qui som", path: "/club/quisom" },
-      { title: "Equipaments", path: "/club/equipaments", bloquejat: bloqueig.equipaments },
-    ],
-  },
-  {
-    title: "Esdeveniments",
+    title: T.esdeveniments,
     path: "/esdeveniments",
     icon: "uil:calendar-alt",
     children: esdevenimentsBaseDeDades.map((activitat) => ({
@@ -46,41 +62,42 @@ const menuitems = [
     })),
     bloquejat: bloqueig.esdeveniments,
   },
-  { title: "Inscripcions", path: "/inscripcio", icon: "uil:file-edit-alt" },
-  { title: "Botiga", path: "/botiga", icon: "uil:shopping-bag" },
-  { title: "Contacte", path: "/contact", icon: "uil:envelope" },
-  { title: "Patrocinadors", path: "/patrocinadors", icon: "uil:award" },
+  { title: T.inscripcions, path: "/inscripcio", icon: "uil:file-edit-alt" },
+  { title: T.botiga, path: "/botiga", icon: "uil:shopping-bag" },
+  { title: T.contacte, path: "/contact", icon: "uil:envelope" },
+  { title: T.patrocinadors, path: "/patrocinadors", icon: "uil:award" },
 ];
 
+// Mateixos enllaços, ordre i colors que les icones de xarxes del peu
 const xarxes = [
-  { title: "Instagram", href: "https://instagram.com/aeblapalma", icon: "uil:instagram", color: "#ec4899" },
-  { title: "Facebook", href: "https://facebook.com/AEBLaPalma/", icon: "uil:facebook", color: "#3b82f6" },
-  { title: "TikTok", href: "https://tiktok.com/@aeblapalma", icon: "simple-icons:tiktok", color: "#FE2C55" },
+  { title: "Instagram", href: "https://www.instagram.com/aeblapalma/", icon: "uil:instagram", color: "#db2777" },
   {
     title: "WhatsApp",
     href: "https://api.whatsapp.com/send/?phone=34644279680&text&type=phone_number&app_absent=0",
     icon: "uil:whatsapp",
-    color: "#22c55e",
+    color: "#059669",
   },
+  { title: "Facebook", href: "https://www.facebook.com/aeblapalma", icon: "uil:facebook", color: "#2563eb" },
+  { title: "TikTok", href: "https://www.tiktok.com/@aeblapalma", icon: "simple-icons:tiktok", color: "#FE2C55" },
 ];
 
-// Pàgina actual, per marcar la pestanya activa i obrir el seu submenú
-const rutaActual = Astro.url.pathname.replace(/\/$/, "") || "/";
+// Pàgina actual (sense prefix d'idioma), per marcar la pestanya activa i obrir el seu submenú
+const rutaActual = rutaDe(Astro);
 const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "/");
 ---
 
-{/* Tot el bloc es manté entre pàgines (ClientRouter): no es torna a pintar en navegar */}
-<div transition:persist="barra-lateral" class="contents">
-<aside id="barra-lateral" class="barra-lateral" aria-label="Menú principal">
+{/* Tot el bloc es manté entre pàgines del mateix idioma (ClientRouter): no es torna a pintar en navegar */}
+<div transition:persist={`barra-lateral-${idioma}`} class="contents">
+<aside id="barra-lateral" class="barra-lateral" aria-label={T.menu}>
   {/* LOGO */}
-  <a href="/" class="bl-logo" title="AEB La Palma · Inici" aria-label="AEB La Palma · Inici">
+  <a href={ruta(idioma, "/")} class="bl-logo" title={T.logo} aria-label={T.logo}>
     <img src="/logo.png" alt="" class="bl-logo-img" />
     <span class="bl-text font-display font-extrabold uppercase text-white text-xl">AEB La Palma</span>
   </a>
 
   {/* PESTANYES */}
-  <nav class="bl-nav" aria-label="Seccions">
-    <ul class="flex flex-col gap-1">
+  <nav class="bl-nav" aria-label={T.seccions}>
+    <ul class="flex flex-col gap-1.5">
       {menuitems.map((item, index) => {
         const teFills = !item.bloquejat && item.children && item.children.length > 0;
         const obert = teFills && esActiva(item.path);
@@ -101,7 +118,8 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
           <li class="bl-grup" data-obert={obert ? "" : undefined}>
             <div class="bl-fila">
               <a
-                href={item.path}
+                href={ruta(idioma, item.path)}
+                data-exacta={item.path === "/" ? "" : undefined}
                 class:list={["bl-item", esActiva(item.path) && "bl-actiu"]}
                 title={item.title}
                 aria-current={rutaActual === item.path ? "page" : undefined}
@@ -115,7 +133,7 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
                   class="bl-desplegar"
                   aria-expanded={obert ? "true" : "false"}
                   aria-controls={idSub}
-                  aria-label={`Mostrar apartats de ${item.title}`}
+                  aria-label={T.mostrar(item.title)}
                 >
                   <Icon name="uil:angle-down" class="w-5 h-5" />
                 </button>
@@ -133,7 +151,7 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
                     ) : (
                       <li>
                         <a
-                          href={child.path}
+                          href={ruta(idioma, child.path)}
                           class:list={["bl-subitem", rutaActual === child.path && "bl-actiu"]}
                           aria-current={rutaActual === child.path ? "page" : undefined}
                         >
@@ -180,8 +198,10 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
   class="bl-nansa"
   aria-controls="barra-lateral"
   aria-expanded="true"
-  aria-label="Plegar menú"
-  title="Plegar menú"
+  aria-label={T.plegar}
+  title={T.plegar}
+  data-plegar={T.plegar}
+  data-desplegar={T.desplegar}
 >
   <Icon name="uil:angle-left" class="w-4 h-4" />
 </button>
@@ -231,7 +251,7 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     else html.dataset.barra = estat;
     const oberta = estat === "desplegada";
     commutar?.setAttribute("aria-expanded", String(oberta));
-    const etiqueta = oberta ? "Plegar menú" : "Desplegar menú";
+    const etiqueta = (oberta ? commutar?.dataset.plegar : commutar?.dataset.desplegar) ?? (oberta ? "Plegar menú" : "Desplegar menú");
     commutar?.setAttribute("aria-label", etiqueta);
     commutar?.setAttribute("title", etiqueta);
     // Només recordem la preferència a escriptori (per sota de 1280px sempre comença plegada)
@@ -296,7 +316,9 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     barra?.querySelectorAll<HTMLAnchorElement>(".bl-nav a").forEach((enllac) => {
       const desti = normalitza(new URL(enllac.href).pathname);
       const exacta = ruta === desti;
-      const activa = enllac.classList.contains("bl-subitem") ? exacta : exacta || ruta.startsWith(desti + "/");
+      // Subapartats i Inici (/, /es, /en) només s'activen si la ruta coincideix del tot
+      const nomesExacta = enllac.classList.contains("bl-subitem") || enllac.hasAttribute("data-exacta");
+      const activa = nomesExacta ? exacta : exacta || ruta.startsWith(desti + "/");
       enllac.classList.toggle("bl-actiu", activa);
       if (exacta) enllac.setAttribute("aria-current", "page");
       else enllac.removeAttribute("aria-current");
@@ -400,7 +422,7 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     gap: 0.75rem;
     flex-shrink: 0;
     padding-inline: calc((var(--bl-rail) - 2 * var(--bl-pad) - 2.5rem) / 2);
-    border-radius: 0.875rem;
+    border-radius: 0;
     transition: opacity 200ms;
   }
   .bl-logo:hover { opacity: 0.85; }
@@ -409,7 +431,7 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     height: 2.5rem;
     flex-shrink: 0;
     object-fit: contain;
-    border-radius: 0.5rem;
+    border-radius: 0;
   }
   @media (max-width: 1023px) {
     .bl-logo { padding-inline: 0.125rem; }
@@ -448,7 +470,7 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     min-width: 0;
     height: 2.75rem;
     padding-inline: calc((var(--bl-rail) - 2 * var(--bl-pad) - var(--bl-icona)) / 2);
-    border-radius: 0.875rem;
+    border-radius: 0;
     color: var(--color-slate-300);
     font-weight: 600;
     transition: color 200ms, background-color 200ms;
@@ -472,14 +494,36 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     background: color-mix(in srgb, var(--color-slate-800) 70%, transparent);
     color: #fff;
   }
-  .bl-item.bl-actiu,
-  a.bl-item.bl-actiu:hover {
-    background: color-mix(in srgb, var(--color-amarilloClub) 12%, transparent);
-    color: var(--color-amarilloClub);
-  }
-  a.bl-item-petit:hover { color: var(--color-xarxa, #fff); }
 
-  /* Xarxes: en fila amb la barra desplegada, en columna amb la barra plegada */
+  /* Pestanyes = botons del club (com a global.css, estil de les icones de xarxes del peu):
+     sense bloc en repòs; en passar el ratolí apareix el bloc blau del club, en prémer taronja.
+     Només la pestanya de la pàgina actual porta el bloc sempre visible, amb el degradat groc → taronja */
+  .bl-nav .bl-item {
+    background: transparent;
+    color: var(--color-slate-200);
+    transition: color 200ms ease, background-color 200ms ease;
+  }
+  .bl-nav .bl-item.bl-actiu {
+    background: var(--degradat-club);
+    color: var(--color-azulElectrico);
+  }
+  .bl-nav a.bl-item:hover,
+  .bl-nav a.bl-item:focus-visible {
+    background: var(--color-azulElectrico);
+    color: #fff;
+  }
+  .bl-nav a.bl-item:active {
+    background: var(--color-naranjaClub);
+    color: var(--color-azulOscuro);
+  }
+  .bl-nav a.bl-item:focus-visible,
+  .bl-desplegar:focus-visible {
+    outline: 2px solid var(--color-amarilloClub);
+    outline-offset: 2px;
+  }
+  /* Xarxes: calcades de les icones del peu (bloc de 32px, icona de 16px; en passar el ratolí,
+     el bloc pren el color de la xarxa), però com la resta de la barra: sense fons fins al hover.
+     En fila amb la barra desplegada, en columna i centrades amb la barra plegada */
   .bl-xarxes {
     display: flex;
     flex-direction: row;
@@ -487,13 +531,26 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
   }
   html[data-barra="plegada"] .bl-xarxes {
     flex-direction: column;
-    gap: 0.125rem;
+    align-items: center;
   }
   .bl-xarxes .bl-item-petit {
     flex: none;
-    width: calc(var(--bl-rail) - 2 * var(--bl-pad));
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
     justify-content: center;
-    padding-inline: 0;
+    background: transparent;
+    color: var(--color-slate-300);
+    transition: color 200ms ease, background-color 200ms ease;
+  }
+  .bl-xarxes .bl-item-petit .bl-icona {
+    width: 1rem;
+    height: 1rem;
+  }
+  .bl-xarxes a.bl-item-petit:hover,
+  .bl-xarxes a.bl-item-petit:focus-visible {
+    background: var(--color-xarxa);
+    color: #fff;
   }
   .bl-icona {
     width: var(--bl-icona);
@@ -569,17 +626,22 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    width: 2.25rem;
-    height: 2.25rem;
-    margin-left: 0.25rem;
-    border-radius: 0.75rem;
-    color: var(--color-slate-400);
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-left: 0.375rem;
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-slate-200);
     cursor: pointer;
-    transition: color 200ms, background-color 200ms, opacity 180ms ease 120ms;
+    transition: color 200ms ease, background-color 200ms ease, opacity 180ms ease 120ms;
   }
   .bl-desplegar:hover {
-    background: color-mix(in srgb, var(--color-slate-800) 70%, transparent);
+    background: var(--color-azulElectrico);
     color: #fff;
+  }
+  .bl-desplegar:active {
+    background: var(--color-naranjaClub);
+    color: var(--color-azulOscuro);
   }
   .bl-desplegar svg {
     transition: transform 250ms var(--bl-corba);
@@ -637,7 +699,7 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
   .bl-subitem {
     display: block;
     padding: 0.4rem 0.75rem;
-    border-radius: 0.625rem;
+    border-radius: 0;
     font-size: 0.875rem;
     font-weight: 500;
     color: var(--color-slate-400);
@@ -647,7 +709,11 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
   }
   a.bl-subitem:hover {
     color: #fff;
-    background: color-mix(in srgb, var(--color-slate-800) 70%, transparent);
+    background: var(--color-azulElectrico);
+  }
+  a.bl-subitem:active {
+    color: var(--color-azulOscuro);
+    background: var(--color-naranjaClub);
   }
   .bl-subitem.bl-actiu {
     color: var(--color-amarilloClub);

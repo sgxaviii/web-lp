@@ -1,0 +1,73 @@
+---
+// src/components/selector-idioma.astro
+// Tres botons (CA · ES · EN) a dalt a la dreta per canviar l'idioma de la pàgina actual.
+// Estil pla com les icones de xarxes: sense fons fins al hover; l'idioma actiu porta el degradat del club.
+import { IDIOMES, NOMS_IDIOMES, idiomaDe, rutaDe, ruta } from "@/i18n";
+
+const idioma = idiomaDe(Astro);
+const rutaActual = rutaDe(Astro);
+const etiqueta = { ca: "Idioma", es: "Idioma", en: "Language" }[idioma];
+---
+
+<nav class="selector-idioma" aria-label={etiqueta}>
+  <ul>
+    {IDIOMES.map((codi) => (
+      <li>
+        <a
+          href={ruta(codi, rutaActual) + Astro.url.search}
+          hreflang={codi}
+          lang={codi}
+          title={NOMS_IDIOMES[codi]}
+          aria-current={codi === idioma ? "true" : undefined}
+          data-astro-reload
+        >
+          {codi.toUpperCase()}
+          <span class="sr-only">{NOMS_IDIOMES[codi]}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .selector-idioma {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 30;
+  }
+  @media (min-width: 768px) {
+    .selector-idioma { top: 1rem; right: 1.25rem; }
+  }
+  ul {
+    display: flex;
+    gap: 0.25rem;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+    color: var(--color-slate-300);
+    background: transparent;
+    transition: color 200ms ease, background-color 200ms ease;
+  }
+  a:hover,
+  a:focus-visible {
+    background: var(--color-azulElectrico);
+    color: #fff;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--color-amarilloClub);
+    outline-offset: 2px;
+  }
+  a[aria-current="true"] {
+    background: var(--degradat-club);
+    color: var(--color-azulElectrico);
+  }
+</style>

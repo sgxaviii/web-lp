@@ -16,6 +16,10 @@ import FonsClub from "@/components/fons-club.astro";
 // 🚧 Interruptors de bloqueig temporal (src/config/bloqueig.ts)
 import { bloqueig, missatgeImatges } from "../config/bloqueig";
 
+// Idioma de la pàgina (ca, es, en) i selector a dalt a la dreta
+import { IDIOMES, idiomaDe, rutaDe, ruta } from "@/i18n";
+import SelectorIdioma from "@/components/selector-idioma.astro";
+
 // Tipografia d'estil esportiu (inspirada en la web del FC Barcelona), amb fonts lliures (OFL):
 // Barlow per al text i Barlow Condensed per als titulars i el menú
 import "@fontsource/barlow/400.css";
@@ -36,16 +40,42 @@ export interface Props {
 
 const { title } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
+const idioma = idiomaDe(Astro);
+const rutaActual = rutaDe(Astro);
+const urlDe = (codi) => new URL(ruta(codi, rutaActual), Astro.site).toString();
+
+const T = {
+  ca: {
+    titol: "AEB La Palma - Club de Bàsquet a La Palma de Cervelló",
+    descripcio: "Web oficial de l'AEB La Palma. Club de bàsquet i formació en valors a La Palma de Cervelló. Equips, entrenaments, escola i competicions.",
+    titolOg: "AEB La Palma - Som club, som valors, som bàsquet",
+    altOg: "AEB La Palma - Club de Bàsquet de La Palma de Cervelló",
+    imatges: missatgeImatges,
+  },
+  es: {
+    titol: "AEB La Palma - Club de Baloncesto en La Palma de Cervelló",
+    descripcio: "Web oficial del AEB La Palma. Club de baloncesto y formación en valores en La Palma de Cervelló. Equipos, entrenamientos, escuela y competiciones.",
+    titolOg: "AEB La Palma - Somos club, somos valores, somos baloncesto",
+    altOg: "AEB La Palma - Club de Baloncesto de La Palma de Cervelló",
+    imatges: "Imágenes no disponibles actualmente",
+  },
+  en: {
+    titol: "AEB La Palma - Basketball Club in La Palma de Cervelló",
+    descripcio: "Official website of AEB La Palma. Basketball club and values-based training in La Palma de Cervelló. Teams, practices, school and competitions.",
+    titolOg: "AEB La Palma - One club, shared values, pure basketball",
+    altOg: "AEB La Palma - Basketball Club of La Palma de Cervelló",
+    imatges: "Images currently unavailable",
+  },
+}[idioma];
+
+const canonicalURL = urlDe(idioma);
 const resolvedImageWithDomain = new URL("/opengraph.jpg", Astro.site || "http://localhost:4321").toString();
 
-const makeTitle = title
-  ? title + " | AEB La Palma"
-  : "AEB La Palma - Club de Bàsquet a La Palma de Cervelló";
+const makeTitle = title ? title + " | AEB La Palma" : T.titol;
 ---
 
 <!doctype html>
-<html lang="ca" class="scroll-smooth">
+<html lang={idioma} class="scroll-smooth bg-slate-900">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -54,7 +84,7 @@ const makeTitle = title
 
     <SEO
       title={makeTitle}
-      description="Web oficial de l'AEB La Palma. Club de bàsquet i formació en valors a La Palma de Cervelló. Equips, entrenaments, escola i competicions."
+      description={T.descripcio}
       canonical={canonicalURL}
       twitter={{
         creator: "@aeblapalma",
@@ -65,14 +95,18 @@ const makeTitle = title
         basic: {
           url: canonicalURL,
           type: "website",
-          title: `AEB La Palma - Som club, som valors, som bàsquet`,
+          title: T.titolOg,
           image: resolvedImageWithDomain,
         },
         image: {
-          alt: "AEB La Palma - Club de Bàsquet de La Palma de Cervelló",
+          alt: T.altOg,
         },
       }}
     />
+
+    <!-- Versions de la pàgina en cada idioma -->
+    {IDIOMES.map((codi) => <link rel="alternate" hreflang={codi} href={urlDe(codi)} />)}
+    <link rel="alternate" hreflang="x-default" href={urlDe("ca")} />
 
     <!-- Estat inicial de la barra lateral abans de pintar (evita salts): per sota de 1280px sempre plegada -->
     <script is:inline>
@@ -101,6 +135,7 @@ const makeTitle = title
 
     <div class="bl-contingut relative z-10 flex flex-col min-h-screen justify-between">
       <BarraLateral />
+      <SelectorIdioma />
       <main class="flex-grow pt-6">
         <slot />
       </main>
@@ -118,7 +153,7 @@ const makeTitle = title
       <>
         {/* 🚧 Imatges de contingut no disponibles: es mantenen el logo i el fons de marca */}
         <style is:global>
-          img:not([src^="/logo"]):not([src^="/fons-aeb"]):not([src^="/favicon"]):not(#modalImage):not(#modal-img) {
+          img:not([src^="/logo"]):not([src^="/fons-aeb"]):not([src^="/favicon"]):not([src^="/patrocinadors/"]):not(#modalImage):not(#modal-img) {
             visibility: hidden;
           }
           .imatge-no-disponible {
@@ -137,9 +172,9 @@ const makeTitle = title
             line-height: 1.2;
           }
         </style>
-        <script is:inline define:vars={{ missatgeImatges }}>
+        <script is:inline define:vars={{ missatgeImatges: T.imatges }}>
           (function () {
-            var marca = /^\/(logo|fons-aeb|favicon)/;
+            var marca = /^\/(logo|fons-aeb|favicon|patrocinadors\/)/;
             function esMarca(img) {
               if (img.id === "modalImage" || img.id === "modal-img") return true;
               if (img.closest(".imatge-no-disponible")) return true;
@@ -176,5 +211,57 @@ const makeTitle = title
         </script>
       </>
     )}
+    <!-- Topes del scroll: un sol rebot per gest en arribar a dalt o a baix de tot (CSS a global.css) -->
+    <script>
+      const ESPERA = 250; // ms sense moviment per donar el gest per acabat
+      let bloquejat = false;
+      let temporitzador: ReturnType<typeof setTimeout> | undefined;
+      let iniciTactil = 0;
+
+      const alFinal = () => Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 1;
+      const aDalt = () => window.scrollY <= 0;
+
+      // Si el gest passa dins d'un element amb scroll propi que encara es pot moure, no és un tope de la pàgina
+      function potFerScrollIntern(desti: EventTarget | null, avall: boolean) {
+        let el = desti instanceof Element ? desti : null;
+        while (el && el !== document.body && el !== document.documentElement) {
+          const { overflowY } = getComputedStyle(el);
+          if ((overflowY === "auto" || overflowY === "scroll") && el.scrollHeight > el.clientHeight) {
+            if (avall ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
+          }
+          el = el.parentElement;
+        }
+        return false;
+      }
+
+      function rebota(avall: boolean) {
+        const contingut = document.querySelector<HTMLElement>(".bl-contingut");
+        if (!contingut) return;
+        const classe = avall ? "rebot-avall" : "rebot-amunt";
+        contingut.classList.remove("rebot-avall", "rebot-amunt");
+        void contingut.offsetWidth; // reinicia l'animació
+        contingut.classList.add(classe);
+        const fill = contingut.querySelector("main");
+        fill?.addEventListener("animationend", () => contingut.classList.remove(classe), { once: true });
+      }
+
+      // Un gest (roda, trackpad amb inèrcia, dit) només fa rebotar un cop
+      function gest(avall: boolean, desti: EventTarget | null) {
+        clearTimeout(temporitzador);
+        temporitzador = setTimeout(() => (bloquejat = false), ESPERA);
+        if (bloquejat) return;
+        const alTope = avall ? alFinal() : aDalt();
+        if (!alTope || potFerScrollIntern(desti, avall)) return;
+        bloquejat = true;
+        rebota(avall);
+      }
+
+      window.addEventListener("wheel", (e) => { if (e.deltaY !== 0) gest(e.deltaY > 0, e.target); }, { passive: true });
+      window.addEventListener("touchstart", (e) => { iniciTactil = e.touches[0]?.clientY ?? 0; bloquejat = false; }, { passive: true });
+      window.addEventListener("touchmove", (e) => {
+        const y = e.touches[0]?.clientY ?? 0;
+        if (Math.abs(y - iniciTactil) > 12) gest(y < iniciTactil, e.target);
+      }, { passive: true });
+    </script>
   </body>
 </html>

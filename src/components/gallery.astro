@@ -2,6 +2,29 @@
 // src/components/gallery.astro
 import { Icon } from "astro-icon/components";
 import { sanityClient } from "sanity:client";
+import { idiomaDe } from "@/i18n";
+
+// Textos fixos de la secció (els títols i peus de les fotos de Sanity només existeixen en català)
+const T = {
+  ca: {
+    etiqueta: "Som club, som batec", titol: ["Moments que fan ", "Família"],
+    text: "Fes clic a qualsevol imatge per veure-la en gran i descarregar-la directament al teu dispositiu.",
+    veure: "Veure i descarregar", tancarVisor: "Tancar visor", descarregar: "Descarregar Foto", descarregant: "Descarregant...", tancar: "Tancar",
+    fotos: [["Entrenament de l'infantil masculí", "La base: on comença tot"], ["Celebració a la pista", "Fent pinya després de la victòria"], ["La grada plena de gom a gom", "L'afició que mai ens falla"], ["Equip sènior en acció", "Passió i caràcter a la pista"], ["Valors del club", "Companyerisme davant de tot"]],
+  },
+  es: {
+    etiqueta: "Somos club, somos latido", titol: ["Momentos que hacen ", "Familia"],
+    text: "Haz clic en cualquier imagen para verla en grande y descargarla directamente en tu dispositivo.",
+    veure: "Ver y descargar", tancarVisor: "Cerrar visor", descarregar: "Descargar foto", descarregant: "Descargando...", tancar: "Cerrar",
+    fotos: [["Entrenamiento del infantil masculino", "La base: donde empieza todo"], ["Celebración en la pista", "Haciendo piña tras la victoria"], ["La grada llena a rebosar", "La afición que nunca nos falla"], ["Equipo sénior en acción", "Pasión y carácter en la pista"], ["Valores del club", "El compañerismo ante todo"]],
+  },
+  en: {
+    etiqueta: "One club, one heartbeat", titol: ["Moments that make us ", "Family"],
+    text: "Click any image to view it full size and download it straight to your device.",
+    veure: "View and download", tancarVisor: "Close viewer", descarregar: "Download photo", descarregant: "Downloading...", tancar: "Close",
+    fotos: [["Under-14 boys' practice", "Grassroots: where it all begins"], ["Celebrating on court", "Sticking together after the win"], ["A packed grandstand", "The fans who never let us down"], ["Senior team in action", "Passion and character on court"], ["Club values", "Team spirit above all"]],
+  },
+}[idiomaDe(Astro)];
 
 // 🌟 Demanem les imatges de la galeria a Sanity
 let fotos = [];
@@ -20,29 +43,29 @@ try {
 // 🌟 FOTOS PER DEFECTE (si la base de dades està buida)
 const fotosFallback = [
   {
-    titol: "Entrenament de l'infantil masculí",
+    titol: T.fotos[0][0],
     url: "https://images.unsplash.com/photo-1544698310-74ea9d1c8258?auto=format&fit=crop&q=80&w=800",
-    peuDeFoto: "La base: on comença tot"
+    peuDeFoto: T.fotos[0][1]
   },
   {
-    titol: "Celebració a la pista",
+    titol: T.fotos[1][0],
     url: "https://images.unsplash.com/photo-1519766304817-4f37bda74a27?auto=format&fit=crop&q=80&w=800",
-    peuDeFoto: "Fent pinya després de la victòria"
+    peuDeFoto: T.fotos[1][1]
   },
   {
-    titol: "La grada plena de gom a gom",
+    titol: T.fotos[2][0],
     url: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&q=80&w=800",
-    peuDeFoto: "L'afició que mai ens falla"
+    peuDeFoto: T.fotos[2][1]
   },
   {
-    titol: "Equip sènior en acció",
+    titol: T.fotos[3][0],
     url: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=800",
-    peuDeFoto: "Passió i caràcter a la pista"
+    peuDeFoto: T.fotos[3][1]
   },
   {
-    titol: "Valors del club",
+    titol: T.fotos[4][0],
     url: "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&q=80&w=800",
-    peuDeFoto: "Companyerisme davant de tot"
+    peuDeFoto: T.fotos[4][1]
   }
 ];
 
@@ -50,7 +73,7 @@ const galeria = fotos.length > 0 ? fotos : fotosFallback;
 ---
 
 {/* 🌟 SECCIÓ DE GALERIA EN FONS FOSC I DINÀMIC */}
-<section class="relative bg-slate-950 rounded-[2.5rem] py-16 px-8 md:px-12 my-20 border border-slate-900 overflow-hidden shadow-2xl">
+<section class="relative bg-slate-950 rounded-none py-16 px-8 md:px-12 my-20 border border-slate-900 overflow-hidden shadow-2xl">
   
   {/* 🎨 LLUMS DE FONS (Efecte "Glow" amb els colors del club) */}
   <div class="absolute -top-40 -left-40 w-96 h-96 bg-azulElectrico/10 rounded-full blur-[120px] pointer-events-none"></div>
@@ -60,14 +83,14 @@ const galeria = fotos.length > 0 ? fotos : fotosFallback;
     
     {/* Capçalera del visor en blanc i gris clar */}
     <div class="max-w-3xl mx-auto text-center mb-12">
-      <span class="inline-block bg-slate-900 border border-slate-800 text-azulClaro uppercase tracking-wider text-xs font-black px-4 py-1.5 rounded-full shadow-inner">
-        Som club, som batec
+      <span class="inline-block bg-slate-900 border border-slate-800 text-azulClaro uppercase tracking-wider text-xs font-black px-4 py-1.5 rounded-none shadow-inner">
+        {T.etiqueta}
       </span>
       <h2 class="text-4xl lg:text-5xl font-black text-white mt-4 uppercase tracking-tight">
-        Moments que fan <span class="text-azulClaro">Família</span>
+        {T.titol[0]}<span class="text-azulClaro">{T.titol[1]}</span>
       </h2>
       <p class="text-lg mt-4 text-slate-400 leading-relaxed">
-        Fes clic a qualsevol imatge per veure-la en gran i descarregar-la directament al teu dispositiu.
+        {T.text}
       </p>
     </div>
 
@@ -101,7 +124,7 @@ const galeria = fotos.length > 0 ? fotos : fotosFallback;
               </p>
               <div class="flex items-center justify-between mt-2 translate-y-3 group-hover:translate-y-0 transition-transform duration-300 delay-75">
                 <span class="text-amarilloClub text-xs font-bold uppercase tracking-wider">
-                  {foto.peuDeFoto || "Veure i descarregar"}
+                  {foto.peuDeFoto || T.veure}
                 </span>
                 <Icon class="text-white w-7 h-7 bg-azulElectrico p-1.5 rounded-full shadow-lg transform scale-90 group-hover:scale-100 transition-transform duration-300" name="uil:search-plus" />
               </div>
@@ -126,8 +149,8 @@ const galeria = fotos.length > 0 ? fotos : fotosFallback;
   {/* Botó de Tancar (A dalt a la dreta) */}
   <button 
     id="tancar-modal" 
-    class="absolute top-6 right-6 text-white/80 hover:text-white cursor-pointer transition p-3 bg-slate-900/60 /5 border border-white/10 rounded-full hover:bg-slate-900/60 /15"
-    aria-label="Tancar visor"
+    class="absolute top-6 right-6 text-white/80 hover:text-white cursor-pointer transition p-3 bg-slate-900/80 /5 border border-white/10 rounded-full hover:bg-slate-900/80 /15"
+    aria-label={T.tancarVisor}
   >
     <Icon class="w-6 h-6" name="uil:times" />
   </button>
@@ -150,10 +173,11 @@ const galeria = fotos.length > 0 ? fotos : fotosFallback;
       {/* Botó de descarregar amb estils del club reforçats */}
       <button 
         id="boto-descarregar" 
-        class="inline-flex items-center justify-center gap-2 bg-azulElectrico hover:bg-azulElectrico/90 text-white font-black px-6 py-3 rounded-xl transition duration-200 cursor-pointer shadow-lg shadow-azulElectrico/20 active:scale-95"
+        data-descarregant={T.descarregant}
+        class="boto boto-blau inline-flex items-center justify-center gap-2 bg-azulElectrico hover:bg-azulElectrico/90 text-white font-black px-6 py-3 rounded-xl transition duration-200 cursor-pointer shadow-lg shadow-azulElectrico/20 active:scale-95"
       >
         <Icon class="w-5 h-5" name="uil:import" />
-        Descarregar Foto
+        {T.descarregar}
       </button>
 
       {/* Botó secundari de tancar */}
@@ -161,7 +185,7 @@ const galeria = fotos.length > 0 ? fotos : fotosFallback;
         id="boto-tancar-secundari" 
         class="inline-flex items-center justify-center gap-2 border border-slate-800 hover:border-slate-700 hover:bg-slate-900 text-slate-300 hover:text-white font-black px-6 py-3 rounded-xl transition duration-200 cursor-pointer"
       >
-        Tancar
+        {T.tancar}
       </button>
     </div>
   </div>
@@ -239,7 +263,7 @@ const galeria = fotos.length > 0 ? fotos : fotosFallback;
       if (!imatgeActualUrl) return;
 
       const textOriginal = botoDescarregar.innerHTML;
-      botoDescarregar.innerHTML = `<span class="animate-pulse">Descarregant...</span>`;
+      botoDescarregar.innerHTML = `<span class="animate-pulse">${botoDescarregar.dataset.descarregant || "Descarregant..."}</span>`;
       botoDescarregar.setAttribute('disabled', 'true');
 
       try {

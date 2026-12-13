@@ -21,6 +21,17 @@
   --color-red-650: #E02424;
   --color-red-750: #9B1C1C;
 
+  /* Cantonades rectes a tota la web: rounded-sm … rounded-4xl valen 0.
+     (rounded-full es manté per als cercles: punts, icones rodones, llums de fons) */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
+
   /* Escala 'slate' redefinida com a blau marí del club (mateix to que el blau de la
      samarreta): tots els fons, vores i textos secundaris de la web en surten. */
   --color-slate-50: #F6F8FE;
@@ -63,10 +74,104 @@
 }
 
 /* 🚧 Element bloquejat temporalment ("futura funcionalitat"): atenuat i no clicable */
+/* Topes del scroll: sense l'estirament del navegador (no es pot seguir baixant ni pujant).
+   En comptes d'això, un sol rebot propi per gest (script al Layout): el contingut es desplaça
+   uns píxels i torna. El peu continua cap avall amb el seu color (ombra sòlida: no allarga la
+   pàgina), perquè en el rebot de baix no es vegi el fons fix de sota. */
+html,
+body {
+  overscroll-behavior-y: none;
+}
+.peu-infinit { box-shadow: 0 100vh 0 100vh var(--color-slate-900); }
+
+@keyframes rebot-avall {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(-16px); }
+  100% { transform: translateY(0); }
+}
+@keyframes rebot-amunt {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(16px); }
+  100% { transform: translateY(0); }
+}
+/* Només el contingut que fa scroll (no la barra lateral fixa) */
+.bl-contingut.rebot-avall > :is(main, footer, .selector-idioma) {
+  animation: rebot-avall 420ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.bl-contingut.rebot-amunt > :is(main, footer, .selector-idioma) {
+  animation: rebot-amunt 420ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bl-contingut.rebot-avall > *,
+  .bl-contingut.rebot-amunt > * { animation: none; }
+}
+
 .bloquejat {
   opacity: 0.35;
   filter: grayscale(0.6);
   pointer-events: none;
   user-select: none;
   cursor: not-allowed;
+}
+
+/* Degradat groc → taronja de les franges de la samarreta (substitueix el groc pla als botons) */
+:root {
+  /* horitzontal i majoritàriament groc (sense efecte de volum). Comença amb un taronja suau
+     (meitat taronja del club, meitat groc) a l'esquerra i passa a groc */
+  --degradat-club: linear-gradient(90deg, color-mix(in srgb, var(--color-naranjaClub) 50%, var(--color-amarilloClub)) 0%, var(--color-amarilloClub) 30%, var(--color-amarilloClub) 100%);
+  /* Degradat amb predomini del taronja suau: comença amb groc a l'esquerra i passa a taronja
+     suau, que ocupa la major part. Hover dels botons foscos */
+  --degradat-club-invers: linear-gradient(90deg, var(--color-amarilloClub) 0%, color-mix(in srgb, var(--color-naranjaClub) 50%, var(--color-amarilloClub)) 30%, color-mix(in srgb, var(--color-naranjaClub) 50%, var(--color-amarilloClub)) 100%);
+}
+
+/* ── Botons del club ─────────────────────────────────────────────────────────
+   Mateix estil que les icones de xarxes del peu: bloc pla blau marí, sense vores;
+   en passar el ratolí s'omple d'un color del club i en prémer canvia a un altre.
+   Ús: class="boto boto-blau". La variant diu de quin color s'omple en passar el ratolí:
+     boto-blau (blau), boto-groc (degradat groc), boto-fosc (degradat amb predomini del taronja suau),
+     boto-whatsapp / boto-instagram (color de la marca, com al peu).
+   Fora de @layer a propòsit: així mana sobre els colors de Tailwind que porti el botó. */
+.boto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--color-slate-800);
+  color: var(--color-slate-200);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  scale: none;
+  translate: none;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.boto :where(svg, span) { color: inherit; }
+
+/* Passar el ratolí: s'omple del color de la variant */
+.boto-blau:hover, .boto-blau:focus-visible { background: var(--color-azulElectrico); color: #fff; }
+.boto-groc:hover, .boto-groc:focus-visible { background: var(--degradat-club); color: var(--color-azulElectrico); }
+.boto-fosc:hover, .boto-fosc:focus-visible { background: var(--degradat-club-invers); color: var(--color-azulOscuro); }
+.boto-whatsapp:hover, .boto-whatsapp:focus-visible { background: #059669; color: #fff; }
+.boto-instagram:hover, .boto-instagram:focus-visible { background: #db2777; color: #fff; }
+
+/* Prémer: un altre color del club. Text en blau del club (sobre el taronja, el blau fosc, que es llegeix millor) */
+.boto-blau:active, .boto-fosc:active { background: var(--degradat-club); color: var(--color-azulElectrico); }
+.boto-groc:active { background: var(--color-naranjaClub); color: var(--color-azulOscuro); }
+.boto-whatsapp:active, .boto-instagram:active { filter: brightness(0.88); }
+
+.boto:focus-visible {
+  outline: 2px solid var(--color-amarilloClub);
+  outline-offset: 2px;
+}
+.boto:disabled,
+.boto[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: wait;
+}
+@media (prefers-reduced-motion: reduce) {
+  .boto { transition: none; }
 }

@@ -1,14 +1,21 @@
 ---
+// src/components/patrocinadors.astro
+// Bloc del patrocinador oficial a l'inici: un sol patrocinador, destacat (logo gran i enllaç a la seva web).
 import imageUrlBuilder from "@sanity/image-url";
 import { sanityClient } from "sanity:client";
+import { Icon } from "astro-icon/components";
+import { logoLocal, webDe } from "@/config/patrocinadors";
+import { idiomaDe } from "@/i18n";
 
-// Configura el generador d'enllaços de les imatges de Sanity
+const T = {
+  ca: { oficial: "Patrocinador oficial", novaPestanya: "s'obre en una pestanya nova", logo: (n) => `Logo de ${n}`, text: "Gràcies al seu suport fem possible que el bàsquet i els nostres valors segueixin creixent a La Palma de Cervelló.", visitar: "Visitar la web" },
+  es: { oficial: "Patrocinador oficial", novaPestanya: "se abre en una pestaña nueva", logo: (n) => `Logo de ${n}`, text: "Gracias a su apoyo hacemos posible que el baloncesto y nuestros valores sigan creciendo en La Palma de Cervelló.", visitar: "Visitar la web" },
+  en: { oficial: "Official sponsor", novaPestanya: "opens in a new tab", logo: (n) => `${n} logo`, text: "Thanks to their support, basketball and our values keep growing in La Palma de Cervelló.", visitar: "Visit website" },
+}[idiomaDe(Astro)];
+
 const builder = imageUrlBuilder(sanityClient);
-function urlFor(source) {
-  return builder.image(source);
-}
+const urlFor = (source) => builder.image(source);
 
-// Definim que el component rebrà la llista de patrocinadors des de la pàgina
 interface Props {
   patrocinadors: Array<{
     nom: string;
@@ -18,53 +25,47 @@ interface Props {
 }
 
 const { patrocinadors } = Astro.props;
-
-// Estil comú per a les targetes (tant si són enllaços com si no)
-const cardClassName = "flex items-center justify-center p-5 bg-slate-950/40 border border-slate-800/80 rounded-2xl w-36 h-20 sm:w-44 sm:h-24 md:w-48 md:h-28 transition duration-300 group hover:border-azulElectrico hover:bg-slate-950/80 hover:scale-105 shadow-md shadow-slate-950/10";
 ---
 
-{/* Contenidor general amb estil de bloc premium integrat */}
-<div class="mt-24 bg-slate-900/30 border border-slate-800/40 rounded-[2.5rem] p-8 md:p-12 text-center relative overflow-hidden backdrop-blur-xs">
-  
-  {/* Títol de la secció amb detall de color */}
-  <h2 class="text-white uppercase tracking-widest text-xs font-black">
-    Col·laboren amb el club<span class="text-amarilloClub">.</span>
-  </h2>
-  
-  {/* Flex layout auto-centrat per als patrocinadors */}
-  <div class="flex gap-4 md:gap-6 items-center justify-center mt-10 flex-wrap px-2">
-    {patrocinadors.map((patro) => {
-      
-      {/* Contingut interior: La imatge ara s'adapta al contenidor fosc de manera harmònica */}
-      const imageContent = (
-        <img
-          src={urlFor(patro.logo).width(240).height(120).fit("max").url()}
-          alt={`Logo de ${patro.nom}`}
-          class="max-h-full max-w-full object-contain opacity-40 group-hover:opacity-100 group-hover:grayscale-0 filter grayscale transition duration-300"
-          loading="lazy"
-        />
-      );
+{patrocinadors.map((patro) => {
+  const web = webDe(patro.nom, patro.link);
+  const logo = logoLocal(patro.nom) ?? urlFor(patro.logo).width(900).fit("max").url();
+  return (
+    <section aria-label={T.oficial} class="mt-24 bg-slate-900/80 backdrop-blur-sm border border-slate-800/80 overflow-hidden">
+      {/* Franja groc → taronja, com les franges de la samarreta */}
+      <div class="h-[3px] bg-gradient-to-r from-amarilloClub to-naranjaClub" aria-hidden="true"></div>
 
-      // Si té enllaç el fem clicable, si no, mostrem la targeta estàtica
-      return patro.link ? (
-        <a 
-          href={patro.link} 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          class={cardClassName}
-          title={patro.nom}
-        >
-          {imageContent}
-        </a>
-      ) : (
-        /* 🌟 CORREGIT: Arreglat l'error del title i afegit el mateix estil visual de targeta */
-        <div 
-          class={cardClassName}
-          title={patro.nom}
-        >
-          {imageContent}
+      <div class="flex flex-col md:flex-row md:items-center gap-8 md:gap-12 p-8 md:p-12">
+        <div class="flex-1 min-w-0">
+          <p class="text-xs font-black uppercase tracking-widest text-amarilloClub">{T.oficial}</p>
+          <a
+            href={web}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block mt-6 max-w-xl transition-opacity duration-300 hover:opacity-80"
+            aria-label={`${patro.nom} (${T.novaPestanya})`}
+          >
+            <img src={logo} alt={T.logo(patro.nom)} class="w-full h-auto object-contain" loading="lazy" />
+          </a>
         </div>
-      );
-    })}
-  </div>
-</div>
+
+        <div class="md:max-w-xs flex flex-col gap-5 md:border-l md:border-slate-800/80 md:pl-12">
+          <p class="text-slate-300 leading-relaxed">
+            {T.text}
+          </p>
+          {web && (
+            <a
+              href={web}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="boto boto-blau inline-flex items-center justify-center gap-2 bg-azulElectrico hover:bg-amarilloClub hover:text-slate-950 text-white text-xs font-black uppercase tracking-wider px-6 py-3.5 transition-colors duration-300"
+            >
+              {T.visitar}
+              <Icon name="uil:external-link-alt" class="w-4 h-4" />
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+})}

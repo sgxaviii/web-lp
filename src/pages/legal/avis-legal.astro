@@ -1,50 +1,86 @@
 ---
 // src/pages/legal/avis-legal.astro
+// Avís legal en català, castellà i anglès (dades de l'entitat iguals a tots els idiomes).
 import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/container.astro";
+import { idiomaDe } from "@/i18n";
+
+const ENTITAT = {
+  nom: "ASSOCIACIO ESPORTIVA BASQUETBOL LA PALMA DE CERVELLO (AEB La Palma)",
+  nif: "G66940214",
+  domicili: "Carrer del Canigó, 9, 08756 La Palma de Cervelló",
+  correu: "info@aeblapalma.cat",
+};
+
+const T = {
+  ca: {
+    pagina: "Avís Legal - AEB La Palma",
+    etiqueta: "Informació obligatòria LSSI-CE",
+    titol: "Avís Legal",
+    intro: "En compliment de l'article 10 de la Llei 34/2002, d'11 de juliol, de serveis de la societat de la informació i de comerç electrònic (LSSI-CE), s'exposen a continuació les dades identificatives de l'entitat propietària d'aquest lloc web:",
+    dades: { nom: "Denominació Social:", nif: "NIF:", domicili: "Domicili Social:", correu: "Correu Electrònic:" },
+    seccions: [
+      ["1. Objecte i acceptació", "Aquest avís legal regula l'ús del lloc web de l'AEB La Palma. La navegació per aquest lloc web atribueix la condició d'usuari i implica l'acceptació plena i sense reserves de totes i cadascuna de les disposicions incloses en aquest Avís Legal."],
+      ["2. Condicions d'ús", "L'usuari es compromet a fer un ús correcte del lloc web de conformitat amb les lleis, la bona fe, l'ordre públic, els usos del tràfic i aquest Avís Legal. L'usuari respondrà davant de l'AEB La Palma o davant de tercers de qualsevol dany i perjudici que es pugui causar com a conseqüència de l'incompliment d'aquesta obligació."],
+      ["3. Propietat intel·lectual i industrial", "Tots els continguts del lloc web, com textos, fotografies de les plantilles o activitats, gràfics, imatges, icones, tecnologia, programari, així com el seu disseny gràfic i codis font, constitueixen una obra la propietat de la qual pertany a l'AEB La Palma, sense que es puguin entendre cedits a l'usuari cap dels drets d'explotació sobre els mateixos més enllà del que és estrictament necessari per al correcte ús del web."],
+      ["4. Exclusió de garanties i responsabilitat", "L'AEB La Palma no es fa responsable, en cap cas, dels danys i perjudicis de qualsevol naturalesa derivats de: la manca de disponibilitat del web, la transmissió de virus o programes nocius en els continguts, malgrat haver adoptat totes les mesures tecnològiques necessàries per evitar-ho."],
+    ],
+  },
+  es: {
+    pagina: "Aviso Legal - AEB La Palma",
+    etiqueta: "Información obligatoria LSSI-CE",
+    titol: "Aviso Legal",
+    intro: "En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se exponen a continuación los datos identificativos de la entidad propietaria de este sitio web:",
+    dades: { nom: "Denominación Social:", nif: "NIF:", domicili: "Domicilio Social:", correu: "Correo Electrónico:" },
+    seccions: [
+      ["1. Objeto y aceptación", "Este aviso legal regula el uso del sitio web del AEB La Palma. La navegación por este sitio web atribuye la condición de usuario e implica la aceptación plena y sin reservas de todas y cada una de las disposiciones incluidas en este Aviso Legal."],
+      ["2. Condiciones de uso", "El usuario se compromete a hacer un uso correcto del sitio web de conformidad con las leyes, la buena fe, el orden público, los usos del tráfico y este Aviso Legal. El usuario responderá frente al AEB La Palma o frente a terceros de cualquier daño y perjuicio que pudiera causarse como consecuencia del incumplimiento de dicha obligación."],
+      ["3. Propiedad intelectual e industrial", "Todos los contenidos del sitio web, como textos, fotografías de las plantillas o actividades, gráficos, imágenes, iconos, tecnología, software, así como su diseño gráfico y códigos fuente, constituyen una obra cuya propiedad pertenece al AEB La Palma, sin que puedan entenderse cedidos al usuario ninguno de los derechos de explotación sobre los mismos más allá de lo estrictamente necesario para el correcto uso de la web."],
+      ["4. Exclusión de garantías y responsabilidad", "El AEB La Palma no se hace responsable, en ningún caso, de los daños y perjuicios de cualquier naturaleza derivados de: la falta de disponibilidad de la web o la transmisión de virus o programas dañinos en los contenidos, a pesar de haber adoptado todas las medidas tecnológicas necesarias para evitarlo."],
+    ],
+  },
+  en: {
+    pagina: "Legal Notice - AEB La Palma",
+    etiqueta: "Mandatory information (LSSI-CE)",
+    titol: "Legal Notice",
+    intro: "In compliance with Article 10 of Spanish Law 34/2002 of 11 July on information society services and electronic commerce (LSSI-CE), the identifying details of the entity that owns this website are set out below:",
+    dades: { nom: "Legal name:", nif: "Tax ID (NIF):", domicili: "Registered address:", correu: "Email:" },
+    seccions: [
+      ["1. Purpose and acceptance", "This legal notice governs the use of the AEB La Palma website. Browsing this website makes you a user and implies full and unreserved acceptance of each and every provision of this Legal Notice."],
+      ["2. Terms of use", "Users undertake to use the website correctly in accordance with the law, good faith, public order, accepted practice and this Legal Notice. Users will be liable to AEB La Palma or to third parties for any damage or loss caused as a result of breaching this obligation."],
+      ["3. Intellectual and industrial property", "All website content, such as texts, photos of squads or activities, graphics, images, icons, technology and software, as well as its graphic design and source code, is a work owned by AEB La Palma. No exploitation rights over it are transferred to users beyond what is strictly necessary for the proper use of the website."],
+      ["4. Disclaimer of warranties and liability", "AEB La Palma shall in no event be liable for any damage or loss of any kind arising from the website being unavailable or from the transmission of viruses or harmful programs in its content, despite having taken all necessary technical measures to prevent this."],
+    ],
+  },
+}[idiomaDe(Astro)];
 ---
 
-<Layout title="Avís Legal - AEB La Palma">
+<Layout title={T.pagina}>
   <Container>
-    <div class="mt-14 max-w-3xl mx-auto py-12">
-      <span class="bg-slate-100 text-slate-800 uppercase tracking-widest text-xs font-bold px-3 py-1 rounded-full">
-        Informació obligatòria LSSI-CE
+    <div class="mt-14 mb-16 max-w-3xl mx-auto px-6 py-10 md:px-10 md:py-12 bg-slate-900/80 backdrop-blur-sm border border-slate-800/80">
+      <span class="bg-slate-100 text-slate-800 uppercase tracking-widest text-xs font-bold px-3 py-1 rounded-none">
+        {T.etiqueta}
       </span>
       <h1 class="text-4xl lg:text-5xl font-black text-slate-50 mt-4 uppercase tracking-tight mb-8">
-        Avís Legal
+        {T.titol}
       </h1>
 
-      <div class="space-y-6 text-slate-600 leading-relaxed text-sm">
-        <p>
-          En compliment de l'article 10 de la Llei 34/2002, d'11 de juliol, de serveis de la societat de la informació i de comerç electrònic (LSSI-CE), s'exposen a continuació les dades identificatives de l'entitat propietària d'aquest lloc web:
-        </p>
+      <div class="space-y-6 text-slate-300 leading-relaxed text-sm">
+        <p>{T.intro}</p>
 
         <div class="bg-slate-900 p-6 rounded-2xl border border-slate-700/60 space-y-2 text-slate-200 font-medium my-6">
-          <p><strong class="text-slate-50">Denominació Social:</strong> ASSOCIACIO ESPORTIVA BASQUETBOL LA PALMA DE CERVELLO (AEB La Palma)</p>
-          <p><strong class="text-slate-50">NIF:</strong> G66940214 </p>
-          <p><strong class="text-slate-50">Domicili Social:</strong> Carrer del Canigó, 9, 08756 La Palma de Cervelló</p>
-          <p><strong class="text-slate-50">Correu Electrònic:</strong> info@aeblapalma.cat</p>
+          <p><strong class="text-slate-50">{T.dades.nom}</strong> {ENTITAT.nom}</p>
+          <p><strong class="text-slate-50">{T.dades.nif}</strong> {ENTITAT.nif}</p>
+          <p><strong class="text-slate-50">{T.dades.domicili}</strong> {ENTITAT.domicili}</p>
+          <p><strong class="text-slate-50">{T.dades.correu}</strong> {ENTITAT.correu}</p>
         </div>
 
-        <h2 class="text-xl font-black text-slate-50 uppercase tracking-tight pt-4">1. Objecte i acceptació</h2>
-        <p>
-          Aquest avís legal regula l'ús del lloc web de l'AEB La Palma. La navegació per aquest lloc web atribueix la condició d'usuari i implica l'acceptació plena i sense reserves de totes i cadascuna de les disposicions incloses en aquest Avís Legal.
-        </p>
-
-        <h2 class="text-xl font-black text-slate-50 uppercase tracking-tight pt-4">2. Condicions d'ús</h2>
-        <p>
-          L'usuari es compromet a fer un ús correcte del lloc web de conformitat amb les lleis, la bona fe, l'ordre públic, els usos del tràfic i aquest Avís Legal. L'usuari respondrà davant de l'AEB La Palma o davant de tercers de qualsevol dany i perjudici que es pugui causar com a conseqüència de l'incompliment d'aquesta obligació.
-        </p>
-
-        <h2 class="text-xl font-black text-slate-50 uppercase tracking-tight pt-4">3. Propietat intel·lectual i industrial</h2>
-        <p>
-          Tots els continguts del lloc web, com textos, fotografies de les plantilles o activitats, gràfics, imatges, icones, tecnologia, programari, així com el seu disseny gràfic i codis font, constitueixen una obra la propietat de la qual pertany a l'AEB La Palma, sense que es puguin entendre cedits a l'usuari cap dels drets d'explotació sobre els mateixos més enllà del que és estrictament necessari per al correcte ús del web.
-        </p>
-
-        <h2 class="text-xl font-black text-slate-50 uppercase tracking-tight pt-4">4. Exclusió de garanties i responsabilitat</h2>
-        <p>
-          L'AEB La Palma no es fa responsable, en cap cas, dels danys i perjudicis de qualsevol naturalesa derivats de: la manca de disponibilitat del web, la transmissió de virus o programes nocius en els continguts, malgrat haver adoptat totes les mesures tecnològiques necessàries per evitar-ho.
-        </p>
+        {T.seccions.map(([titol, text]) => (
+          <>
+            <h2 class="text-xl font-black text-slate-50 uppercase tracking-tight pt-4">{titol}</h2>
+            <p>{text}</p>
+          </>
+        ))}
       </div>
     </div>
   </Container>

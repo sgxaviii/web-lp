@@ -1,8 +1,30 @@
 ---
 // src/components/Footer.astro
-import Container from "@/components/container.astro";
 import { Icon } from "astro-icon/components";
 import { bloqueig } from "@/config/bloqueig";
+import { idiomaDe, ruta } from "@/i18n";
+
+const idioma = idiomaDe(Astro);
+const T = {
+  ca: {
+    tornar: "AEB La Palma - Tornar a l'inici", segueix: (x) => `Segueix-nos a ${x}`, whatsapp: "Contacta per WhatsApp",
+    rapids: "Enllaços ràpids", inici: "Inici", esdeveniments: "Esdeveniments", botiga: "Botiga", inscripcio: "Inscripció", contactar: "Contactar",
+    drets: "Tots els drets reservats.", feta: "Web feta per",
+    privacitat: "Tractament de dades i Privacitat", cookies: "Política de Cookies", avisLegal: "Avís Legal",
+  },
+  es: {
+    tornar: "AEB La Palma - Volver al inicio", segueix: (x) => `Síguenos en ${x}`, whatsapp: "Contacta por WhatsApp",
+    rapids: "Enlaces rápidos", inici: "Inicio", esdeveniments: "Eventos", botiga: "Tienda", inscripcio: "Inscripción", contactar: "Contactar",
+    drets: "Todos los derechos reservados.", feta: "Web hecha por",
+    privacitat: "Tratamiento de datos y Privacidad", cookies: "Política de Cookies", avisLegal: "Aviso Legal",
+  },
+  en: {
+    tornar: "AEB La Palma - Back to home", segueix: (x) => `Follow us on ${x}`, whatsapp: "Contact us on WhatsApp",
+    rapids: "Quick links", inici: "Home", esdeveniments: "Events", botiga: "Shop", inscripcio: "Registration", contactar: "Contact",
+    drets: "All rights reserved.", feta: "Website by",
+    privacitat: "Data processing and Privacy", cookies: "Cookie Policy", avisLegal: "Legal Notice",
+  },
+}[idioma];
 
 // Any actual per al Copyright dinàmic
 const anyActual = new Date().getFullYear();
@@ -16,153 +38,101 @@ const tiktokUrl = "https://www.tiktok.com/@aeblapalma"; // Enllaç real de TikTo
 const direccioPoliesportiu = "Carrer del Canigó, 9, 08756 La Palma de Cervelló";
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(direccioPoliesportiu)}`;
 
-// 🌟 URL del teu perfil personal de GitHub
-const githubUrl = "https://github.com/sgxaviii";
+// Crèdits de la web (perfils de GitHub)
+const credits = [
+  { nom: "Xavi Momplet", url: "https://github.com/sgxaviii" },
+  { nom: "Kazuto2307", url: "https://github.com/Kazuto2307" },
+];
 ---
 
-<footer class="bg-slate-900 text-slate-400 mt-24 pt-16 pb-8 border-t border-slate-800 rounded-t-[2.5rem] relative overflow-hidden">
-  {/* Element decoratiu de fons en forma de marca d'aigua */}
-  <div class="absolute -right-20 -bottom-20 pointer-events-none select-none">
-    <img src="/logo.png" class="w-96 h-96 opacity-[0.04] object-contain" alt="" />
+<footer class="peu-infinit relative mt-16 bg-slate-900 border-t border-slate-800 text-xs text-slate-400">
+  {/* Franja groc → taronja, com les franges de la samarreta */}
+  <div class="h-[3px] bg-gradient-to-r from-amarilloClub to-naranjaClub" aria-hidden="true"></div>
+
+  {/* Franja principal: marca i xarxes · contacte · enllaços ràpids (d'esquerra a dreta, de banda a banda) */}
+  <div class="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-10 px-5 lg:px-8 py-5">
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-3 shrink-0">
+      <a href={ruta(idioma, "/")} class="inline-flex items-center gap-2.5 hover:opacity-90 transition-opacity duration-200 select-none" aria-label={T.tornar}>
+        <div class="bg-amarilloClub p-1 flex items-center justify-center shrink-0 w-9 h-9">
+          <img
+            src="/logo.png"
+            alt="Logo AEB La Palma"
+            class="w-7 h-7 object-contain"
+            style="filter: brightness(0) saturate(100%) invert(60.24%) sepia(64.82%) saturate(837.68%) hue-rotate(186.68deg) brightness(48.46%) contrast(117.23%);"
+          />
+        </div>
+        <span class="font-display font-extrabold text-white text-lg uppercase tracking-wide whitespace-nowrap">AEB La Palma</span>
+      </a>
+
+      {/* Xarxes */}
+      <div class="flex gap-1">
+        <a href={instagramUrl} target="_blank" rel="noopener noreferrer" class="bg-slate-800 text-slate-300 p-2 hover:text-white hover:bg-pink-600 transition duration-200" aria-label={T.segueix("Instagram")}>
+          <Icon class="w-4 h-4" name="uil:instagram" />
+        </a>
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="bg-slate-800 text-slate-300 p-2 hover:text-white hover:bg-emerald-600 transition duration-200" aria-label={T.whatsapp}>
+          <Icon class="w-4 h-4" name="uil:whatsapp" />
+        </a>
+        <a href={facebookUrl} target="_blank" rel="noopener noreferrer" class="bg-slate-800 text-slate-300 p-2 hover:text-white hover:bg-blue-600 transition duration-200" aria-label={T.segueix("Facebook")}>
+          <Icon class="w-4 h-4" name="uil:facebook" />
+        </a>
+        <a href={tiktokUrl} target="_blank" rel="noopener noreferrer" class="bg-slate-800 text-slate-300 p-2 hover:text-white hover:bg-[#FE2C55] transition duration-200" aria-label={T.segueix("TikTok")}>
+          <Icon class="w-4 h-4" name="simple-icons:tiktok" />
+        </a>
+      </div>
+    </div>
+
+    {/* Contacte */}
+    <ul class="flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2 min-w-0">
+      <li>
+        <a href={`mailto:${correuContacte}`} class="inline-flex items-center gap-2 hover:text-white transition duration-200">
+          <Icon class="w-4 h-4 text-amarilloClub shrink-0" name="uil:envelope" />
+          <span>{correuContacte}</span>
+        </a>
+      </li>
+      <li>
+        <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-white transition duration-200">
+          <Icon class="w-4 h-4 text-amarilloClub shrink-0" name="uil:map-marker" />
+          <span>{direccioPoliesportiu}</span>
+        </a>
+      </li>
+    </ul>
+
+    {/* Enllaços ràpids */}
+    <nav aria-label={T.rapids} class="lg:ml-auto lg:shrink-0">
+      <ul class="flex flex-wrap lg:flex-nowrap gap-x-5 gap-y-2 font-semibold uppercase tracking-wider text-[11px] text-slate-300 lg:whitespace-nowrap">
+        <li><a href={ruta(idioma, "/")} class="hover:text-amarilloClub transition duration-200">{T.inici}</a></li>
+        <li><a href={bloqueig.esdeveniments ? undefined : ruta(idioma, "/esdeveniments")} aria-disabled={bloqueig.esdeveniments ? "true" : undefined} class:list={["hover:text-amarilloClub transition duration-200", bloqueig.esdeveniments && "bloquejat"]}>{T.esdeveniments}</a></li>
+        <li><a href={ruta(idioma, "/botiga")} class="hover:text-amarilloClub transition duration-200">{T.botiga}</a></li>
+        <li><a href={ruta(idioma, "/inscripcio")} class="hover:text-amarilloClub transition duration-200">{T.inscripcio}</a></li>
+        <li><a href={ruta(idioma, "/contact")} class="hover:text-amarilloClub transition duration-200">{T.contactar}</a></li>
+      </ul>
+    </nav>
   </div>
 
-  <Container>
-    <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 pb-12 border-b border-slate-800">
-      
-      {/* COLUMNA 1: Sobre el Club i Xarxes Socials */}
-      <div class="space-y-4">
-        
-        {/* 🌟 MODIFICAT: S'ha convertit tot el contenidor en un enllaç a l'inici, unificant logo i títol */}
-        <a 
-          href="/" 
-          class="inline-flex items-center gap-3 hover:opacity-90 transition-opacity duration-200 select-none"
-          aria-label="AEB La Palma - Tornar a l'inici"
-        >
-          {/* El saquet groc del logo ara és un div intern */}
-          <div class="bg-amarilloClub p-1.5 rounded-lg flex items-center justify-center shrink-0 w-12 h-12">
-            <img 
-              src="/logo.png" 
-              alt="Logo AEB La Palma" 
-              class="w-8 h-8 object-contain" 
-              style="filter: brightness(0) saturate(100%) invert(60.24%) sepia(64.82%) saturate(837.68%) hue-rotate(186.68deg) brightness(48.46%) contrast(117.23%);"
-            />
-          </div>
+  {/* Barra inferior: copyright · crèdits · enllaços legals */}
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-x-8 gap-y-2 px-5 lg:px-8 py-3 border-t border-slate-800 text-[11px] text-slate-500">
+    <div class="flex flex-col gap-1">
+      <p>© {anyActual} AEB La Palma · Associació Esportiva Basquetbol La Palma de Cervelló · {T.drets}</p>
 
-          {/* El títol ara és perfectament clicable també */}
-          <span class="font-black text-white text-lg tracking-wider uppercase">AEB La Palma</span>
-        </a>
-
-        <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
-          Més que un club, una gran família dedicada a promoure el bàsquet, els valors de l'esport de lleure i la convivència a La Palma de Cervelló.
-        </p>
-        
-        {/* Enllaços de Xarxes */}
-        <div class="flex gap-3 pt-2">
-          <a 
-            href={instagramUrl} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="bg-slate-800 text-slate-300 p-2.5 rounded-xl hover:text-white hover:bg-pink-600 transition duration-200"
-            aria-label="Segueix-nos a Instagram"
-          >
-            <Icon class="w-5 h-5" name="uil:instagram" />
+      {/* Crèdits: qui ha fet la web */}
+      <p class="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span>{T.feta}</span>
+      {credits.map((persona, i) => (
+        <>
+          {i > 0 && <span class="text-slate-700" aria-hidden="true">·</span>}
+          <a href={persona.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-slate-300 hover:text-amarilloClub transition duration-200">
+            <Icon class="w-3.5 h-3.5" name="uil:github" />
+            {persona.nom}
           </a>
-          <a 
-            href={whatsappUrl} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="bg-slate-800 text-slate-300 p-2.5 rounded-xl hover:text-white hover:bg-emerald-600 transition duration-200"
-            aria-label="Contacta per WhatsApp"
-          >
-            <Icon class="w-5 h-5" name="uil:whatsapp" />
-          </a>
-                    <a 
-            href={facebookUrl} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="bg-slate-800 text-slate-300 p-2.5 rounded-xl hover:text-white hover:bg-blue-600 transition duration-200"
-            aria-label="Segueix-nos a Facebook"
-          >
-            <Icon class="w-5 h-5" name="uil:facebook" />
-          </a>
-                    <a 
-            href={tiktokUrl} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="bg-slate-800 text-slate-300 p-2.5 rounded-xl hover:text-white hover:bg-[#FE2C55] transition duration-200"
-            aria-label="Segueix-nos a TikTok"
-          >
-            <Icon class="w-5 h-5" name="simple-icons:tiktok" />
-          </a>
-        </div>
-      </div>
-
-      {/* COLUMNA 2: Contacte i Horaris */}
-      <div class="space-y-4">
-        <h3 class="text-xs font-bold text-slate-200 uppercase tracking-widest">Contacte i Horaris</h3>
-        <ul class="space-y-3 text-sm">
-          <li>
-            <a href={`mailto:${correuContacte}`} class="flex items-center gap-3 hover:text-white transition duration-200 group">
-              <div class="bg-slate-800 p-2 rounded-lg group-hover:bg-slate-700 transition duration-200 shrink-0">
-                <Icon class="w-4 h-4 text-amarilloClub" name="uil:envelope" />
-              </div>
-              <span class="truncate">{correuContacte}</span>
-            </a>
-          </li>
-          <li>
-            <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="flex items-start gap-3 hover:text-white transition duration-200 group">
-              <div class="bg-slate-800 p-2 rounded-lg group-hover:bg-slate-700 transition duration-200 shrink-0 mt-0.5">
-                <Icon class="w-4 h-4 text-amarilloClub" name="uil:map-marker" />
-              </div>
-              <span class="leading-relaxed text-xs">{direccioPoliesportiu}</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      {/* COLUMNA 3: Enllaços d'Interès / Seccions */}
-      <div class="space-y-4">
-        <h3 class="text-xs font-bold text-slate-200 uppercase tracking-widest">Enllaços ràpids</h3>
-        <ul class="grid grid-cols-2 gap-2 text-sm">
-          <li><a href="/" class="hover:text-white transition duration-200">Inici</a></li>
-          <li><a href={bloqueig.esdeveniments ? undefined : "/esdeveniments"} aria-disabled={bloqueig.esdeveniments ? "true" : undefined} class:list={["hover:text-white transition duration-200", bloqueig.esdeveniments && "bloquejat"]}>Esdeveniments</a></li>
-          <li><a href="/botiga" class="hover:text-white transition duration-200">Botiga</a></li>
-          <li><a href="/inscripcio" class="hover:text-white transition duration-200">Inscripció</a></li>
-          <li><a href="/contact" class="hover:text-white transition duration-200">Contactar</a></li>
-        </ul>
-      </div>
-
+        </>
+      ))}
+      </p>
     </div>
 
-    {/* BARRA INFERIOR (Copyright, Crèdits, Dades i Cookies) */}
-    <div class="relative z-10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400">
-      
-      <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-center sm:text-left">
-        <p>Copyright © {anyActual} AEB La Palma · Associació Esportiva Basquetbol La Palma de Cervelló · Tots els drets reservats.</p>
-        <span class="hidden sm:inline text-slate-700">|</span>
-        <a 
-          href={githubUrl} 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          class="inline-flex items-center gap-1.5 text-slate-500 hover:text-white transition duration-200 group"
-        >
-          <Icon class="w-4 h-4 text-slate-600 group-hover:text-white transition duration-200" name="uil:github" />
-          <span>Fet per <span class="font-medium text-slate-400 group-hover:text-white">Xavi Momplet</span></span>
-        </a>
-      </div>
-
-      {/* Enllaços Legals */}
-      <div class="flex flex-wrap gap-x-6 gap-y-2 justify-center">
-        <a href="/legal/privacitat" class="hover:text-slate-300 transition duration-200">
-          Tractament de dades i Privacitat
-        </a>
-        <a href="/legal/cookies" class="hover:text-slate-300 transition duration-200">
-          Política de Cookies
-        </a>
-        <a href="/legal/avis-legal" class="hover:text-slate-300 transition duration-200">
-          Avís Legal
-        </a>
-      </div>
+    <div class="flex flex-wrap gap-x-5 gap-y-1 md:justify-end">
+      <a href={ruta(idioma, "/legal/privacitat")} class="hover:text-slate-300 transition duration-200">{T.privacitat}</a>
+      <a href={ruta(idioma, "/legal/cookies")} class="hover:text-slate-300 transition duration-200">{T.cookies}</a>
+      <a href={ruta(idioma, "/legal/avis-legal")} class="hover:text-slate-300 transition duration-200">{T.avisLegal}</a>
     </div>
-  </Container>
+  </div>
 </footer>
