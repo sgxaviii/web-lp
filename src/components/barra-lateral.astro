@@ -17,21 +17,21 @@ const T = {
     inici: "Inici", equips: "Equips", esdeveniments: "Esdeveniments", inscripcions: "Inscripcions",
     botiga: "Botiga", contacte: "Contacte", patrocinadors: "Patrocinadors", mesDelClub: "Més del club",
     galeria: "Galeria", galeriaClub: "Club", instalacions: "Instal·lacions", quiSom: "Qui som?", contactaNosaltres: "Contacta amb nosaltres",
-    menu: "Menú principal", seccions: "Seccions", logo: "AEB La Palma · Inici",
+    menu: "Menú principal", seccions: "Seccions", logo: "AEB La Palma · Inici", webOficial: "Web oficial", espaiatSub: "0.46em",
     mostrar: (t) => `Mostrar apartats de ${t}`, plegar: "Plegar menú", desplegar: "Desplegar menú",
   },
   es: {
     inici: "Inicio", equips: "Equipos", esdeveniments: "Eventos", inscripcions: "Inscripciones",
     botiga: "Tienda", contacte: "Contacto", patrocinadors: "Patrocinadores", mesDelClub: "Más del club",
     galeria: "Galería", galeriaClub: "Club", instalacions: "Instalaciones", quiSom: "¿Quiénes somos?", contactaNosaltres: "Contacta con nosotros",
-    menu: "Menú principal", seccions: "Secciones", logo: "AEB La Palma · Inicio",
+    menu: "Menú principal", seccions: "Secciones", logo: "AEB La Palma · Inicio", webOficial: "Web oficial", espaiatSub: "0.46em",
     mostrar: (t) => `Mostrar apartados de ${t}`, plegar: "Plegar menú", desplegar: "Desplegar menú",
   },
   en: {
     inici: "Home", equips: "Teams", esdeveniments: "Events", inscripcions: "Registration",
     botiga: "Shop", contacte: "Contact", patrocinadors: "Sponsors", mesDelClub: "More from the club",
     galeria: "Gallery", galeriaClub: "Club", instalacions: "Facilities", quiSom: "About us", contactaNosaltres: "Contact us",
-    menu: "Main menu", seccions: "Sections", logo: "AEB La Palma · Home",
+    menu: "Main menu", seccions: "Sections", logo: "AEB La Palma · Home", webOficial: "Official site", espaiatSub: "0.34em",
     mostrar: (t) => `Show ${t} sections`, plegar: "Collapse menu", desplegar: "Expand menu",
   },
 }[idioma];
@@ -117,7 +117,12 @@ const esActivaItem = (item) => esActiva(item.path) || (!!item.nomesSubmenu && !!
   {/* LOGO */}
   <a href={ruta(idioma, "/")} class="bl-logo" title={T.logo} aria-label={T.logo}>
     <img src="/logo.png" alt="" class="bl-logo-img" />
-    <span class="bl-text font-display font-extrabold uppercase text-white text-xl">AEB La Palma</span>
+    {/* Nom i «Web oficial» a sota, com un sol logotip */}
+    <span class="bl-text bl-logo-nom">
+      <span class="font-display font-extrabold uppercase text-white text-xl">AEB La Palma</span>
+      {/* L'espaiat (per idioma) fa que ocupi just l'amplada del nom */}
+      <span class="bl-logo-sub" style={`--espaiat: ${T.espaiatSub}`}>{T.webOficial}</span>
+    </span>
   </a>
 
   {/* PESTANYES */}
@@ -477,6 +482,21 @@ const esActivaItem = (item) => esActiva(item.path) || (!!item.nomesSubmenu && !!
     transition: opacity 200ms;
   }
   .bl-logo:hover { opacity: 0.85; }
+  .bl-logo-nom {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .bl-logo-sub {
+    margin-top: 0.3rem;
+    font-size: 0.625rem;
+    font-weight: 800;
+    letter-spacing: var(--espaiat);
+    margin-right: calc(-1 * var(--espaiat)); /* l'espaiat de l'última lletra no compta: així queda alineat a la dreta amb el nom */
+    text-transform: uppercase;
+    color: var(--color-amarilloClub);
+  }
   .bl-logo-img {
     width: 2.5rem;
     height: 2.5rem;
