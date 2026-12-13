@@ -1,8 +1,7 @@
 ---
 // src/components/features.astro
 // Caixa «Per què el nostre club és el teu lloc?» de l'inici:
-// - dos botons grans: «Coneix els nostres equips» (fusiona ADN de pedrera, Competició per a tothom
-//   i l'antic botó «Equips del club») i «Vols jugar amb nosaltres?» (inscripcions);
+// - dos botons grans: «Coneix els nostres equips» i «Vols jugar amb nosaltres?» (inscripcions);
 // - a sota, quatre botons més petits en fila;
 // - al final, les xifres del club.
 // Tots són botons sencers amb el comportament dels botons del club: blau (o degradat groc) en passar
@@ -20,7 +19,6 @@ const T = {
     equips: {
       titol: "Coneix els nostres equips",
       text: "Des de l'Escola de Bàsquet fins a les categories absolutes, per a totes les edats i nivells: creiem en el talent de casa i tenim un equip per a tu.",
-      punts: ["ADN de pedrera", "Competició per a tothom"],
       cta: "Veure els equips",
     },
     inscripcio: {
@@ -41,7 +39,6 @@ const T = {
     equips: {
       titol: "Conoce nuestros equipos",
       text: "Desde la Escuela de Baloncesto hasta las categorías absolutas, para todas las edades y niveles: creemos en el talento de casa y tenemos un equipo para ti.",
-      punts: ["ADN de cantera", "Competición para todos"],
       cta: "Ver los equipos",
     },
     inscripcio: {
@@ -62,7 +59,6 @@ const T = {
     equips: {
       titol: "Meet our teams",
       text: "From the Basketball School to senior level, for every age and ability: we believe in homegrown talent and we have a team for you.",
-      punts: ["Homegrown DNA", "Competition for everyone"],
       cta: "See the teams",
     },
     inscripcio: {
@@ -114,11 +110,6 @@ const petits = [
         <span class="gran-icona" aria-hidden="true"><Icon name="uil:basketball" class="w-7 h-7" /></span>
         <span class="gran-titol">{T.equips.titol}</span>
         <span class="gran-text">{T.equips.text}</span>
-        <span class="gran-punts">
-          {T.equips.punts.map((punt) => (
-            <span class="gran-punt"><Icon name="uil:check" class="w-4 h-4" aria-hidden="true" />{punt}</span>
-          ))}
-        </span>
         <span class="gran-cta">{T.equips.cta}<Icon name="uil:arrow-right" class="w-5 h-5" aria-hidden="true" /></span>
       </a>
 
@@ -194,24 +185,6 @@ const petits = [
     line-height: 1.6;
     transition: color 200ms ease;
   }
-  .gran-punts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .gran-punt {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding: 0.375rem 0.625rem;
-    border: 1px solid var(--color-slate-700);
-    font-size: 0.75rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--color-slate-200);
-    transition: color 200ms ease, border-color 200ms ease;
-  }
   .gran-cta {
     margin-top: auto;
     padding-top: 0.5rem;
@@ -238,8 +211,8 @@ const petits = [
     background: var(--color-azulElectrico);
     border-color: var(--color-azulElectrico);
   }
-  .gran-blau:hover :is(.gran-text, .gran-punt, .gran-cta),
-  .gran-blau:focus-visible :is(.gran-text, .gran-punt, .gran-cta) {
+  .gran-blau:hover :is(.gran-text, .gran-cta),
+  .gran-blau:focus-visible :is(.gran-text, .gran-cta) {
     color: #fff;
     border-color: color-mix(in srgb, #fff 40%, transparent);
   }
@@ -253,7 +226,7 @@ const petits = [
     background: var(--degradat-club);
     border-color: transparent;
   }
-  .gran-blau:active :is(.gran-titol, .gran-text, .gran-punt, .gran-cta) {
+  .gran-blau:active :is(.gran-titol, .gran-text, .gran-cta) {
     color: var(--color-azulOscuro);
     border-color: var(--color-azulOscuro);
   }
