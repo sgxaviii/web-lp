@@ -30,22 +30,49 @@ const T = {
   },
 }[idiomaDe(Astro)];
 
-// Opcions: `totes` mostra totes les fotos (a l'inici només les 5 primeres);
-// `senseCapcalera` amaga la capçalera pròpia (la pàgina Galeria ja en porta)
+// Opcions: `totes` mostra totes les fotos per ordre (si no, 5 fotos a l'atzar que canvien cada dia);
+// `senseCapcalera` amaga la capçalera pròpia
 const { totes = false, senseCapcalera = false } = Astro.props;
+const FOTOS_DEL_DIA = 5;
 
 // 🌟 Demanem les imatges de la galeria a Sanity
 let fotos = [];
 try {
   fotos = await sanityClient.fetch(
-    `*[_type == "fotoGaleria"] | order(ordre asc, _createdAt desc) ${totes ? "" : "[0..4]"} {
+    `*[_type == "fotoGaleria"] | order(ordre asc, _createdAt desc) {
       titol,
-      "url": imatge.asset->url
+      "url": imatge.asset->url,
+      "proporcio": imatge.asset->metadata.dimensions.aspectRatio
     }`
   );
 } catch (error) {
   console.error("Error carregant les fotos de Sanity:", error);
 }
+
+// 🎲 Fotos del dia: cada dia (hora de Barcelona) surten 5 fotos diferents a l'atzar. La tria depèn només de la
+// data, així que tothom veu les mateixes durant tot el dia i canvien a mitjanit. Com que el carrusel retalla
+// les fotos a 4:3, es trien de les horitzontals; si n'hi hagués menys de 5, s'acaben d'omplir amb la resta.
+function fotosDelDia(llista, quantes) {
+  const avui = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  let llavor = 0;
+  for (const caracter of avui) llavor = (Math.imul(llavor, 31) + caracter.charCodeAt(0)) | 0;
+  // Generador pseudoaleatori petit (mulberry32): mateixa llavor → mateixa seqüència
+  const atzar = () => {
+    llavor = (llavor + 0x6d2b79f5) | 0;
+    let t = Math.imul(llavor ^ (llavor >>> 15), 1 | llavor);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const barreja = (v) => {
+    const c = [...v];
+    for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(atzar() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
+    return c;
+  };
+  const horitzontals = llista.filter((f) => (f.proporcio || 0) >= 1.2);
+  const altres = llista.filter((f) => (f.proporcio || 0) < 1.2);
+  return [...barreja(horitzontals), ...barreja(altres)].slice(0, quantes);
+}
+if (!totes && fotos.length > 0) fotos = fotosDelDia(fotos, FOTOS_DEL_DIA);
 
 // 🌟 FOTOS PER DEFECTE (si la base de dades està buida)
 const fotosFallback = [
