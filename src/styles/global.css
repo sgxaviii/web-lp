@@ -175,3 +175,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .boto { transition: none; }
 }
+
+/* 📱 Mòbil: tota la web una mica més petita (lletra, espais i caixes es reescalen junts,
+   perquè tot va en rem). Les mides de pantalla dels @media no canvien (sempre es calculen
+   sobre 16 px), així que l'escriptori queda exactament igual. */
+@media (max-width: 639.98px) {
+  html { font-size: 87.5%; }
+  /* iOS amplia la pàgina en tocar un camp de text amb lletra de menys de 16 px */
+  input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select { font-size: 16px; }
+}

@@ -155,7 +155,7 @@ function esEquipMenors(equipo) {
                   {T.pas} 1
                 </span>
                 <h3 class="text-white font-bold text-base mb-2">{T.p1titol}</h3>
-                <p class="text-gray-400 text-sm max-sm:text-xs leading-relaxed mb-4">
+                <p class="text-gray-400 text-sm leading-relaxed mb-4">
                   {T.p1text}
                 </p>
               </div>
@@ -177,7 +177,7 @@ function esEquipMenors(equipo) {
                   {T.pas} 2
                 </span>
                 <h3 class="text-white font-bold text-base mb-2 group-hover:text-azulClaro transition-colors duration-200">{T.p2titol}</h3>
-                <p class="text-gray-400 text-sm max-sm:text-xs leading-relaxed">
+                <p class="text-gray-400 text-sm leading-relaxed">
                   {T.p2text}
                 </p>
               </div>
@@ -193,7 +193,7 @@ function esEquipMenors(equipo) {
                   {T.pas} 3
                 </span>
                 <h3 class="text-white font-bold text-base mb-2">{T.p3titol}</h3>
-                <p class="text-gray-400 text-sm max-sm:text-xs leading-relaxed">
+                <p class="text-gray-400 text-sm leading-relaxed">
                   {T.p3text}
                 </p>
               </div>
@@ -206,32 +206,32 @@ function esEquipMenors(equipo) {
           <div class="mt-8 pt-6 max-sm:mt-5 max-sm:pt-4 border-t border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-4 max-sm:gap-3">
             
             {/* Opcio Correu */}
-            <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 flex items-center justify-between gap-3">
-              <div>
-                <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400">{T.opcioA}</p>
-                <p class="text-white font-mono font-bold text-sm md:text-base mt-0.5">{EMAIL_CLUB}</p>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 max-sm:p-3 flex items-center justify-between gap-3 max-sm:gap-2">
+              <div class="min-w-0">
+                <p class="text-[11px] max-sm:text-[9px] font-bold uppercase tracking-wider text-gray-400">{T.opcioA}</p>
+                <p class="text-white font-mono font-bold text-sm max-sm:text-xs md:text-base mt-0.5 break-all">{EMAIL_CLUB}</p>
               </div>
               <a
                 href={`mailto:${EMAIL_CLUB}?subject=${encodeURIComponent(T.assumpte)}`}
-                class="boto boto-fosc bg-slate-800 hover:bg-slate-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition duration-200 shrink-0 border border-slate-700"
+                class="boto boto-fosc bg-slate-800 hover:bg-slate-700 text-white font-bold px-3.5 py-2 max-sm:px-2.5 rounded-xl text-xs transition duration-200 shrink-0 whitespace-nowrap border border-slate-700"
               >
-                <Icon name="uil:envelope" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5" />{T.enviarMail}
+                <Icon name="uil:envelope" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5 max-sm:mr-1" />{T.enviarMail}
               </a>
             </div>
 
             {/* Opcio WhatsApp */}
-            <div class="bg-slate-950 border border-emerald-500/30 rounded-xl p-4 flex items-center justify-between gap-3">
-              <div>
-                <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">{T.opcioB(WHATSAPP_NOM)}</p>
-                <p class="text-white font-mono font-bold text-sm md:text-base mt-0.5">+34 {WHATSAPP_NUM}</p>
+            <div class="bg-slate-950 border border-emerald-500/30 rounded-xl p-4 max-sm:p-3 flex items-center justify-between gap-3 max-sm:gap-2">
+              <div class="min-w-0">
+                <p class="text-[11px] max-sm:text-[9px] font-bold uppercase tracking-wider text-emerald-400">{T.opcioB(WHATSAPP_NOM)}</p>
+                <p class="text-white font-mono font-bold text-sm max-sm:text-xs md:text-base mt-0.5 whitespace-nowrap">+34 {WHATSAPP_NUM}</p>
               </div>
               <a
                 href={WHATSAPP_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="boto boto-whatsapp bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition duration-200 shrink-0"
+                class="boto boto-whatsapp bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-2 max-sm:px-2.5 rounded-xl text-xs transition duration-200 shrink-0 whitespace-nowrap"
               >
-                <Icon name="uil:whatsapp" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5" />WhatsApp
+                <Icon name="uil:whatsapp" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5 max-sm:mr-1" />WhatsApp
               </a>
             </div>
 
