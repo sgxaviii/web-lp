@@ -1,0 +1,13 @@
+---
+// Ruta comodí perquè Vercel enviï /es/... i /en/... a la funció sense forçar-hi l'estat 404:
+// sense cap pàgina que hi coincideixi, la seva taula de rutes les acaba a "status": 404.
+// El middleware (src/middleware.ts) ja reescriu aquestes adreces a la pàgina sense prefix abans
+// d'arribar aquí. Aquesta pàgina només respon les adreces que no existeixen: hi mostra la pàgina
+// 404 amb l'estat 404.
+import Pagina404 from "../404.astro";
+
+export const prerender = false;
+Astro.response.status = 404;
+---
+
+<Pagina404 />

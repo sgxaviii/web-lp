@@ -79,7 +79,10 @@ const makeTitle = title ? title + " | AEB La Palma" : T.titol;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
+    {/* Icona de la pestanya: escut del club (SVG), amb PNG per als navegadors sense SVG i per a l'iPhone */}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
 
     <SEO
