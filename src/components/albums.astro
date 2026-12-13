@@ -67,7 +67,8 @@ const fallbackImage = "https://images.unsplash.com/photo-1546519638-68e109498ffc
   </div>
 
   {albums.length > 0 ? (
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+    <div class="flex flex-wrap justify-center gap-6 lg:gap-8">
+      {/* Fila flexible i centrada: les files completes queden com una graella i l'última, si no s'omple, queda al mig */}
       {albums.map((album) => {
         const styles = colorMap[album.color_tema] || colorMap.blau;
         return (
@@ -75,7 +76,7 @@ const fallbackImage = "https://images.unsplash.com/photo-1546519638-68e109498ffc
             href={album.enllac_amazon}
             target="_blank"
             rel="noopener noreferrer"
-            class={`group relative flex flex-col justify-between bg-slate-950/80 backdrop-blur-md border border-slate-800/80 overflow-hidden transition-all duration-500 min-h-[420px] ${styles.border}`}
+            class={`group relative flex flex-col justify-between w-full md:w-[calc(50%-0.75rem)] lg:w-[calc((100%-4rem)/3)] bg-slate-950/80 backdrop-blur-md border border-slate-800/80 overflow-hidden transition-all duration-500 min-h-[420px] ${styles.border}`}
           >
             <div class={`absolute inset-0 bg-gradient-to-br ${styles.gradient} via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
 
