@@ -30,6 +30,20 @@ try {
   console.error("Error carregant els àlbums de Sanity:", error);
 }
 
+// Ordre: per temporada (la més recent primer) i, dins de cada temporada, dels sèniors a l'escola
+const ORDRE_EQUIPS = ["sènior", "sots", "mini", "pre-mini", "premini", "escobol", "escola"];
+const temporada = (a) => (a.data_esdeveniment || "").match(/(\d{2})\/(\d{2})/)?.[1] ?? "";
+const rang = (a) => {
+  const nom = `${a.categoria || ""} ${a.titol || ""}`.toLowerCase();
+  // «pre-mini» conté «mini»: es mira primer si és pre-mini
+  if (/pre-?mini/.test(nom)) return ORDRE_EQUIPS.indexOf("pre-mini");
+  const i = ORDRE_EQUIPS.findIndex((paraula) => nom.includes(paraula));
+  return i === -1 ? ORDRE_EQUIPS.length : i;
+};
+albums.sort((a, b) =>
+  temporada(b).localeCompare(temporada(a)) || rang(a) - rang(b) || (a.titol || "").localeCompare(b.titol || "", "ca")
+);
+
 // Colors de cada àlbum segons el camp color_tema de Sanity
 const colorMap = {
   blau: { border: "hover:border-azulElectrico/40", gradient: "from-azulElectrico/20", text: "text-azulClaro", bgHover: "group-hover:bg-azulElectrico", borderHover: "group-hover:border-azulElectrico", badge: "bg-azulElectrico/10 text-azulClaro border-azulElectrico/20" },
