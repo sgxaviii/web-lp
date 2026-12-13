@@ -32,7 +32,11 @@ try {
 
 // Ordre: per temporada (la més recent primer) i, dins de cada temporada, dels sèniors a l'escola
 const ORDRE_EQUIPS = ["sènior", "sots", "mini", "pre-mini", "premini", "escobol", "escola"];
-const temporada = (a) => (a.data_esdeveniment || "").match(/(\d{2})\/(\d{2})/)?.[1] ?? "";
+// «Temporada 25/26» → "25"; un any sol («2025», «Agost 2025») va amb la temporada que comença aquell any
+const temporada = (a) => {
+  const text = a.data_esdeveniment || a.titol || "";
+  return text.match(/(\d{2})\/\d{2}/)?.[1] ?? text.match(/20(\d{2})/)?.[1] ?? "";
+};
 const rang = (a) => {
   const nom = `${a.categoria || ""} ${a.titol || ""}`.toLowerCase();
   // «pre-mini» conté «mini»: es mira primer si és pre-mini
