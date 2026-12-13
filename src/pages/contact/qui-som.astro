@@ -1,17 +1,14 @@
 ---
 // src/pages/contact/qui-som.astro
-// «Qui som?»: subpestanya de Contacte. Text de valors del club i les persones de la junta i del cos
-// tècnic (documents «membre» de Sanity: nom, càrrec, rol i foto; el càrrec només existeix en català).
+// «Qui som?»: subpestanya de Contacte. Text de valors del club i els entrenadors de cada equip, sense foto.
+// Els entrenadors surten del camp «Entrenador/a» de cada equip a Sanity (el mateix que a la fitxa de l'equip).
 import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/container.astro";
 import { Icon } from "astro-icon/components";
 import { sanityClient } from "sanity:client";
-import imageUrlBuilder from "@sanity/image-url";
 import { idiomaDe, ruta } from "@/i18n";
 
 const idioma = idiomaDe(Astro);
-const builder = imageUrlBuilder(sanityClient);
-const urlFor = (font) => builder.image(font);
 
 const T = {
   ca: {
@@ -20,9 +17,8 @@ const T = {
     p1: "Benvinguts al nostre club, un espai on el bàsquet és molt més que un joc: és la nostra eina per formar persones. Des de la nostra fundació, ens dediquem a cultivar el talent esportiu sense oblidar que el nostre principal objectiu és transmetre els valors fonamentals de l'esport. Creiem fermament que cada entrenament i cada partit són oportunitats úniques per aprendre el significat del treball en equip, el respecte mutu, la superació personal i el compromís.",
     p2: "Aquí, cada jugador i jugadora, des de les categories d'iniciació fins als equips sènior, troba un entorn segur i motivador on créixer de manera integral. No mesurem el nostre èxit només en títols o marcadors, sinó en la unió de la nostra afició, l'esforç compartit a la pista i l'amistat que neix fora d'ella.",
     destacat: "Som una gran família unida per la mateixa passió, on l'esportivitat, la disciplina positiva i la inclusió són els nostres millors sistemes de joc. Truquem a la teva porta per convidar-te a créixer, competir i gaudir amb nosaltres. Som club, som valors, som bàsquet!",
-    direccio: ["La ", "Direcció", " i Junta"], direccioText: "Les persones encarregades de la gestió institucional, la planificació estratègica i de vetllar perquè els valors de l'AEB La Palma es mantinguin ferms dia a dia.",
     entrenadors: ["Els nostres ", "Entrenadors"], entrenadorsText: "El cor esportiu del club. Formadors i formadores que treballen directament a pista amb els nens, nenes i joves, transmetent tècnica, passió i disciplina positiva.",
-    buit: "Aviat hi trobaràs les persones d'aquest equip.",
+    buit: "Aviat hi trobaràs els entrenadors del club.", veureEquip: "Veure l'equip",
     cta: ["Vols conèixer-nos millor?", "Escriu-nos o vine al poliesportiu: estarem encantats d'atendre't.", "Contacta amb nosaltres"],
   },
   es: {
@@ -31,9 +27,8 @@ const T = {
     p1: "Bienvenidos a nuestro club, un espacio donde el baloncesto es mucho más que un juego: es nuestra herramienta para formar personas. Desde nuestra fundación nos dedicamos a cultivar el talento deportivo sin olvidar que nuestro principal objetivo es transmitir los valores fundamentales del deporte. Creemos firmemente que cada entrenamiento y cada partido son oportunidades únicas para aprender el significado del trabajo en equipo, el respeto mutuo, la superación personal y el compromiso.",
     p2: "Aquí, cada jugador y jugadora, desde las categorías de iniciación hasta los equipos sénior, encuentra un entorno seguro y motivador en el que crecer de forma integral. No medimos nuestro éxito solo en títulos o marcadores, sino en la unión de nuestra afición, el esfuerzo compartido en la pista y la amistad que nace fuera de ella.",
     destacat: "Somos una gran familia unida por la misma pasión, donde la deportividad, la disciplina positiva y la inclusión son nuestros mejores sistemas de juego. Llamamos a tu puerta para invitarte a crecer, competir y disfrutar con nosotros. ¡Somos club, somos valores, somos baloncesto!",
-    direccio: ["La ", "Dirección", " y Junta"], direccioText: "Las personas encargadas de la gestión institucional, la planificación estratégica y de velar por que los valores del AEB La Palma se mantengan firmes día a día.",
     entrenadors: ["Nuestros ", "Entrenadores"], entrenadorsText: "El corazón deportivo del club. Formadores y formadoras que trabajan directamente en la pista con los niños, niñas y jóvenes, transmitiendo técnica, pasión y disciplina positiva.",
-    buit: "Pronto encontrarás aquí a las personas de este equipo.",
+    buit: "Pronto encontrarás aquí a los entrenadores del club.", veureEquip: "Ver el equipo",
     cta: ["¿Quieres conocernos mejor?", "Escríbenos o ven al polideportivo: estaremos encantados de atenderte.", "Contacta con nosotros"],
   },
   en: {
@@ -42,25 +37,21 @@ const T = {
     p1: "Welcome to our club, a place where basketball is much more than a game: it is how we help people grow. Since our founding, we have nurtured sporting talent without forgetting that our main goal is to pass on the core values of sport. We firmly believe that every practice and every game is a unique chance to learn the meaning of teamwork, mutual respect, self-improvement and commitment.",
     p2: "Here, every player, from beginner categories to senior teams, finds a safe and motivating environment in which to grow as a whole person. We don't measure our success only in titles or scores, but in the unity of our fans, the effort shared on court and the friendships that grow off it.",
     destacat: "We are one big family united by the same passion, where sportsmanship, positive discipline and inclusion are our best plays. We're knocking on your door to invite you to grow, compete and have fun with us. One club, shared values, pure basketball!",
-    direccio: ["The ", "Board", " and Management"], direccioText: "The people in charge of running the club, planning its strategy and making sure AEB La Palma's values stay strong every day.",
     entrenadors: ["Our ", "Coaches"], entrenadorsText: "The sporting heart of the club. Coaches who work directly on court with children and young people, passing on technique, passion and positive discipline.",
-    buit: "You'll soon find the people in this team here.",
+    buit: "You'll soon find the club's coaches here.", veureEquip: "See the team",
     cta: ["Want to get to know us better?", "Write to us or come to the sports hall: we'll be happy to help.", "Contact us"],
   },
 }[idioma];
 
-// Membres del club (Sanity), separats per rol
-let membres = [];
+// Entrenadors: un per equip que en tingui, en el mateix ordre que la llista d'equips
+let equips = [];
 try {
-  membres = await sanityClient.fetch(`*[_type == "membre"] | order(name asc){ _id, name, title, role, avatar }`);
+  equips = await sanityClient.fetch(
+    `*[_type == "equip" && defined(entrenador) && entrenador != ""] | order(posicio asc){ nom, categoria, entrenador, "slug": slug.current }`
+  );
 } catch (error) {
-  console.error("Error carregant els membres de Sanity:", error);
+  console.error("Error carregant els entrenadors de Sanity:", error);
 }
-const grups = [
-  { id: "direccio", titol: T.direccio, text: T.direccioText, membres: membres.filter((m) => m.role === "direccio") },
-  { id: "entrenadors", titol: T.entrenadors, text: T.entrenadorsText, membres: membres.filter((m) => m.role === "entrenador") },
-];
-const inicials = (nom = "") => nom.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]).join("").toUpperCase();
 ---
 
 <Layout title={T.pagina}>
@@ -85,44 +76,34 @@ const inicials = (nom = "") => nom.split(/\s+/).filter(Boolean).slice(0, 2).map(
         </p>
       </section>
 
-      {/* Junta i entrenadors (Sanity) */}
-      {grups.map((grup) => (
-        <section id={grup.id} class="mt-24 scroll-mt-24">
-          <div class="text-center max-w-2xl mx-auto mb-12">
-            <h2 class="font-black text-3xl text-slate-50 uppercase tracking-tight">
-              {grup.titol[0]}<span class="text-azulClaro">{grup.titol[1]}</span>{grup.titol[2]}
-            </h2>
-            <p class="text-slate-400 mt-3 text-sm md:text-base">{grup.text}</p>
-          </div>
+      {/* Entrenadors de cada equip (camp «Entrenador/a» dels equips de Sanity), sense foto */}
+      <section id="entrenadors" class="mt-24 scroll-mt-24">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="font-black text-3xl text-slate-50 uppercase tracking-tight">
+            {T.entrenadors[0]}<span class="text-azulClaro">{T.entrenadors[1]}</span>
+          </h2>
+          <p class="text-slate-400 mt-3 text-sm md:text-base">{T.entrenadorsText}</p>
+        </div>
 
-          {grup.membres.length > 0 ? (
-            <div class="flex flex-wrap justify-center gap-10 mx-auto max-w-4xl">
-              {grup.membres.map((membre) => (
-                <div class="flex flex-col items-center w-full max-w-[240px]">
-                  <div class="w-full aspect-square overflow-hidden border-2 border-slate-800/80 bg-slate-900/80 flex items-center justify-center">
-                    {membre.avatar ? (
-                      <img
-                        src={urlFor(membre.avatar).width(480).height(480).fit("crop").url()}
-                        alt={membre.name}
-                        class="w-full h-full object-cover object-center"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <span class="font-display font-black text-6xl text-azulClaro" aria-hidden="true">{inicials(membre.name)}</span>
-                    )}
-                  </div>
-                  <div class="mt-4 text-center">
-                    <h3 class="text-lg font-black text-slate-50 uppercase tracking-tight">{membre.name}</h3>
-                    {membre.title && <p class="text-[11px] font-black uppercase tracking-widest mt-1 text-amarilloClub">{membre.title}</p>}
-                  </div>
+        {equips.length > 0 ? (
+          <div class="flex flex-wrap justify-center gap-4 mx-auto max-w-5xl">
+            {equips.map((equip) => (
+              <a href={ruta(idioma, `/equips/${equip.slug}`)} class="entrenador group flex flex-col justify-between gap-5 w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc((100%-2rem)/3)] p-6 bg-slate-900/80 backdrop-blur-sm">
+                <div>
+                  <p class="text-[11px] font-black uppercase tracking-widest text-amarilloClub">{equip.nom.trim()}</p>
+                  <h3 class="mt-2 text-xl font-black text-slate-50 uppercase tracking-tight leading-snug">{equip.entrenador}</h3>
                 </div>
-              ))}
-            </div>
-          ) : (
-            <p class="text-center text-slate-400 text-sm">{T.buit}</p>
-          )}
-        </section>
-      ))}
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400 group-hover:text-white transition-colors duration-200">
+                  {T.veureEquip}
+                  <Icon name="uil:arrow-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p class="text-center text-slate-400 text-sm">{T.buit}</p>
+        )}
+      </section>
 
       {/* Crida a contactar (Contacte → Contacta amb nosaltres) */}
       <section class="mt-24 mb-16 max-w-3xl mx-auto text-center bg-slate-900/80 backdrop-blur-sm border border-slate-800/80 p-8 md:p-12">
@@ -137,3 +118,17 @@ const inicials = (nom = "") => nom.split(/\s+/).filter(Boolean).slice(0, 2).map(
     </div>
   </Container>
 </Layout>
+
+<style>
+  /* Targetes d'entrenador: contorn suau que es torna groc en passar el ratolí (com els àlbums) */
+  .entrenador {
+    border: 1px solid var(--color-slate-800);
+    transition: border-color 250ms ease, box-shadow 250ms ease;
+  }
+  .entrenador:hover,
+  .entrenador:focus-visible {
+    border-color: var(--color-amarilloClub);
+    box-shadow: 0 16px 36px -22px color-mix(in srgb, var(--color-amarilloClub) 55%, transparent);
+  }
+  .entrenador:focus-visible { outline: 2px solid var(--color-amarilloClub); outline-offset: 3px; }
+</style>
