@@ -49,27 +49,28 @@ const T = {
     titol: "AEB La Palma - Club de Bàsquet a La Palma de Cervelló",
     descripcio: "Web oficial de l'AEB La Palma. Club de bàsquet i formació en valors a La Palma de Cervelló. Equips, entrenaments, escola i competicions.",
     titolOg: "AEB La Palma - Som club, som valors, som bàsquet",
-    altOg: "AEB La Palma - Club de Bàsquet de La Palma de Cervelló",
+    altOg: "AEB La Palma - Club de Bàsquet de La Palma de Cervelló", locale: "ca_ES",
     imatges: missatgeImatges,
   },
   es: {
     titol: "AEB La Palma - Club de Baloncesto en La Palma de Cervelló",
     descripcio: "Web oficial del AEB La Palma. Club de baloncesto y formación en valores en La Palma de Cervelló. Equipos, entrenamientos, escuela y competiciones.",
     titolOg: "AEB La Palma - Somos club, somos valores, somos baloncesto",
-    altOg: "AEB La Palma - Club de Baloncesto de La Palma de Cervelló",
+    altOg: "AEB La Palma - Club de Baloncesto de La Palma de Cervelló", locale: "es_ES",
     imatges: "Imágenes no disponibles actualmente",
   },
   en: {
     titol: "AEB La Palma - Basketball Club in La Palma de Cervelló",
     descripcio: "Official website of AEB La Palma. Basketball club and values-based training in La Palma de Cervelló. Teams, practices, school and competitions.",
     titolOg: "AEB La Palma - One club, shared values, pure basketball",
-    altOg: "AEB La Palma - Basketball Club of La Palma de Cervelló",
+    altOg: "AEB La Palma - Basketball Club of La Palma de Cervelló", locale: "en_GB",
     imatges: "Images currently unavailable",
   },
 }[idioma];
 
 const canonicalURL = urlDe(idioma);
-const resolvedImageWithDomain = new URL("/opengraph.jpg", Astro.site || "http://localhost:4321").toString();
+// Imatge que surt en compartir l'enllaç (WhatsApp, Instagram, Facebook…): escut, nom i «Web oficial» (1200×630)
+const resolvedImageWithDomain = new URL("/opengraph.jpg", Astro.site).toString();
 
 const makeTitle = title ? title + " | AEB La Palma" : T.titol;
 ---
@@ -83,13 +84,15 @@ const makeTitle = title ? title + " | AEB La Palma" : T.titol;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="generator" content={Astro.generator} />
+    {/* Nom i icones en afegir la web a la pantalla d'inici (Android), i color de la barra del navegador al mòbil */}
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#08123E" />
 
     <SEO
       title={makeTitle}
       description={T.descripcio}
       canonical={canonicalURL}
-      twitter={{ card: "summary_large_image" }}
+      twitter={{ card: "summary_large_image", title: T.titolOg, description: T.descripcio, image: resolvedImageWithDomain, imageAlt: T.altOg }}
       openGraph={{
         basic: {
           url: canonicalURL,
@@ -97,8 +100,16 @@ const makeTitle = title ? title + " | AEB La Palma" : T.titol;
           title: T.titolOg,
           image: resolvedImageWithDomain,
         },
+        optional: {
+          description: T.descripcio,
+          siteName: "AEB La Palma",
+          locale: T.locale,
+        },
         image: {
           alt: T.altOg,
+          type: "image/jpeg",
+          width: 1200,
+          height: 630,
         },
       }}
     />

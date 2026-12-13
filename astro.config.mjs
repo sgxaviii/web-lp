@@ -8,7 +8,8 @@ import vercel from "@astrojs/vercel"; // 🌟 Ara ho importem així
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://astroship.web3templates.com",
+  // Adreça pública de la web: d'aquí surten l'adreça canònica, les versions per idioma i la imatge per compartir
+  site: "https://www.aeblapalma.cat",
   
   // Activem el mode SSR
   output: "server",
