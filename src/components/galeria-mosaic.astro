@@ -24,14 +24,18 @@ try {
   console.error("Error carregant les fotos de Sanity:", error);
 }
 
-// Fotos per defecte si la base de dades està buida
-const fotosFallback = [
+// Mentre la galeria de Sanity estigui buida, el mosaic s'omple amb 24 fotos de mostra perquè es vegi com
+// funciona (amb bloqueig.imatges actiu surten com a «Imatges no disponibles»). En pujar fotos reals a
+// Sanity, desapareixen soles.
+const MOSTRES = 24;
+const fotosMostra = [
   "https://images.unsplash.com/photo-1544698310-74ea9d1c8258?auto=format&fit=crop&q=80",
   "https://images.unsplash.com/photo-1519766304817-4f37bda74a27?auto=format&fit=crop&q=80",
   "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&q=80",
   "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80",
   "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&q=80",
-].map((url) => ({ titol: "", url }));
+];
+const fotosFallback = Array.from({ length: MOSTRES }, (_, i) => ({ titol: "", url: fotosMostra[i % fotosMostra.length] }));
 
 const galeria = (fotos.length > 0 ? fotos : fotosFallback).filter((f) => f.url);
 
