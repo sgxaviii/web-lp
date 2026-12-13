@@ -1,416 +1,61 @@
 ---
 // src/pages/botiga.astro
+// Botiga del club: de moment només hi ha el formulari de comanda (Google Forms) encastat.
+// El carrusel i el catàleg de productes es van treure fins que hi hagi fotos i preus reals.
 import Layout from "@/layouts/Layout.astro";
-import { Icon } from "astro-icon/components";
 import Container from "@/components/container.astro";
 import Sectionhead from "@/components/sectionhead.astro";
 import { idiomaDe } from "@/i18n";
 
-const idioma = idiomaDe(Astro);
-// Textos de la botiga. Els productes van en el mateix ordre que l'array `productes`: [nom, categoria, descripció]
 const T = {
   ca: {
-    locale: "ca-ES", pagina: "Botiga del club", titol: "Botiga del club", desc: "Equipa't amb els colors del club: des de la roba de joc fins a la col·lecció streetwear.",
-    coleccio: "Col·lecció Oficial", anterior: "Anterior", seguent: "Següent", cataleg: "Catàleg de Productes", catalegText: "Selecciona una peça de roba per encarregar-la a través del formulari.",
-    ambModel: "Foto amb Model", vistaProducte: "Vista del producte", model: "Model", producte: "Producte", encarregar: "Encarregar peça",
-    comanda: "Comanda Online", formulari: "Formulari d'Encarrec", formulariText: "Emplena el següent formulari amb les dades de contacte, la peça i la talla que necessites.", carregant: "S'està carregant…",
-    carrusel: [["Equipació Oficial de Joc", "Dissenyada per al màxim rendiment a la pista"], ["Col·lecció Streetwear Club", "Porta els nostres colors al carrer amb estil"], ["Roba d'Entrenament", "Comoditat per al teu dia a dia"]],
-    productes: [
-      ["Samarreta Oficial de Joc", "Equipació", "Samarreta oficial de competició de teixit tècnic transpirable. Inclou personalització de nom i dorsal."],
-      ["Dessuadora Club", "Roba de Carrer", "Dessuadora amb caputxa i fons de cotó perxat d'alta qualitat. Amb el logo del club bordat al pit."],
-      ["Pantalons de Joc", "Equipació", "Pantalons curts d'alta mobilitat amb cintura elàstica i cordó d'ajust. Escut del club aplicat."],
-      ["Samarreta Cotó", "Roba de Carrer", "Samarreta 100% cotó orgànic per animar a la lliga o per al dia a dia. Tallatge unisex."],
-      ["Pantalons de Xandall", "Roba de Carrer", "Pantalons de xandall còmodes i versàtils, amb cintura elàstica, cordó d'ajust i punys als turmells. Ideals per a l'estil streetwear del club."],
-      ["Samarreta Tècnica", "Roba de Carrer", "Samarreta esportiva de teixit tècnic transpirable i lleuger, amb assecat ràpid. La comoditat de la samarreta de cotó amb el rendiment del material esportiu."],
-    ],
+    pagina: "Botiga del club", titol: "Botiga del club", desc: "Equipa't amb els colors del club: fes la teva comanda amb el formulari.",
+    comanda: "Comanda Online", formulari: "Formulari d'Encàrrec", formulariText: "Emplena el següent formulari amb les dades de contacte, la peça i la talla que necessites.", carregant: "S'està carregant…",
   },
   es: {
-    locale: "es-ES", pagina: "Tienda del club", titol: "Tienda del club", desc: "Equípate con los colores del club: desde la ropa de juego hasta la colección streetwear.",
-    coleccio: "Colección Oficial", anterior: "Anterior", seguent: "Siguiente", cataleg: "Catálogo de Productos", catalegText: "Selecciona una prenda para encargarla a través del formulario.",
-    ambModel: "Foto con modelo", vistaProducte: "Vista del producto", model: "Modelo", producte: "Producto", encarregar: "Encargar prenda",
+    pagina: "Tienda del club", titol: "Tienda del club", desc: "Equípate con los colores del club: haz tu pedido con el formulario.",
     comanda: "Pedido Online", formulari: "Formulario de Pedido", formulariText: "Rellena el siguiente formulario con tus datos de contacto, la prenda y la talla que necesitas.", carregant: "Cargando…",
-    carrusel: [["Equipación Oficial de Juego", "Diseñada para el máximo rendimiento en la pista"], ["Colección Streetwear Club", "Lleva nuestros colores a la calle con estilo"], ["Ropa de Entrenamiento", "Comodidad para tu día a día"]],
-    productes: [
-      ["Camiseta Oficial de Juego", "Equipación", "Camiseta oficial de competición de tejido técnico transpirable. Incluye personalización de nombre y dorsal."],
-      ["Sudadera Club", "Ropa de Calle", "Sudadera con capucha e interior de algodón perchado de alta calidad. Con el logo del club bordado en el pecho."],
-      ["Pantalón de Juego", "Equipación", "Pantalón corto de alta movilidad con cintura elástica y cordón de ajuste. Escudo del club aplicado."],
-      ["Camiseta de Algodón", "Ropa de Calle", "Camiseta 100% algodón orgánico para animar en la liga o para el día a día. Corte unisex."],
-      ["Pantalón de Chándal", "Ropa de Calle", "Pantalón de chándal cómodo y versátil, con cintura elástica, cordón de ajuste y puños en los tobillos. Ideal para el estilo streetwear del club."],
-      ["Camiseta Técnica", "Ropa de Calle", "Camiseta deportiva de tejido técnico transpirable y ligero, de secado rápido. La comodidad de la camiseta de algodón con el rendimiento del material deportivo."],
-    ],
   },
   en: {
-    locale: "en-GB", pagina: "Club Shop", titol: "Club Shop", desc: "Gear up in the club colours: from match kit to the streetwear collection.",
-    coleccio: "Official Collection", anterior: "Previous", seguent: "Next", cataleg: "Product Catalogue", catalegText: "Choose an item to order it through the form.",
-    ambModel: "Model photo", vistaProducte: "Product view", model: "Model", producte: "Product", encarregar: "Order item",
+    pagina: "Club Shop", titol: "Club Shop", desc: "Gear up in the club colours: place your order with the form.",
     comanda: "Online Order", formulari: "Order Form", formulariText: "Fill in the form below with your contact details, the item and the size you need.", carregant: "Loading…",
-    carrusel: [["Official Match Kit", "Designed for peak performance on court"], ["Club Streetwear Collection", "Take our colours to the street in style"], ["Training Wear", "Comfort for every day"]],
-    productes: [
-      ["Official Match Jersey", "Kit", "Official competition jersey in breathable technical fabric. Includes name and number customisation."],
-      ["Club Hoodie", "Streetwear", "Hooded sweatshirt with a high-quality brushed cotton lining. Club logo embroidered on the chest."],
-      ["Match Shorts", "Kit", "High-mobility shorts with an elastic waist and drawstring. Club crest applied."],
-      ["Cotton T-shirt", "Streetwear", "100% organic cotton T-shirt for cheering on the team or everyday wear. Unisex fit."],
-      ["Tracksuit Bottoms", "Streetwear", "Comfortable, versatile tracksuit bottoms with an elastic waist, drawstring and ankle cuffs. Perfect for the club's streetwear style."],
-      ["Technical T-shirt", "Streetwear", "Lightweight, breathable, quick-dry technical sports T-shirt. The comfort of a cotton tee with the performance of sportswear."],
-    ],
   },
-}[idioma];
-const preu = (euros) => new Intl.NumberFormat(T.locale, { style: "currency", currency: "EUR" }).format(euros);
+}[idiomaDe(Astro)];
 
-// 🛍️ Enllaç al formulari general de comanda
-const FORMULARI_BOTIGA_URL = "#formulari-comanda";
-
-// 📸 Fotos del Carrusel d'Inspiració / Lookbook
-const fotosCarrusel = [
-  {
-    url: "https://images.unsplash.com/photo-1515523110800-9415d13b84a8?q=80&w=1200&auto=format&fit=crop",
-    titol: T.carrusel[0][0],
-    subtitol: T.carrusel[0][1],
-  },
-  {
-    url: "https://images.unsplash.com/photo-1556906781-9a412961c28c?q=80&w=1200&auto=format&fit=crop",
-    titol: T.carrusel[1][0],
-    subtitol: T.carrusel[1][1],
-  },
-  {
-    url: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1200&auto=format&fit=crop",
-    titol: T.carrusel[2][0],
-    subtitol: T.carrusel[2][1],
-  },
-];
-
-// 👕 Catàleg de Productes del Club
-const productes = [
-  {
-    id: "samarreta-joc",
-    nom: T.productes[0][0],
-    categoria: T.productes[0][1],
-    preu: preu(35),
-    descripcio: T.productes[0][2],
-    fotoModel: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=600&auto=format&fit=crop",
-    fotoProducte: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=600&auto=format&fit=crop",
-    linkFormulari: FORMULARI_BOTIGA_URL,
-  },
-  {
-    id: "sudadera-carrer",
-    nom: T.productes[1][0],
-    categoria: T.productes[1][1],
-    preu: preu(42),
-    descripcio: T.productes[1][2],
-    fotoModel: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=600&auto=format&fit=crop",
-    fotoProducte: "https://images.unsplash.com/photo-1509967419530-da38b4704bc6?q=80&w=600&auto=format&fit=crop",
-    linkFormulari: FORMULARI_BOTIGA_URL,
-  },
-  {
-    id: "pantalons-curts",
-    nom: T.productes[2][0],
-    categoria: T.productes[2][1],
-    preu: preu(22),
-    descripcio: T.productes[2][2],
-    fotoModel: "https://images.unsplash.com/photo-1515523110800-9415d13b84a8?q=80&w=600&auto=format&fit=crop",
-    fotoProducte: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?q=80&w=600&auto=format&fit=crop",
-    linkFormulari: FORMULARI_BOTIGA_URL,
-  },
-  {
-    id: "samarreta-cotó",
-    nom: T.productes[3][0],
-    categoria: T.productes[3][1],
-    preu: preu(18),
-    descripcio: T.productes[3][2],
-    fotoModel: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=600&auto=format&fit=crop",
-    fotoProducte: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=600&auto=format&fit=crop",
-    linkFormulari: FORMULARI_BOTIGA_URL,
-  },
-  {
-    id: "pantalons-xandall",
-    nom: T.productes[4][0],
-    categoria: T.productes[4][1],
-    preu: preu(38),
-    descripcio: T.productes[4][2],
-    fotoModel: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?q=80&w=600&auto=format&fit=crop",
-    fotoProducte: "https://images.unsplash.com/photo-1506629905607-d9c297d7f0f3?q=80&w=600&auto=format&fit=crop",
-    linkFormulari: FORMULARI_BOTIGA_URL,
-  },
-  {
-    id: "samarreta-tecnica",
-    nom: T.productes[5][0],
-    categoria: T.productes[5][1],
-    preu: preu(24),
-    descripcio: T.productes[5][2],
-    fotoModel: "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?q=80&w=600&auto=format&fit=crop",
-    fotoProducte: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?q=80&w=600&auto=format&fit=crop",
-    linkFormulari: FORMULARI_BOTIGA_URL,
-  },
-
-  
-];
+// Formulari de comanda de Google Forms
+const FORMULARI = "https://docs.google.com/forms/d/e/1FAIpQLSeh38DXJ9ndo4bgIYl4bkijXIgDeF8fMJrdAVXswy4RRvvyuQ/viewform?embedded=true";
 ---
 
 <Layout title={T.pagina}>
   <Container>
     <div class="mt-14 relative z-10">
-      
-      {/* Capçalera */}
+
       <Sectionhead>
         <Fragment slot="title">
           <span class="text-slate-50 uppercase tracking-tight font-black">{T.titol}</span>
         </Fragment>
         <Fragment slot="desc">
-          <span class="text-gray-400 text-lg block">
-            {T.desc}
-          </span>
+          <span class="text-gray-400 text-lg block">{T.desc}</span>
         </Fragment>
       </Sectionhead>
 
-      {/* 🎠 SECCIÓ: Carrusel d'imatges de models (Lookbook) */}
-      <section class="mt-10 mb-20 max-w-6xl mx-auto relative group">
-        <div class="relative h-[380px] sm:h-[480px] md:h-[550px] w-full overflow-hidden rounded-3xl border border-slate-800 shadow-2xl bg-slate-950">
-          {
-            fotosCarrusel.map((item, index) => (
-              <div
-                class={`carrusel-slide absolute inset-0 transition-opacity duration-700 ease-in-out ${index === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
-                data-slide={index}
-              >
-                <img
-                  src={item.url}
-                  alt={item.titol}
-                  class="w-full h-full object-cover opacity-80"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent flex flex-col justify-end p-6 sm:p-12">
-                  <span class="bg-amarilloClub text-azulOscuro font-black text-xs uppercase tracking-widest px-3 py-1 rounded-md w-fit mb-2">
-                    {T.coleccio}
-                  </span>
-                  <h2 class="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight">
-                    {item.titol}
-                  </h2>
-                  <p class="text-gray-300 text-sm sm:text-base mt-1">
-                    {item.subtitol}
-                  </p>
-                </div>
-              </div>
-            ))
-          }
+      {/* Formulari de comanda encastat */}
+      <section id="formulari-comanda" class="mt-12 mb-16 max-w-4xl mx-auto scroll-mt-24">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 md:p-8 shadow-2xl backdrop-blur-sm">
+          <div class="text-center mb-8">
+            <span class="bg-amarilloClub text-azulOscuro font-black text-xs uppercase tracking-widest px-3 py-1 rounded-md">{T.comanda}</span>
+            <h2 class="text-2xl md:text-3xl font-black text-white uppercase tracking-tight mt-3">{T.formulari}</h2>
+            <p class="text-gray-400 text-sm mt-2">{T.formulariText}</p>
+          </div>
 
-          {/* Botons de navegació del carrusel */}
-          <button
-            id="prevBtn"
-            class="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-slate-900/90 hover:bg-amarilloClub hover:text-azulOscuro text-white p-3 rounded-full border border-slate-700 transition duration-200"
-            aria-label={T.anterior}
-          >
-            ←
-          </button>
-          <button
-            id="nextBtn"
-            class="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-slate-900/90 hover:bg-amarilloClub hover:text-azulOscuro text-white p-3 rounded-full border border-slate-700 transition duration-200"
-            aria-label={T.seguent}
-          >
-            →
-          </button>
+          <div class="w-full overflow-hidden rounded-2xl bg-white border border-slate-700 shadow-inner">
+            <iframe src={FORMULARI} class="w-full h-[1800px] md:h-[2200px] border-0" loading="lazy" title={T.formulari}>
+              {T.carregant}
+            </iframe>
+          </div>
         </div>
       </section>
-
-      {/* 🛍️ SECCIÓ: Catàleg de Productes */}
-      <main class="mb-20 max-w-6xl mx-auto">
-        <div class="mb-10 border-b border-slate-800 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
-          <div>
-            <h2 class="text-3xl font-black text-white uppercase tracking-tight">{T.cataleg}</h2>
-            <p class="text-gray-400 text-sm mt-1">{T.catalegText}</p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {
-            productes.map((producte) => (
-              <div class="bg-slate-900/80 rounded-3xl border border-slate-800 overflow-hidden shadow-xl hover:border-amarilloClub transition duration-300 flex flex-col justify-between">
-                
-                {/* Visualitzador de fotografies (Model / Peça) */}
-                <div class="p-4">
-                  <div class="relative aspect-4/3 rounded-2xl overflow-hidden bg-slate-950 border border-slate-800">
-                    
-                    {/* Imatge Model */}
-                    <img
-                      id={`img-model-${producte.id}`}
-                      src={producte.fotoModel}
-                      alt={`${producte.nom} - ${T.ambModel}`}
-                      class="w-full h-full object-cover absolute inset-0 transition-opacity duration-300 opacity-100"
-                    />
-
-                    {/* Imatge Producte sol */}
-                    <img
-                      id={`img-producte-${producte.id}`}
-                      src={producte.fotoProducte}
-                      alt={`${producte.nom} - ${T.vistaProducte}`}
-                      class="w-full h-full object-cover absolute inset-0 transition-opacity duration-300 opacity-0"
-                    />
-
-                    {/* Etiqueta Categoria */}
-                    <span class="absolute top-3 left-3 z-10 bg-slate-950/90 border border-slate-700 text-gray-200 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md">
-                      {producte.categoria}
-                    </span>
-
-                    {/* Selector per canviar la vista de la foto */}
-                    <div class="absolute bottom-3 right-3 z-10 bg-slate-950/95 border border-slate-800 rounded-xl p-1 flex gap-1 shadow-lg">
-                      <button
-                        data-target={producte.id}
-                        data-type="model"
-                        class="toggle-foto-btn text-xs font-bold px-3 py-1 rounded-lg bg-amarilloClub text-azulOscuro transition"
-                      >
-                        {T.model}
-                      </button>
-                      <button
-                        data-target={producte.id}
-                        data-type="producte"
-                        class="toggle-foto-btn text-xs font-bold px-3 py-1 rounded-lg text-gray-400 hover:text-white transition"
-                      >
-                        {T.producte}
-                      </button>
-                    </div>
-
-                  </div>
-                </div>
-
-                {/* Informació i Preu */}
-                <div class="p-6 pt-2 flex-grow flex flex-col justify-between">
-                  <div>
-                    <div class="flex justify-between items-start gap-4 mb-2">
-                      <h3 class="text-xl font-black text-white uppercase tracking-tight">
-                        {producte.nom}
-                      </h3>
-                      <span class="text-xl font-black text-amarilloClub whitespace-nowrap">
-                        {producte.preu}
-                      </span>
-                    </div>
-
-                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
-                      {producte.descripcio}
-                    </p>
-                  </div>
-
-                  {/* Botó de comanda que baixa fins al formulari encastat */}
-                  <a
-                    href={producte.linkFormulari}
-                    class="boto boto-blau w-full text-center bg-azulElectrico hover:bg-azulOscuro text-white font-black uppercase tracking-wider py-3 px-6 rounded-xl shadow-md transition duration-200 border border-azulElectrico/20 flex items-center justify-center gap-2"
-                  >
-                    <span class="inline-flex items-center gap-1.5"><Icon name="uil:shopping-cart" class="w-4 h-4" />{T.encarregar}</span>
-                    <Icon name="uil:arrow-down" class="w-4 h-4 opacity-75" />
-                  </a>
-                </div>
-
-              </div>
-            ))
-          }
-        </div>
-        {/* 📝 SECCIÓ: Formulari de Comanda Encastat */}
-        <section id="formulari-comanda" class="mt-16 max-w-4xl mx-auto scroll-mt-24">
-          <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 md:p-8 shadow-2xl backdrop-blur-sm">
-            
-            <div class="text-center mb-8">
-              <span class="bg-amarilloClub text-azulOscuro font-black text-xs uppercase tracking-widest px-3 py-1 rounded-md">
-                {T.comanda}
-              </span>
-              <h2 class="text-2xl md:text-3xl font-black text-white uppercase tracking-tight mt-3">
-                {T.formulari}
-              </h2>
-              <p class="text-gray-400 text-sm mt-2">
-                {T.formulariText}
-              </p>
-            </div>
-
-            {/* Contenidor de l'Iframe optimitzat i adaptable */}
-            <div class="w-full overflow-hidden rounded-2xl bg-white border border-slate-700 shadow-inner">
-              <iframe
-                src="https://docs.google.com/forms/d/e/1FAIpQLSeh38DXJ9ndo4bgIYl4bkijXIgDeF8fMJrdAVXswy4RRvvyuQ/viewform?embedded=true"
-                class="w-full h-[1800px] md:h-[2200px] border-0"
-                loading="lazy"
-                title={T.formulari}
-              >
-                {T.carregant}
-              </iframe>
-            </div>
-
-          </div>
-        </section>
-      </main>
 
     </div>
   </Container>
 </Layout>
-
-{/* Lògica interactiva per al Carrusel i el Selector d'Imatges */}
-<script is:inline data-astro-rerun>
-  // data-astro-rerun: amb el ClientRouter s'ha de tornar a executar a cada visita a la pàgina
-  (() => {
-    // 1. Lògica del Carrusel de fotos
-    const slides = document.querySelectorAll('.carrusel-slide');
-    let currentSlide = 0;
-
-    function showSlide(index) {
-      slides.forEach((slide, i) => {
-        if (i === index) {
-          slide.classList.remove('opacity-0', 'z-0');
-          slide.classList.add('opacity-100', 'z-10');
-        } else {
-          slide.classList.remove('opacity-100', 'z-10');
-          slide.classList.add('opacity-0', 'z-0');
-        }
-      });
-    }
-
-    document.getElementById('nextBtn')?.addEventListener('click', () => {
-      currentSlide = (currentSlide + 1) % slides.length;
-      showSlide(currentSlide);
-    });
-
-    document.getElementById('prevBtn')?.addEventListener('click', () => {
-      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-      showSlide(currentSlide);
-    });
-
-    // Carrusel automàtic cada 5 segons
-    // (s'atura en sortir de la pàgina perquè no quedi corrent en segon pla)
-    const carruselAuto = setInterval(() => {
-      currentSlide = (currentSlide + 1) % slides.length;
-      showSlide(currentSlide);
-    }, 5000);
-    document.addEventListener('astro:before-swap', () => clearInterval(carruselAuto), { once: true });
-
-    // 2. Lògica per alternar entre foto de Model i foto de Producte
-    const toggleBtns = document.querySelectorAll('.toggle-foto-btn');
-
-    toggleBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const targetId = btn.getAttribute('data-target');
-        const type = btn.getAttribute('data-type');
-
-        const imgModel = document.getElementById(`img-model-${targetId}`);
-        const imgProducte = document.getElementById(`img-producte-${targetId}`);
-
-        const parent = btn.parentElement;
-        const buttons = parent.querySelectorAll('.toggle-foto-btn');
-
-        // Resetejar estil de botons
-        buttons.forEach((b) => {
-          b.classList.remove('bg-amarilloClub', 'text-azulOscuro');
-          b.classList.add('text-gray-400');
-        });
-
-        // Activar botó clicat
-        btn.classList.add('bg-amarilloClub', 'text-azulOscuro');
-        btn.classList.remove('text-gray-400');
-
-        // Alternar visibilitat de la imatge
-        if (type === 'model') {
-          imgModel.classList.remove('opacity-0');
-          imgModel.classList.add('opacity-100');
-          imgProducte.classList.remove('opacity-100');
-          imgProducte.classList.add('opacity-0');
-        } else {
-          imgProducte.classList.remove('opacity-0');
-          imgProducte.classList.add('opacity-100');
-          imgModel.classList.remove('opacity-100');
-          imgModel.classList.add('opacity-0');
-        }
-      });
-    });
-  })();
-</script>
