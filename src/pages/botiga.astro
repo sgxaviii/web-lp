@@ -283,75 +283,80 @@ const productes = [
 </Layout>
 
 {/* Lògica interactiva per al Carrusel i el Selector d'Imatges */}
-<script is:inline>
-  // 1. Lògica del Carrusel de fotos
-  const slides = document.querySelectorAll('.carrusel-slide');
-  let currentSlide = 0;
+<script is:inline data-astro-rerun>
+  // data-astro-rerun: amb el ClientRouter s'ha de tornar a executar a cada visita a la pàgina
+  (() => {
+    // 1. Lògica del Carrusel de fotos
+    const slides = document.querySelectorAll('.carrusel-slide');
+    let currentSlide = 0;
 
-  function showSlide(index) {
-    slides.forEach((slide, i) => {
-      if (i === index) {
-        slide.classList.remove('opacity-0', 'z-0');
-        slide.classList.add('opacity-100', 'z-10');
-      } else {
-        slide.classList.remove('opacity-100', 'z-10');
-        slide.classList.add('opacity-0', 'z-0');
-      }
-    });
-  }
-
-  document.getElementById('nextBtn')?.addEventListener('click', () => {
-    currentSlide = (currentSlide + 1) % slides.length;
-    showSlide(currentSlide);
-  });
-
-  document.getElementById('prevBtn')?.addEventListener('click', () => {
-    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-    showSlide(currentSlide);
-  });
-
-  // Carrusel automàtic cada 5 segons
-  setInterval(() => {
-    currentSlide = (currentSlide + 1) % slides.length;
-    showSlide(currentSlide);
-  }, 5000);
-
-  // 2. Lògica per alternar entre foto de Model i foto de Producte
-  const toggleBtns = document.querySelectorAll('.toggle-foto-btn');
-
-  toggleBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const targetId = btn.getAttribute('data-target');
-      const type = btn.getAttribute('data-type');
-
-      const imgModel = document.getElementById(`img-model-${targetId}`);
-      const imgProducte = document.getElementById(`img-producte-${targetId}`);
-
-      const parent = btn.parentElement;
-      const buttons = parent.querySelectorAll('.toggle-foto-btn');
-
-      // Resetejar estil de botons
-      buttons.forEach((b) => {
-        b.classList.remove('bg-amarilloClub', 'text-azulOscuro');
-        b.classList.add('text-gray-400');
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        if (i === index) {
+          slide.classList.remove('opacity-0', 'z-0');
+          slide.classList.add('opacity-100', 'z-10');
+        } else {
+          slide.classList.remove('opacity-100', 'z-10');
+          slide.classList.add('opacity-0', 'z-0');
+        }
       });
+    }
 
-      // Activar botó clicat
-      btn.classList.add('bg-amarilloClub', 'text-azulOscuro');
-      btn.classList.remove('text-gray-400');
-
-      // Alternar visibilitat de la imatge
-      if (type === 'model') {
-        imgModel.classList.remove('opacity-0');
-        imgModel.classList.add('opacity-100');
-        imgProducte.classList.remove('opacity-100');
-        imgProducte.classList.add('opacity-0');
-      } else {
-        imgProducte.classList.remove('opacity-0');
-        imgProducte.classList.add('opacity-100');
-        imgModel.classList.remove('opacity-100');
-        imgModel.classList.add('opacity-0');
-      }
+    document.getElementById('nextBtn')?.addEventListener('click', () => {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
     });
-  });
+
+    document.getElementById('prevBtn')?.addEventListener('click', () => {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    });
+
+    // Carrusel automàtic cada 5 segons
+    // (s'atura en sortir de la pàgina perquè no quedi corrent en segon pla)
+    const carruselAuto = setInterval(() => {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }, 5000);
+    document.addEventListener('astro:before-swap', () => clearInterval(carruselAuto), { once: true });
+
+    // 2. Lògica per alternar entre foto de Model i foto de Producte
+    const toggleBtns = document.querySelectorAll('.toggle-foto-btn');
+
+    toggleBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+        const type = btn.getAttribute('data-type');
+
+        const imgModel = document.getElementById(`img-model-${targetId}`);
+        const imgProducte = document.getElementById(`img-producte-${targetId}`);
+
+        const parent = btn.parentElement;
+        const buttons = parent.querySelectorAll('.toggle-foto-btn');
+
+        // Resetejar estil de botons
+        buttons.forEach((b) => {
+          b.classList.remove('bg-amarilloClub', 'text-azulOscuro');
+          b.classList.add('text-gray-400');
+        });
+
+        // Activar botó clicat
+        btn.classList.add('bg-amarilloClub', 'text-azulOscuro');
+        btn.classList.remove('text-gray-400');
+
+        // Alternar visibilitat de la imatge
+        if (type === 'model') {
+          imgModel.classList.remove('opacity-0');
+          imgModel.classList.add('opacity-100');
+          imgProducte.classList.remove('opacity-100');
+          imgProducte.classList.add('opacity-0');
+        } else {
+          imgProducte.classList.remove('opacity-0');
+          imgProducte.classList.add('opacity-100');
+          imgModel.classList.remove('opacity-100');
+          imgModel.classList.add('opacity-0');
+        }
+      });
+    });
+  })();
 </script>

@@ -69,6 +69,8 @@ const rutaActual = Astro.url.pathname.replace(/\/$/, "") || "/";
 const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "/");
 ---
 
+{/* Tot el bloc es manté entre pàgines (ClientRouter): no es torna a pintar en navegar */}
+<div transition:persist="barra-lateral" class="contents">
 <aside id="barra-lateral" class="barra-lateral" aria-label="Menú principal">
   {/* LOGO */}
   <a href="/" class="bl-logo" title="AEB La Palma · Inici" aria-label="AEB La Palma · Inici">
@@ -187,6 +189,10 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
 {/* Fons fosc per a mòbil quan la barra està desplegada per sobre del contingut */}
 <div id="bl-fons" class="bl-fons" aria-hidden="true"></div>
 
+{/* Indicador de càrrega entre pàgines (només apareix si la pàgina tarda) */}
+<div id="bl-carrega" class="bl-carrega" aria-hidden="true"></div>
+</div>
+
 <script>
   const html = document.documentElement;
   const barra = document.getElementById("barra-lateral");
@@ -198,8 +204,31 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
 
   const estaDesplegada = () => html.dataset.barra === "desplegada";
 
+  // Icones de xarxes: passen de fila (desplegada) a columna (plegada). En comptes de saltar,
+  // les fem lliscar des de la posició d'abans fins a la nova (tècnica FLIP), una darrere l'altra.
+  const movimentReduit = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function animarXarxes(canvi: () => void) {
+    const icones = Array.from(barra?.querySelectorAll<HTMLElement>(".bl-xarxes a") ?? []);
+    if (!html.classList.contains("bl-animable") || movimentReduit.matches || !icones.length) return canvi();
+    const abans = icones.map((icona) => icona.getBoundingClientRect());
+    icones.forEach((icona) => icona.getAnimations().forEach((animacio) => animacio.cancel()));
+    canvi();
+    icones.forEach((icona, i) => {
+      const despres = icona.getBoundingClientRect();
+      const dx = abans[i].left - despres.left;
+      const dy = abans[i].top - despres.top;
+      if (!dx && !dy) return;
+      icona.animate(
+        [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "translate(0, 0)" }],
+        { duration: 420, delay: i * 40, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "backwards" }
+      );
+    });
+  }
+
   function posar(estat: "desplegada" | "plegada", guardar = true) {
-    html.dataset.barra = estat;
+    if (html.dataset.barra !== estat) animarXarxes(() => { html.dataset.barra = estat; });
+    else html.dataset.barra = estat;
     const oberta = estat === "desplegada";
     commutar?.setAttribute("aria-expanded", String(oberta));
     const etiqueta = oberta ? "Plegar menú" : "Desplegar menú";
@@ -250,6 +279,62 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     });
   });
 
+  // ── Navegació entre pàgines (ClientRouter) ──────────────────────────────
+
+  // En canviar de pàgina, Astro substitueix els atributs de <html>: hi tornem a posar
+  // l'estat de la barra. A pantalla estreta la barra es plega en navegar.
+  document.addEventListener("astro:before-swap", (e) => {
+    const arrel = e.newDocument.documentElement;
+    arrel.dataset.barra = html.dataset.barra ?? (escriptori.matches ? "desplegada" : "plegada");
+    arrel.classList.add("bl-animable");
+  });
+
+  // Marquem la pestanya de la pàgina actual (la barra no es torna a generar al servidor)
+  function marcarActiva() {
+    const normalitza = (ruta: string) => ruta.replace(/\/$/, "") || "/";
+    const ruta = normalitza(location.pathname);
+    barra?.querySelectorAll<HTMLAnchorElement>(".bl-nav a").forEach((enllac) => {
+      const desti = normalitza(new URL(enllac.href).pathname);
+      const exacta = ruta === desti;
+      const activa = enllac.classList.contains("bl-subitem") ? exacta : exacta || ruta.startsWith(desti + "/");
+      enllac.classList.toggle("bl-actiu", activa);
+      if (exacta) enllac.setAttribute("aria-current", "page");
+      else enllac.removeAttribute("aria-current");
+    });
+    // Obrim el submenú de la secció actual (els que l'usuari ha obert es queden com estan)
+    barra?.querySelectorAll<HTMLElement>(".bl-grup").forEach((grup) => {
+      const boto = grup.querySelector(".bl-desplegar");
+      if (boto && grup.querySelector("a.bl-item.bl-actiu")) {
+        grup.setAttribute("data-obert", "");
+        boto.setAttribute("aria-expanded", "true");
+      }
+    });
+  }
+
+  document.addEventListener("astro:after-swap", () => {
+    // A pantalla estreta la barra es plega (animada) un cop ja s'ha canviat de pàgina
+    posar(escriptori.matches && estaDesplegada() ? "desplegada" : "plegada", false);
+    marcarActiva();
+  });
+
+  // Indicador de càrrega: només si la pàgina nova tarda més de 120 ms (si ve precarregada, no surt)
+  const carrega = document.getElementById("bl-carrega");
+  let temporitzador: ReturnType<typeof setTimeout> | undefined;
+
+  document.addEventListener("astro:before-preparation", () => {
+    clearTimeout(temporitzador);
+    carrega?.classList.remove("bl-carrega-fi");
+    temporitzador = setTimeout(() => carrega?.classList.add("bl-carregant"), 120);
+  });
+
+  document.addEventListener("astro:after-preparation", () => {
+    clearTimeout(temporitzador);
+    if (!carrega?.classList.contains("bl-carregant")) return;
+    carrega.classList.remove("bl-carregant");
+    carrega.classList.add("bl-carrega-fi");
+    setTimeout(() => carrega.classList.remove("bl-carrega-fi"), 500);
+  });
+
   // Activem les transicions després del primer pintat (així no s'anima en carregar la pàgina)
   requestAnimationFrame(() => requestAnimationFrame(() => html.classList.add("bl-animable")));
 </script>
@@ -296,13 +381,13 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     overflow: hidden;
     white-space: nowrap;
     cursor: pointer;
-    background: rgb(15 23 42 / 0.96); /* slate-900 */
+    background: color-mix(in srgb, var(--color-slate-900) 96%, transparent);
     backdrop-filter: blur(12px);
-    border-right: 1px solid rgb(30 41 59); /* slate-800 */
-    box-shadow: 4px 0 24px rgb(2 6 23 / 0.35);
+    border-right: 1px solid var(--color-slate-800);
+    box-shadow: 4px 0 24px color-mix(in srgb, var(--color-slate-950) 35%, transparent);
   }
   .barra-lateral:hover {
-    border-color: rgb(51 65 85); /* slate-700 */
+    border-color: var(--color-slate-700);
   }
   html[data-barra="desplegada"] .barra-lateral {
     width: var(--bl-ample);
@@ -346,7 +431,7 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     flex-direction: column;
     gap: 0.5rem;
     padding-top: 0.75rem;
-    border-top: 1px solid rgb(30 41 59);
+    border-top: 1px solid var(--color-slate-800);
   }
 
   /* Pestanya */
@@ -364,7 +449,7 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     height: 2.75rem;
     padding-inline: calc((var(--bl-rail) - 2 * var(--bl-pad) - var(--bl-icona)) / 2);
     border-radius: 0.875rem;
-    color: rgb(203 213 225); /* slate-300 */
+    color: var(--color-slate-300);
     font-weight: 600;
     transition: color 200ms, background-color 200ms;
   }
@@ -378,18 +463,18 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
   }
   .bl-item-petit {
     height: 2.25rem;
-    color: rgb(148 163 184); /* slate-400 */
+    color: var(--color-slate-400);
     font-weight: 500;
     font-size: 0.875rem;
   }
   a.bl-item:hover,
   button.bl-item:hover {
-    background: rgb(30 41 59 / 0.7);
+    background: color-mix(in srgb, var(--color-slate-800) 70%, transparent);
     color: #fff;
   }
   .bl-item.bl-actiu,
   a.bl-item.bl-actiu:hover {
-    background: rgb(251 191 36 / 0.12); /* amarilloClub tenue */
+    background: color-mix(in srgb, var(--color-amarilloClub) 12%, transparent);
     color: var(--color-amarilloClub);
   }
   a.bl-item-petit:hover { color: var(--color-xarxa, #fff); }
@@ -426,10 +511,10 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     display: grid;
     place-items: center;
     border-radius: 9999px;
-    background: rgb(30 41 59); /* slate-800 */
-    border: 1px solid rgb(51 65 85); /* slate-700 */
-    color: rgb(203 213 225); /* slate-300 */
-    box-shadow: 0 4px 12px rgb(2 6 23 / 0.4);
+    background: var(--color-slate-800);
+    border: 1px solid var(--color-slate-700);
+    color: var(--color-slate-300);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--color-slate-950) 40%, transparent);
     cursor: pointer;
     opacity: 0;
     pointer-events: none;
@@ -457,7 +542,7 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
   .bl-nansa:hover {
     background: var(--color-amarilloClub);
     border-color: var(--color-amarilloClub);
-    color: rgb(15 23 42);
+    color: var(--color-slate-900);
   }
   .bl-nansa svg {
     transition: transform var(--bl-durada) var(--bl-corba);
@@ -488,12 +573,12 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     height: 2.25rem;
     margin-left: 0.25rem;
     border-radius: 0.75rem;
-    color: rgb(148 163 184);
+    color: var(--color-slate-400);
     cursor: pointer;
     transition: color 200ms, background-color 200ms, opacity 180ms ease 120ms;
   }
   .bl-desplegar:hover {
-    background: rgb(30 41 59 / 0.7);
+    background: color-mix(in srgb, var(--color-slate-800) 70%, transparent);
     color: #fff;
   }
   .bl-desplegar svg {
@@ -511,19 +596,30 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
   }
 
   /* Submenú (acordió amb grid-template-rows) */
+  /* Tancat: s'amaga del tot (visibility) un cop acabada l'animació, perquè els
+     enllaços ocults no es puguin seleccionar amb el tabulador */
   .bl-sub {
     display: grid;
     grid-template-rows: 0fr;
     opacity: 0;
-    transition: grid-template-rows 280ms var(--bl-corba), opacity 200ms;
+    visibility: hidden;
+    transition: grid-template-rows 280ms var(--bl-corba), opacity 200ms, visibility 0s linear 280ms;
   }
   .bl-grup[data-obert] .bl-sub {
     grid-template-rows: 1fr;
     opacity: 1;
+    visibility: visible;
+    transition: grid-template-rows 280ms var(--bl-corba), opacity 200ms, visibility 0s;
   }
-  html[data-barra="plegada"] .bl-sub {
+  /* Amb la barra plegada no es mostra cap submenú, encara que estigui obert
+     (en tornar a desplegar la barra, el que estava obert torna a aparèixer) */
+  html[data-barra="plegada"] .bl-grup .bl-sub,
+  html[data-barra="plegada"] .bl-grup[data-obert] .bl-sub {
     grid-template-rows: 0fr;
     opacity: 0;
+    visibility: hidden;
+    /* s'amaga del tot quan ja s'ha acabat de tancar */
+    transition: grid-template-rows 280ms var(--bl-corba), opacity 200ms, visibility 0s linear 280ms;
   }
   .bl-sub-llista {
     min-height: 0;
@@ -533,7 +629,7 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     gap: 0.125rem;
     margin-left: calc((var(--bl-rail) - 2 * var(--bl-pad)) / 2);
     padding-left: 0.75rem;
-    border-left: 1px solid rgb(51 65 85);
+    border-left: 1px solid var(--color-slate-700);
   }
   /* Marges dins de la llista (i no padding) perquè amb 0fr no quedi cap buit */
   .bl-sub-llista > li:first-child { margin-top: 0.25rem; }
@@ -544,14 +640,14 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     border-radius: 0.625rem;
     font-size: 0.875rem;
     font-weight: 500;
-    color: rgb(148 163 184);
+    color: var(--color-slate-400);
     overflow: hidden;
     text-overflow: ellipsis;
     transition: color 200ms, background-color 200ms;
   }
   a.bl-subitem:hover {
     color: #fff;
-    background: rgb(30 41 59 / 0.7);
+    background: color-mix(in srgb, var(--color-slate-800) 70%, transparent);
   }
   .bl-subitem.bl-actiu {
     color: var(--color-amarilloClub);
@@ -562,7 +658,7 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     position: fixed;
     inset: 0;
     z-index: 44;
-    background: rgb(2 6 23 / 0.6);
+    background: color-mix(in srgb, var(--color-slate-950) 60%, transparent);
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--bl-durada) ease;
@@ -572,6 +668,46 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
       opacity: 1;
       pointer-events: auto;
     }
+  }
+
+  /* Durant el canvi de pàgina la barra és una capa pròpia i no s'anima:
+     només fa la transició el contingut */
+  .barra-lateral { view-transition-name: barra-lateral; }
+  .bl-nansa { view-transition-name: bl-nansa; }
+  ::view-transition-group(barra-lateral),
+  ::view-transition-group(bl-nansa),
+  ::view-transition-old(barra-lateral),
+  ::view-transition-new(barra-lateral),
+  ::view-transition-old(bl-nansa),
+  ::view-transition-new(bl-nansa) {
+    animation: none;
+  }
+
+  /* Indicador de càrrega: línia groga a dalt de tot */
+  .bl-carrega {
+    position: fixed;
+    z-index: 60;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    /* degradat groc → taronja, com les franges de la samarreta */
+    background: linear-gradient(90deg, var(--color-amarilloClub), var(--color-naranjaClub));
+    transform: scaleX(0);
+    transform-origin: left;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .bl-carrega.bl-carregant {
+    opacity: 1;
+    transform: scaleX(0.85);
+    /* avança ràpid al principi i cada cop més a poc a poc */
+    transition: transform 6s cubic-bezier(0.1, 0.7, 0.1, 1), opacity 150ms;
+  }
+  .bl-carrega.bl-carrega-fi {
+    opacity: 0;
+    transform: scaleX(1);
+    transition: transform 200ms ease-out, opacity 300ms ease 200ms;
   }
 
   /* Animacions: només un cop carregada la pàgina */
@@ -595,6 +731,7 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     .barra-lateral *,
     .bl-nansa,
     .bl-nansa svg,
+    .bl-carrega,
     .bl-fons {
       transition: none !important;
     }

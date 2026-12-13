@@ -23,7 +23,7 @@ const patrocinadors = await sanityClient.fetch(`*[_type == "patrocinador"] | ord
         <div class="absolute -top-12 -left-12 w-48 h-48 bg-azulElectrico/10 rounded-full blur-[80px] pointer-events-none z-0"></div>
         
         <h1 class="relative z-10 text-4xl lg:text-5xl font-black text-white uppercase tracking-tighter leading-none select-none text-transparent bg-clip-text bg-gradient-to-b from-white to-slate-200">
-          Patrocinadors <span class="text-azulElectrico">Oficials</span><span class="text-amarilloClub">.</span>
+          Patrocinadors <span class="text-azulClaro">Oficials</span><span class="text-amarilloClub">.</span>
         </h1>
         <p class="relative z-10 text-slate-400 mt-5 text-lg max-w-3xl mx-auto leading-relaxed">
           Gràcies al compromís i suport d'aquestes empreses i entitats, fem possible que l'esport, la competició i els nostres valors segueixin creixent dia a dia a La Palma de Cervelló.
@@ -73,7 +73,7 @@ const patrocinadors = await sanityClient.fetch(`*[_type == "patrocinador"] | ord
 
                 {/* 🌟 Botó d'enllaç web visual (Estil Botó Principal optimitzat) */}
                 {patro.link && (
-                  <span class="mt-auto inline-flex items-center justify-center gap-2 bg-[#1D4ED8] group-hover:bg-[#FBBF24] group-hover:text-slate-950 text-white text-xs font-black px-5 py-3.5 rounded-xl transition-all duration-300 shadow-md w-full uppercase tracking-wider">
+                  <span class="mt-auto inline-flex items-center justify-center gap-2 bg-azulElectrico group-hover:bg-amarilloClub group-hover:text-slate-950 text-white text-xs font-black px-5 py-3.5 rounded-xl transition-all duration-300 shadow-md w-full uppercase tracking-wider">
                     Visitar Web Oficial ↗
                   </span>
                 )}

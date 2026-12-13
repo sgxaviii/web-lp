@@ -9,6 +9,31 @@
   /* Titulars: condensada i gruixuda, a l'estil de la web del FC Barcelona */
   --font-display:
     'Barlow Condensed', Barlow, ui-sans-serif, system-ui, sans-serif;
+
+  /* ── Colors oficials del club (equipació) ──────────────────────────────
+     Mesurats en una foto de la samarreta. Els noms es mantenen per compatibilitat. */
+  --color-azulElectrico: #2D46C3; /* blau de la samarreta */
+  --color-azulOscuro: #1C2D94; /* blau a l'ombra / degradat */
+  --color-amarilloClub: #FDD301; /* groc de les franges i les palmeres */
+  --color-amarilloBrillante: #FFE14D; /* groc més clar per a hover */
+  --color-azulClaro: #8EA8F1; /* blau clar de les palmeres: per a textos blaus sobre fons fosc */
+  --color-naranjaClub: #FC6802; /* taronja de la part baixa de les franges */
+  --color-red-650: #E02424;
+  --color-red-750: #9B1C1C;
+
+  /* Escala 'slate' redefinida com a blau marí del club (mateix to que el blau de la
+     samarreta): tots els fons, vores i textos secundaris de la web en surten. */
+  --color-slate-50: #F6F8FE;
+  --color-slate-100: #F0F4FE;
+  --color-slate-200: #E0E7FB;
+  --color-slate-300: #C6D3F6;
+  --color-slate-400: #899ED5;
+  --color-slate-500: #586FB3;
+  --color-slate-600: #384E96;
+  --color-slate-700: #26397F;
+  --color-slate-800: #14225B;
+  --color-slate-900: #08123E;
+  --color-slate-950: #030827;
 }
 
 @layer base {

@@ -7,11 +7,11 @@ import BarraLateral from "@/components/barra-lateral.astro";
 // 📊 1. Importem Vercel Analytics
 import Analytics from "@vercel/analytics/astro";
 
-// 🏀 2. Importem el component d'optimització d'imatges d'Astro
-import { Image } from "astro:assets";
+// Navegació entre pàgines sense recàrrega completa (la barra lateral es manté)
+import { ClientRouter } from "astro:transitions";
 
-// 🏀 3. Importem la teva imatge local (.png) des de src/assets/
-import fonsAeb from "../assets/fons-aeb.png";
+// Fons amb els colors del club i les palmeres de l'equipació
+import FonsClub from "@/components/fons-club.astro";
 
 // 🚧 Interruptors de bloqueig temporal (src/config/bloqueig.ts)
 import { bloqueig, missatgeImatges } from "../config/bloqueig";
@@ -87,21 +87,16 @@ const makeTitle = title
       })();
     </script>
 
+    <!-- Navegació fluida entre pàgines (precàrrega en passar el ratolí per sobre dels enllaços) -->
+    <ClientRouter />
+
     <!-- 📊 Component de Vercel Analytics -->
     <Analytics />
   </head>
   
   <body class="relative min-h-screen overflow-x-hidden bg-slate-950 text-slate-100">
     
-    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none [backface-visibility:hidden] [transform:translate3d(0,0,0)] bg-slate-950">
-      <img
-        src="/fons-aeb.png" 
-        alt="Fons de pantalla oficial AEB La Palma"
-        class="w-full h-full object-cover object-center [content-visibility:visible!important]" 
-        loading="eager"
-        decoding="async"
-      />
-      <div class="absolute inset-0 bg-slate-950/90"></div>
+    <FonsClub />
     </div>
 
     <div class="bl-contingut relative z-10 flex flex-col min-h-screen justify-between">
@@ -134,9 +129,9 @@ const makeTitle = title
             min-height: 6rem;
             padding: 0.5rem;
             box-sizing: border-box;
-            background: rgb(30 41 59 / 0.6);
-            border: 1px dashed rgb(100 116 139);
-            color: rgb(148 163 184);
+            background: color-mix(in srgb, var(--color-slate-800) 60%, transparent);
+            border: 1px dashed var(--color-slate-500);
+            color: var(--color-slate-400);
             font-size: 0.75rem;
             font-weight: 600;
             line-height: 1.2;
@@ -183,27 +178,3 @@ const makeTitle = title
     )}
   </body>
 </html>
-
-<style is:global>
-  :root {
-    --color-amarilloClub: #FBBF24;
-    --color-amarilloBrillante: #F59E0B;
-    --color-azulElectrico: #1D4ED8;
-    --color-azulOscuro: #1E3A8A;
-    --color-red-650: #E02424;
-    --color-red-750: #9B1C1C;
-  }
-  .bg-amarilloClub { background-color: var(--color-amarilloClub); }
-  .text-amarilloClub { color: var(--color-amarilloClub); }
-  .border-amarilloClub { border-color: var(--color-amarilloClub); }
-  .hover\:text-amarilloBrillante:hover { color: var(--color-amarilloBrillante); }
-  .bg-azulElectrico { background-color: var(--color-azulElectrico); }
-  .text-azulElectrico { color: var(--color-azulElectrico); }
-  .border-azulElectrico { border-color: var(--color-azulElectrico); }
-  .hover\:border-azulElectrico:hover { border-color: var(--color-azulElectrico); }
-  .bg-azulOscuro { background-color: var(--color-azulOscuro); }
-  .text-azulOscuro { color: var(--color-azulOscuro); }
-  .hover\:bg-azulOscuro:hover { background-color: var(--color-azulOscuro); }
-  .bg-red-650 { background-color: var(--color-red-650); }
-  .hover\:bg-red-750:hover { background-color: var(--color-red-750); }
-</style>

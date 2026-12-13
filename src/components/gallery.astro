@@ -60,11 +60,11 @@ const galeria = fotos.length > 0 ? fotos : fotosFallback;
     
     {/* Capçalera del visor en blanc i gris clar */}
     <div class="max-w-3xl mx-auto text-center mb-12">
-      <span class="inline-block bg-slate-900 border border-slate-800 text-azulElectrico uppercase tracking-wider text-xs font-black px-4 py-1.5 rounded-full shadow-inner">
+      <span class="inline-block bg-slate-900 border border-slate-800 text-azulClaro uppercase tracking-wider text-xs font-black px-4 py-1.5 rounded-full shadow-inner">
         Som club, som batec
       </span>
       <h2 class="text-4xl lg:text-5xl font-black text-white mt-4 uppercase tracking-tight">
-        Moments que fan <span class="text-azulElectrico">Família</span>
+        Moments que fan <span class="text-azulClaro">Família</span>
       </h2>
       <p class="text-lg mt-4 text-slate-400 leading-relaxed">
         Fes clic a qualsevol imatge per veure-la en gran i descarregar-la directament al teu dispositiu.
@@ -171,87 +171,98 @@ const galeria = fotos.length > 0 ? fotos : fotosFallback;
     🌟 SCRIPT INTERACTIU (Client-Side JS - Sense canvis de funcionalitat)
 ========================================= */}
 <script>
-  const items = document.querySelectorAll('.galeria-item');
-  const modal = document.getElementById('visor-modal');
-  const modalImg = document.getElementById('modal-img') as HTMLImageElement;
-  const modalTitol = document.getElementById('modal-titol');
-  const botoDescarregar = document.getElementById('boto-descarregar');
-  const tancarModalBoto = document.getElementById('tancar-modal');
-  const tancarModalBotoSecundari = document.getElementById('boto-tancar-secundari');
+  // Amb el ClientRouter aquest script només s'executa un cop: preparem la galeria
+  // a cada càrrega de pàgina i traiem els listeners globals de la visita anterior.
+  let controlador: AbortController | undefined;
 
-  let imatgeActualUrl = '';
-  let imatgeActualNom = '';
+  document.addEventListener('astro:page-load', () => {
+    controlador?.abort();
+    controlador = new AbortController();
+    const { signal } = controlador;
 
-  // Obrir el modal amb les dades de la foto clicada
-  items.forEach(item => {
-    item.addEventListener('click', () => {
-      const url = item.getAttribute('data-url');
-      const titol = item.getAttribute('data-title');
+    const items = document.querySelectorAll('.galeria-item');
+    const modal = document.getElementById('visor-modal');
+    if (!modal) return; // aquesta pàgina no té galeria
+    const modalImg = document.getElementById('modal-img') as HTMLImageElement;
+    const modalTitol = document.getElementById('modal-titol');
+    const botoDescarregar = document.getElementById('boto-descarregar');
+    const tancarModalBoto = document.getElementById('tancar-modal');
+    const tancarModalBotoSecundari = document.getElementById('boto-tancar-secundari');
 
-      if (url && modalImg && modalTitol && modal) {
-        imatgeActualUrl = url;
-        imatgeActualNom = (titol || 'aeb-la-palma').toLowerCase().replace(/[^a-z0-9]/gi, '_') + '.jpg';
+    let imatgeActualUrl = '';
+    let imatgeActualNom = '';
 
-        modalImg.src = url;
-        modalImg.alt = titol || '';
-        modalTitol.textContent = titol || '';
+    // Obrir el modal amb les dades de la foto clicada
+    items.forEach(item => {
+      item.addEventListener('click', () => {
+        const url = item.getAttribute('data-url');
+        const titol = item.getAttribute('data-title');
 
-        // Mostrem el modal amb transició suau
-        modal.classList.remove('opacity-0', 'pointer-events-none');
+        if (url && modalImg && modalTitol && modal) {
+          imatgeActualUrl = url;
+          imatgeActualNom = (titol || 'aeb-la-palma').toLowerCase().replace(/[^a-z0-9]/gi, '_') + '.jpg';
+
+          modalImg.src = url;
+          modalImg.alt = titol || '';
+          modalTitol.textContent = titol || '';
+
+          // Mostrem el modal amb transició suau
+          modal.classList.remove('opacity-0', 'pointer-events-none');
+        }
+      });
+    });
+
+    // Tancar el modal
+    function tancarModal() {
+      if (modal) {
+        modal.classList.add('opacity-0', 'pointer-events-none');
+      }
+    }
+
+    tancarModalBoto?.addEventListener('click', tancarModal);
+    tancarModalBotoSecundari?.addEventListener('click', tancarModal);
+
+    // Tancar fent clic fora de la imatge (al fons negre)
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        tancarModal();
       }
     });
-  });
 
-  // Tancar el modal
-  function tancarModal() {
-    if (modal) {
-      modal.classList.add('opacity-0', 'pointer-events-none');
-    }
-  }
+    // Tancar amb la tecla Escape del teclat
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') tancarModal();
+    }, { signal });
 
-  tancarModalBoto?.addEventListener('click', tancarModal);
-  tancarModalBotoSecundari?.addEventListener('click', tancarModal);
+    // 🌟 FUNCIÓ DE DESCÀRREGA SEGURA
+    botoDescarregar?.addEventListener('click', async () => {
+      if (!imatgeActualUrl) return;
 
-  // Tancar fent clic fora de la imatge (al fons negre)
-  modal?.addEventListener('click', (e) => {
-    if (e.target === modal) {
-      tancarModal();
-    }
-  });
+      const textOriginal = botoDescarregar.innerHTML;
+      botoDescarregar.innerHTML = `<span class="animate-pulse">Descarregant...</span>`;
+      botoDescarregar.setAttribute('disabled', 'true');
 
-  // Tancar amb la tecla Escape del teclat
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') tancarModal();
-  });
-
-  // 🌟 FUNCIÓ DE DESCÀRREGA SEGURA
-  botoDescarregar?.addEventListener('click', async () => {
-    if (!imatgeActualUrl) return;
-
-    const textOriginal = botoDescarregar.innerHTML;
-    botoDescarregar.innerHTML = `<span class="animate-pulse">Descarregant...</span>`;
-    botoDescarregar.setAttribute('disabled', 'true');
-
-    try {
-      const resposta = await fetch(imatgeActualUrl);
-      const blob = await resposta.blob();
+      try {
+        const resposta = await fetch(imatgeActualUrl);
+        const blob = await resposta.blob();
       
-      const blobUrl = window.URL.createObjectURL(blob);
-      const enllacTemporal = document.createElement('a');
-      enllacTemporal.href = blobUrl;
-      enllacTemporal.download = imatgeActualNom;
+        const blobUrl = window.URL.createObjectURL(blob);
+        const enllacTemporal = document.createElement('a');
+        enllacTemporal.href = blobUrl;
+        enllacTemporal.download = imatgeActualNom;
       
-      document.body.appendChild(enllacTemporal);
-      enllacTemporal.click();
+        document.body.appendChild(enllacTemporal);
+        enllacTemporal.click();
       
-      document.body.removeChild(enllacTemporal);
-      window.URL.revokeObjectURL(blobUrl);
-    } catch (error) {
-      console.error("Error forçant la descàrrega directa, provant mètode alternatiu:", error);
-      window.open(imatgeActualUrl, '_blank');
-    } finally {
-      botoDescarregar.innerHTML = textOriginal;
-      botoDescarregar.removeAttribute('disabled');
-    }
+        document.body.removeChild(enllacTemporal);
+        window.URL.revokeObjectURL(blobUrl);
+      } catch (error) {
+        console.error("Error forçant la descàrrega directa, provant mètode alternatiu:", error);
+        window.open(imatgeActualUrl, '_blank');
+      } finally {
+        botoDescarregar.innerHTML = textOriginal;
+        botoDescarregar.removeAttribute('disabled');
+      }
+    });
   });
 </script>

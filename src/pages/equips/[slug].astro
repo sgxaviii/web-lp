@@ -121,7 +121,7 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
             {equip.horaris.map((horari) => (
               <li class="bg-slate-950/60 text-gray-200 p-4 rounded-xl border border-slate-800 shadow-inner flex items-start gap-3">
                 {/* 🌟 ICONA ENTRENAMENT: blau elèctric personalitzat */}
-                <span class="text-azulElectrico mt-0.5">🏀</span>
+                <span class="text-azulClaro mt-0.5">🏀</span>
                 <span class="font-medium">{horari}</span>
               </li>
             ))}
@@ -166,7 +166,7 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
                       {jugador.nom}
                     </h3>
                     {jugador.posicio && (
-                      <p class="text-xs font-semibold text-azulElectrico uppercase tracking-wider mt-1">
+                      <p class="text-xs font-semibold text-azulClaro uppercase tracking-wider mt-1">
                         {jugador.posicio}
                       </p>
                     )}
@@ -363,12 +363,19 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
 </style>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
+  // Amb el ClientRouter no hi ha DOMContentLoaded en navegar: fem servir astro:page-load
+  let controlador: AbortController | undefined;
+
+  document.addEventListener('astro:page-load', () => {
+    controlador?.abort();
+    controlador = new AbortController();
+    const { signal } = controlador;
     const images = document.querySelectorAll('.img-galeria');
     const modal = document.getElementById('imageModal');
     const modalImage = document.getElementById('modalImage');
     const downloadBtn = document.getElementById('downloadBtn');
     const closeModal = document.getElementById('closeModal');
+    if (!modal || !modalImage || !downloadBtn || !closeModal) return; // no és una fitxa d'equip
 
     // Funció per obrir
     images.forEach(img => {
@@ -403,6 +410,6 @@ partitsPassats.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getT
     
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !modal.classList.contains('hidden')) close();
-    });
+    }, { signal });
   });
 </script>

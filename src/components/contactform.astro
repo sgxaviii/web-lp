@@ -118,61 +118,65 @@ import Button from "./ui/button.astro";
   }
 </style>
 
-<script is:inline>
-  const form = document.getElementById("form");
-  const result = document.getElementById("result");
+<script is:inline data-astro-rerun>
+  // data-astro-rerun: amb el ClientRouter s'ha de tornar a executar a cada visita a la pàgina
+  (() => {
+    const form = document.getElementById("form");
+    if (!form) return;
+    const result = document.getElementById("result");
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    form.classList.add("was-validated");
-    if (!form.checkValidity()) {
-      form.querySelectorAll(":invalid")[0].focus();
-      return;
-    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      form.classList.add("was-validated");
+      if (!form.checkValidity()) {
+        form.querySelectorAll(":invalid")[0].focus();
+        return;
+      }
     
-    const phoneInput = form.querySelector("#phone_number");
-    if (phoneInput) {
-      phoneInput.value = phoneInput.value.replace(/\s+/g, '');
-    }
+      const phoneInput = form.querySelector("#phone_number");
+      if (phoneInput) {
+        phoneInput.value = phoneInput.value.replace(/\s+/g, '');
+      }
 
-    const formData = new FormData(form);
-    const object = Object.fromEntries(formData);
-    const json = JSON.stringify(object);
+      const formData = new FormData(form);
+      const object = Object.fromEntries(formData);
+      const json = JSON.stringify(object);
 
-    result.style.display = "block";
-    result.className = "mt-4 text-center font-bold text-sm text-amarilloClub animate-pulse";
-    result.innerHTML = "Enviant missatge...";
+      result.style.display = "block";
+      result.className = "mt-4 text-center font-bold text-sm text-amarilloClub animate-pulse";
+      result.innerHTML = "Enviant missatge...";
 
-    fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: json,
-    })
-      .then(async (response) => {
-        let json = await response.json();
-        if (response.status == 200) {
-          result.className = "mt-4 text-center font-bold text-sm text-emerald-500";
-          result.innerHTML = "Missatge enviat correctament!";
-        } else {
-          console.log(response);
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: json,
+      })
+        .then(async (response) => {
+          let json = await response.json();
+          if (response.status == 200) {
+            result.className = "mt-4 text-center font-bold text-sm text-emerald-500";
+            result.innerHTML = "Missatge enviat correctament!";
+          } else {
+            console.log(response);
+            result.className = "mt-4 text-center font-bold text-sm text-red-500";
+            result.innerHTML = json.message || "Hi ha hagut un error.";
+          }
+        })
+        .catch((error) => {
+          console.log(error);
           result.className = "mt-4 text-center font-bold text-sm text-red-500";
-          result.innerHTML = json.message || "Hi ha hagut un error.";
-        }
-      })
-      .catch((error) => {
-        console.log(error);
-        result.className = "mt-4 text-center font-bold text-sm text-red-500";
-        result.innerHTML = "Alguna cosa ha anat malament!";
-      })
-      .then(function () {
-        form.reset();
-        form.classList.remove("was-validated");
-        setTimeout(() => {
-          result.style.display = "none";
-        }, 5000);
-      });
-  });
+          result.innerHTML = "Alguna cosa ha anat malament!";
+        })
+        .then(function () {
+          form.reset();
+          form.classList.remove("was-validated");
+          setTimeout(() => {
+            result.style.display = "none";
+          }, 5000);
+        });
+    });
+  })();
 </script>
