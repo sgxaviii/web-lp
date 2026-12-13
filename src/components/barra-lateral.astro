@@ -15,21 +15,21 @@ const idioma = idiomaDe(Astro);
 const T = {
   ca: {
     inici: "Inici", equips: "Equips", esdeveniments: "Esdeveniments", inscripcions: "Inscripcions",
-    botiga: "Botiga", contacte: "Contacte", patrocinadors: "Patrocinadors",
+    botiga: "Botiga", contacte: "Contacte", patrocinadors: "Patrocinadors", mesDelClub: "Més del club",
     galeria: "Galeria", galeriaClub: "Club", instalacions: "Instal·lacions", quiSom: "Qui som?", contactaNosaltres: "Contacta amb nosaltres",
     menu: "Menú principal", seccions: "Seccions", logo: "AEB La Palma · Inici",
     mostrar: (t) => `Mostrar apartats de ${t}`, plegar: "Plegar menú", desplegar: "Desplegar menú",
   },
   es: {
     inici: "Inicio", equips: "Equipos", esdeveniments: "Eventos", inscripcions: "Inscripciones",
-    botiga: "Tienda", contacte: "Contacto", patrocinadors: "Patrocinadores",
+    botiga: "Tienda", contacte: "Contacto", patrocinadors: "Patrocinadores", mesDelClub: "Más del club",
     galeria: "Galería", galeriaClub: "Club", instalacions: "Instalaciones", quiSom: "¿Quiénes somos?", contactaNosaltres: "Contacta con nosotros",
     menu: "Menú principal", seccions: "Secciones", logo: "AEB La Palma · Inicio",
     mostrar: (t) => `Mostrar apartados de ${t}`, plegar: "Plegar menú", desplegar: "Desplegar menú",
   },
   en: {
     inici: "Home", equips: "Teams", esdeveniments: "Events", inscripcions: "Registration",
-    botiga: "Shop", contacte: "Contact", patrocinadors: "Sponsors",
+    botiga: "Shop", contacte: "Contact", patrocinadors: "Sponsors", mesDelClub: "More from the club",
     galeria: "Gallery", galeriaClub: "Club", instalacions: "Facilities", quiSom: "About us", contactaNosaltres: "Contact us",
     menu: "Main menu", seccions: "Sections", logo: "AEB La Palma · Home",
     mostrar: (t) => `Show ${t} sections`, plegar: "Collapse menu", desplegar: "Expand menu",
@@ -65,16 +65,8 @@ const menuitems = [
     })),
     bloquejat: bloqueig.esdeveniments,
   },
-  {
-    title: T.galeria,
-    path: "/galeria",
-    icon: "uil:images",
-    nomesSubmenu: true, // la pestanya només obre el submenú; es navega des de les subpestanyes
-    children: [
-      { title: T.galeriaClub, path: "/galeria/club" },
-      { title: T.instalacions, path: "/galeria/instalacions" },
-    ],
-  },
+  // Galeria només té una pàgina (Club): la pestanya hi porta directament
+  { title: T.galeria, path: "/galeria/club", icon: "uil:images" },
   { title: T.inscripcions, path: "/inscripcio", icon: "uil:file-edit-alt" },
   { title: T.botiga, path: "/botiga", icon: "uil:shopping-bag" },
   {
@@ -87,7 +79,16 @@ const menuitems = [
       { title: T.contactaNosaltres, path: "/contact" },
     ],
   },
-  { title: T.patrocinadors, path: "/patrocinadors", icon: "uil:award" },
+  {
+    title: T.mesDelClub,
+    path: "/mes-del-club",
+    icon: "uil:info-circle",
+    nomesSubmenu: true, // la pestanya només obre el submenú; es navega des de les subpestanyes
+    children: [
+      { title: T.instalacions, path: "/instalacions" },
+      { title: T.patrocinadors, path: "/patrocinadors" },
+    ],
+  },
 ];
 
 // Mateixos enllaços, ordre i colors que les icones de xarxes del peu
@@ -106,6 +107,8 @@ const xarxes = [
 // Pàgina actual (sense prefix d'idioma), per marcar la pestanya activa i obrir el seu submenú
 const rutaActual = rutaDe(Astro);
 const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "/");
+// Una pestanya que només desplega (p. ex. Més del club) és activa si ho és alguna de les seves subpestanyes
+const esActivaItem = (item) => esActiva(item.path) || (!!item.nomesSubmenu && !!item.children?.some((fill) => rutaActual === fill.path));
 ---
 
 {/* Tot el bloc es manté entre pàgines del mateix idioma (ClientRouter): no es torna a pintar en navegar */}
@@ -122,7 +125,7 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     <ul class="flex flex-col gap-1.5">
       {menuitems.map((item, index) => {
         const teFills = !item.bloquejat && item.children && item.children.length > 0;
-        const obert = teFills && esActiva(item.path);
+        const obert = teFills && esActivaItem(item);
         const idSub = `bl-sub-${index}`;
 
         if (item.bloquejat) {
@@ -142,7 +145,7 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
               {teFills && item.nomesSubmenu ? (
                 <button
                   type="button"
-                  class:list={["bl-item bl-desplegable", esActiva(item.path) && "bl-actiu"]}
+                  class:list={["bl-item bl-desplegable", esActivaItem(item) && "bl-actiu"]}
                   title={item.title}
                   aria-expanded={obert ? "true" : "false"}
                   aria-controls={idSub}
@@ -370,7 +373,7 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
       if (exacta) enllac.setAttribute("aria-current", "page");
       else enllac.removeAttribute("aria-current");
     });
-    // Les seccions sense pàgina pròpia (Galeria, Contacte) són actives si ho és una subpestanya
+    // Les seccions sense pàgina pròpia (Contacte, Més del club) són actives si ho és una subpestanya
     barra?.querySelectorAll<HTMLElement>(".bl-desplegable").forEach((boto) => {
       boto.classList.toggle("bl-actiu", !!boto.closest(".bl-grup")?.querySelector("a.bl-subitem.bl-actiu"));
     });
@@ -560,7 +563,7 @@ const esActiva = (path) => rutaActual === path || rutaActual.startsWith(path + "
     background: var(--color-azulElectrico);
     color: #fff;
   }
-  /* Pestanya que només desplega (Galeria, Contacte): mateix comportament que les altres pestanyes */
+  /* Pestanya que només desplega (Contacte, Més del club): mateix comportament que les altres pestanyes */
   .bl-nav button.bl-item {
     width: 100%;
     text-align: left;

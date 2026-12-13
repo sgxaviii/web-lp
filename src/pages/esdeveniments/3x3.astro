@@ -298,7 +298,7 @@ const googleMapsUrl = linkMaps || `https://www.google.com/maps/search/?api=1&que
           {/* Graella de fotos moderna mòbil-friendly */}
           <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
             {galeria.map((foto, index) => (
-              <div class={`overflow-hidden rounded-2xl bg-slate-950 shadow-lg border border-slate-800/80 hover:border-azulElectrico/50 transition-all duration-300 group ${
+              <div class={`overflow-hidden rounded-none bg-slate-950 shadow-lg border border-slate-800/80 hover:border-azulElectrico/50 transition-all duration-300 group ${
                 index === 1 || index === 6 ? 'md:col-span-2 md:row-span-2' : ''
               }`}>
                 <img
