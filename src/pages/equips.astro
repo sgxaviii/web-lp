@@ -1,11 +1,12 @@
 ---
 // src/pages/equips.astro
-import { sanityClient } from "sanity:client";
+import { sanityClient } from "sanity:client";
 import { Icon } from "astro-icon/components";
 import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/container.astro";
 import Sectionhead from "@/components/sectionhead.astro";
 import { idiomaDe, ruta } from "@/i18n";
+import { nomEquip, llistaNoms } from "@/i18n/contingut";
 
 const idioma = idiomaDe(Astro);
 const T = {
@@ -64,15 +65,15 @@ const totsElsEquips = await sanityClient.fetch(`*[_type == "equip"] | order(posi
                     <div class="p-5 max-sm:p-3">
                       {equipo.categoria && (
                         <span class="inline-block bg-amarilloClub text-azulOscuro uppercase tracking-wider text-[10px] font-black px-2.5 py-1 mb-3">
-                          {equipo.categoria}
+                          {nomEquip(idioma, equipo.categoria)}
                         </span>
                       )}
                       <h2 class="text-xl max-sm:text-sm max-sm:leading-tight font-black text-white uppercase tracking-tight group-hover:text-amarilloClub transition-colors duration-200">
-                        {equipo.nom}
+                        {nomEquip(idioma, equipo.nom)}
                       </h2>
                       {equipo.entrenador && (
                         <p class="text-sm max-sm:text-[11px] max-sm:leading-snug text-gray-400 mt-2">
-                          {T.entrenador} <span class="text-gray-200 font-medium">{equipo.entrenador}</span>
+                          {T.entrenador} <span class="text-gray-200 font-medium">{llistaNoms(idioma, equipo.entrenador)}</span>
                         </p>
                       )}
                     </div>

@@ -6,9 +6,10 @@ import { bloqueig } from "@/config/bloqueig";
 import Container from "@/components/container.astro";
 import { Icon } from "astro-icon/components";
 import { idiomaDe, ruta } from "@/i18n";
+import { tradueix } from "@/i18n/contingut";
 
 const idioma = idiomaDe(Astro);
-// Textos fixos (les activitats venen de Sanity, en català)
+// Textos fixos (les activitats venen de Sanity i es tradueixen amb src/i18n/contingut.ts)
 const T = {
   ca: { pagina: "Activitats i Esdeveniments - AEB La Palma", etiqueta: "Més enllà de la pista", titol: ["Les nostres ", "Activitats Extra"], text: "A l'AEB La Palma no tot és la lliga regular. Organitzem esdeveniments esportius, casals de lleure i trobades socials per estrènyer llaços entre jugadors, famílies i tota la vila.", buit: "No s'ha trobat cap activitat publicada al gestor de continguts.", activitat: "Activitat", mes: "Saber-ne més", collaborar: "Vols col·laborar?", idea: ["Tens alguna ", "idea o proposta?"], obert: "Som un club obert a tothom. Si ets un patrocinador, vols proposar una activitat o tens qualsevol dubte sobre els nostres esdeveniments, estem desitjant escoltar-te.", contacte: "Posa't en contacte amb nosaltres" },
   es: { pagina: "Actividades y Eventos - AEB La Palma", etiqueta: "Más allá de la pista", titol: ["Nuestras ", "Actividades Extra"], text: "En el AEB La Palma no todo es la liga regular. Organizamos eventos deportivos, casales de ocio y encuentros sociales para estrechar lazos entre jugadores, familias y todo el pueblo.", buit: "No se ha encontrado ninguna actividad publicada en el gestor de contenidos.", activitat: "Actividad", mes: "Saber más", collaborar: "¿Quieres colaborar?", idea: ["¿Tienes alguna ", "idea o propuesta?"], obert: "Somos un club abierto a todo el mundo. Si eres patrocinador, quieres proponer una actividad o tienes cualquier duda sobre nuestros eventos, estaremos encantados de escucharte.", contacte: "Ponte en contacto con nosotros" },
@@ -137,11 +138,11 @@ const obtenirEstilEtiqueta = (colorDefinit: any, textEtiqueta: string) => {
                     {/* Capçalera de la targeta (Categoria + Etiqueta d'estat) */}
                     <div class="flex justify-between items-center mb-6">
                       <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">
-                        {act.categoria || T.activitat}
+                        {tradueix(idioma, act.categoria) || T.activitat}
                       </span>
                       {act.etiqueta && (
                         <span class={`text-xs font-bold px-3 py-1 rounded-none ${classesEtiqueta}`}>
-                          {act.etiqueta}
+                          {tradueix(idioma, act.etiqueta)}
                         </span>
                       )}
                     </div>
@@ -152,13 +153,13 @@ const obtenirEstilEtiqueta = (colorDefinit: any, textEtiqueta: string) => {
                         <Icon class="w-7 h-7" name={act.icona || "uil:apps"} />
                       </div>
                       <h2 class="text-2xl font-black text-slate-50 uppercase tracking-tight leading-tight group-hover:text-amarilloClub transition duration-200">
-                        {act.titol}
+                        {tradueix(idioma, act.titol)}
                       </h2>
                     </div>
 
                     {/* Descripció curta */}
                     <p class="text-slate-400 text-sm leading-relaxed mb-8">
-                      {act.descripcio}
+                      {tradueix(idioma, act.descripcio)}
                     </p>
                   </div>
 

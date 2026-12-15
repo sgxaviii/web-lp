@@ -6,9 +6,10 @@ import { bloqueig } from "@/config/bloqueig";
 import Container from "@/components/container.astro";
 import { Icon } from "astro-icon/components";
 import { idiomaDe, ruta } from "@/i18n";
+import { tradueix } from "@/i18n/contingut";
 
 const idioma = idiomaDe(Astro);
-// Textos fixos (títol, serveis, torns i tarifes venen de Sanity, en català)
+// Textos fixos (títol, serveis, torns i tarifes venen de Sanity i es tradueixen amb src/i18n/contingut.ts)
 const T = {
   ca: { etiqueta: "Estiu 2026 • Inscripcions Obertes", inscriure: "Inscriure's ara", mesInfo: "Més informació", altPortada: "Imatge promocional del Casal d'Estiu", ple: ["Un casal ple d'", "activitats"], combinem: "Combinem l'esport de la canasta amb activitats d'estiu divertides i refrescants, dirigides per monitors titulats de la casa.", planificacio: "Planificació setmanal", torns: ["Torns de l'Estiu ", "2026"], tornsText: "Podeu inscriure els vostres fills per setmanes individuals. Adaptem les activitats a les diferents franges d'edat.", tarifes: "Tarifes i Horaris", descomptes: "Descomptes disponibles:", fes: ["Fes la teva ", "Inscripció"], proces: "El procés de sol·licitud de plaça es realitza completament en línia. Omple el nostre formulari de Google de forma ràpida i còmoda des de qualsevol dispositiu.", omplir: "Omplir el Formulari de Google", ajuda: ["Un cop enviat el formulari, l'equip de coordinació es posarà en contacte amb vosaltres per confirmar la plaça.", "Per a qualsevol dubte tècnic, pots contactar trucant al ", " o escrivint a ", "."] },
   es: { etiqueta: "Verano 2026 • Inscripciones Abiertas", inscriure: "Inscribirse ahora", mesInfo: "Más información", altPortada: "Imagen promocional del Casal de Verano", ple: ["Un casal lleno de ", "actividades"], combinem: "Combinamos el baloncesto con actividades de verano divertidas y refrescantes, dirigidas por monitores titulados del club.", planificacio: "Planificación semanal", torns: ["Turnos del Verano ", "2026"], tornsText: "Podéis inscribir a vuestros hijos por semanas sueltas. Adaptamos las actividades a las diferentes franjas de edad.", tarifes: "Tarifas y Horarios", descomptes: "Descuentos disponibles:", fes: ["Haz tu ", "Inscripción"], proces: "El proceso de solicitud de plaza se realiza completamente online. Rellena nuestro formulario de Google de forma rápida y cómoda desde cualquier dispositivo.", omplir: "Rellenar el Formulario de Google", ajuda: ["Una vez enviado el formulario, el equipo de coordinación se pondrá en contacto con vosotros para confirmar la plaza.", "Para cualquier duda técnica, puedes llamar al ", " o escribir a ", "."] },
@@ -38,9 +39,9 @@ const dadesCasal = await sanityClient.fetch(`*[_type == "casal"][0]{
 }`);
 
 // 🌟 Dades de seguretat (Fallbacks) per si encara no estan definides a Sanity
-const titolHero = dadesCasal?.titolHero || "Casal d'Estiu";
+const titolHero = tradueix(idioma, dadesCasal?.titolHero || "Casal d'Estiu");
 const subtitolHero = dadesCasal?.subtitolHero || "AEB La Palma";
-const descripcioHero = dadesCasal?.descripcioHero || "El millor estiu es viu a la pista! Un casal esportiu dissenyat per a nens i nenes de 4 a 16 anys que vulguin gaudir del bàsquet.";
+const descripcioHero = tradueix(idioma, dadesCasal?.descripcioHero || "El millor estiu es viu a la pista! Un casal esportiu dissenyat per a nens i nenes de 4 a 16 anys que vulguin gaudir del bàsquet.");
 
 const imatgePortada = dadesCasal?.imatgePortada 
   ? urlFor(dadesCasal.imatgePortada).width(800).height(600).fit("crop").url()
@@ -153,14 +154,14 @@ const telefonContacte = dadesCasal?.telefonContacte || "93 000 00 00";
                 </div>
                 
                 <h3 class="font-bold text-slate-50 uppercase text-lg mb-2 inline-flex items-center gap-1.5 group-hover:text-azulClaro transition-colors duration-200">
-                  {servei.titol}
+                  {tradueix(idioma, servei.titol)}
                   {téEnllac && (
                     <Icon class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-all duration-200 text-azulClaro transform translate-x-[-4px] group-hover:translate-x-0" name="uil:arrow-right" />
                   )}
                 </h3>
                 
                 <p class="text-slate-400 text-sm leading-relaxed">
-                  {servei.descripcio}
+                  {tradueix(idioma, servei.descripcio)}
                 </p>
               </Contenidor>
             );
@@ -189,14 +190,14 @@ const telefonContacte = dadesCasal?.telefonContacte || "93 000 00 00";
               {torns.map((torn) => (
                 <div class="flex items-center justify-between bg-slate-950/80 px-4 py-3 rounded-xl border border-slate-800">
                   <div>
-                    <p class="font-bold text-white text-sm md:text-base">{torn.setmana}</p>
-                    <p class="text-xs text-slate-400">{torn.dates}</p>
+                    <p class="font-bold text-white text-sm md:text-base">{tradueix(idioma, torn.setmana)}</p>
+                    <p class="text-xs text-slate-400">{tradueix(idioma, torn.dates)}</p>
                   </div>
                   <span class={`text-[10px] font-black uppercase px-2.5 py-1 rounded-md ${
                     torn.estat === "Últimes Places" ? 'bg-orange-950/40 text-orange-400 border border-orange-800/40' : 
                     torn.estat === "Complet" ? 'bg-slate-700 text-slate-300' : 'bg-azulElectrico text-white'
                   }`}>
-                    {torn.estat}
+                    {tradueix(idioma, torn.estat)}
                   </span>
                 </div>
               ))}
@@ -212,8 +213,8 @@ const telefonContacte = dadesCasal?.telefonContacte || "93 000 00 00";
             <div class="space-y-4 text-slate-300 text-sm md:text-base">
               {tarifes.map((tarifa) => (
                 <div class="flex justify-between border-b border-slate-800 pb-2">
-                  <span>{tarifa.concepte}</span>
-                  <span class="font-bold text-white">{tarifa.preu}</span>
+                  <span>{tradueix(idioma, tarifa.concepte)}</span>
+                  <span class="font-bold text-white">{tradueix(idioma, tarifa.preu)}</span>
                 </div>
               ))}
             </div>
@@ -223,7 +224,7 @@ const telefonContacte = dadesCasal?.telefonContacte || "93 000 00 00";
                 <h4 class="font-bold text-white text-sm mb-1"><Icon name="uil:gift" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5 text-amarilloClub" />{T.descomptes}</h4>
                 <ul class="text-xs text-slate-400 list-disc list-inside space-y-1">
                   {descomptes.map((descompte) => (
-                    <li>{descompte}</li>
+                    <li>{tradueix(idioma, descompte)}</li>
                   ))}
                 </ul>
               </div>

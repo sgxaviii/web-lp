@@ -7,8 +7,10 @@
 import { Icon } from "astro-icon/components";
 import { sanityClient } from "sanity:client";
 import { idiomaDe } from "@/i18n";
+import { nomEquip } from "@/i18n/contingut";
 
 // Textos fixos de la secció (els títols de les fotos de Sanity només es fan servir com a text alternatiu)
+const idioma = idiomaDe(Astro);
 const T = {
   ca: {
     etiqueta: "Som club, som batec", titol: ["Moments que fan ", "Família"],
@@ -28,7 +30,7 @@ const T = {
     carrusel: "Photo gallery", anterior: "Previous photo", seguent: "Next photo", foto: (i, n) => `Photo ${i} of ${n}`,
     fotos: ["Under-14 boys' practice", "Celebrating on court", "A packed grandstand", "Senior team in action", "Club values"],
   },
-}[idiomaDe(Astro)];
+}[idioma];
 
 // Opcions: `totes` mostra totes les fotos per ordre (si no, 5 fotos a l'atzar que canvien cada dia);
 // `senseCapcalera` amaga la capçalera pròpia
@@ -124,7 +126,7 @@ const reduida = (url) => (url.includes("cdn.sanity.io") ? `${url}?w=1400&fit=max
               <div class="carrusel-foto">
                 <img
                   src={reduida(foto.url)}
-                  alt={foto.titol || ""}
+                  alt={nomEquip(idioma, foto.titol) || ""}
                   class="carrusel-img"
                   data-imatge-real={reals ? "" : undefined}
                   loading={index < 3 ? "eager" : "lazy"}

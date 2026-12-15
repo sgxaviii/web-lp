@@ -6,9 +6,10 @@ import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/container.astro";
 import Sectionhead from "@/components/sectionhead.astro";
 import { idiomaDe, ruta } from "@/i18n";
+import { nomEquip } from "@/i18n/contingut";
 
 const idioma = idiomaDe(Astro);
-// Textos fixos de la pàgina (els noms i categories dels equips venen de Sanity, en català).
+// Textos fixos de la pàgina (els noms i categories dels equips venen de Sanity i es tradueixen amb nomEquip).
 // Els que porten <strong> o <br/> són HTML i es pinten amb set:html.
 const T = {
   ca: {
@@ -46,7 +47,7 @@ const T = {
     aclariments: "Aclaraciones Específicas por Categoría", veterans: "Veteranos", mesInfo: "Horarios y más información",
     quotaVeterans: "<strong>¡Bienvenido al club!</strong> La cuota para participar en la actividad 1 día a la semana es de <strong>15 €/mes</strong> y de <strong>25 €/mes</strong> para hacerlo dos días. El primer mes se cobra una <strong>matrícula de 10 €</strong>.",
     quotaMqb: "<strong>¡Bienvenida al club!</strong> La cuota para participar en la actividad 1 día a la semana es de <strong>15 €/mes</strong> y de <strong>25 €/mes</strong> para hacerlo dos días. El primer mes se cobra una <strong>matrícula de 10 €</strong>.",
-    cistella: "Información Cistella Petita", thInfo: "Info Cistella Petita", thEdat: "Edad", thDies: "Días de entrenamiento y horarios", thServeis: "Servicios",
+    cistella: "Información Canasta Pequeña", thInfo: "Info Canasta Pequeña", thEdat: "Edad", thDies: "Días de entrenamiento y horarios", thServeis: "Servicios",
     escola: "Escuela de Baloncesto", edatEscola: "I4 e I5", edatEscobol: "1.º y 2.º de primaria", edatPreminiBlau: "2.º y 3.º de primaria", edatPreminiGroc: "4.º de primaria", edatMini: "De 5.º de primaria en adelante",
     horariEscola: "<strong>Lunes:</strong> 16:45 a 18:00 h<br/><strong>Jueves:</strong> 16:45 a 18:00 h",
     horariPreminiBlau: "<strong>Lunes:</strong> 16:45 a 18:00 h<br/><strong>Miércoles:</strong> 19 a 20 h (opcional)<br/><strong>Jueves:</strong> 16:45 a 18:00 h",
@@ -69,7 +70,7 @@ const T = {
     aclariments: "Category-Specific Notes", veterans: "Veterans", mesInfo: "Schedule and more info",
     quotaVeterans: "<strong>Welcome to the club!</strong> The fee to take part one day a week is <strong>€15/month</strong>, or <strong>€25/month</strong> for two days. A <strong>€10 enrolment fee</strong> is charged in the first month.",
     quotaMqb: "<strong>Welcome to the club!</strong> The fee to take part one day a week is <strong>€15/month</strong>, or <strong>€25/month</strong> for two days. A <strong>€10 enrolment fee</strong> is charged in the first month.",
-    cistella: "Cistella Petita (mini-basketball) information", thInfo: "Cistella Petita", thEdat: "Age", thDies: "Training days and times", thServeis: "Services",
+    cistella: "Mini-basketball information", thInfo: "Mini-basketball", thEdat: "Age", thDies: "Training days and times", thServeis: "Services",
     escola: "Basketball School", edatEscola: "Ages 4 and 5 (I4, I5)", edatEscobol: "1st and 2nd year of primary school", edatPreminiBlau: "2nd and 3rd year of primary school", edatPreminiGroc: "4th year of primary school", edatMini: "5th year of primary school and up",
     horariEscola: "<strong>Monday:</strong> 16:45 to 18:00<br/><strong>Thursday:</strong> 16:45 to 18:00",
     horariPreminiBlau: "<strong>Monday:</strong> 16:45 to 18:00<br/><strong>Wednesday:</strong> 19:00 to 20:00 (optional)<br/><strong>Thursday:</strong> 16:45 to 18:00",
@@ -271,7 +272,7 @@ function esEquipMenors(equipo) {
               </div>
               {/* Més Que Bàsquet */}
               <div class="p-3.5 bg-slate-950/90 rounded-xl border border-slate-800">
-                <p class="font-bold text-white text-sm mb-1 text-amarilloClub"><Icon name="uil:basketball" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5" />Més Que Bàsquet</p>
+                <p class="font-bold text-white text-sm mb-1 text-amarilloClub"><Icon name="uil:basketball" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5" />{nomEquip(idioma, "Més Que Bàsquet")}</p>
                 <p set:html={T.quotaMqb} />
                 <a href={ruta(idioma, "/equips/mesquebasquet")} class="mt-2 inline-flex items-center gap-1 font-bold text-azulClaro hover:text-amarilloClub transition">{T.mesInfo}<Icon name="uil:arrow-right" class="w-4 h-4" /></a>
               </div>
@@ -312,13 +313,13 @@ function esEquipMenors(equipo) {
                 </tr>
                 <!-- Row 3: Premini Blau -->
                 <tr>
-                  <td class="border border-slate-700 p-3 bg-blue-400/20 font-bold text-blue-300">Premini Blau</td>
+                  <td class="border border-slate-700 p-3 bg-blue-400/20 font-bold text-blue-300">{nomEquip(idioma, "Premini Blau")}</td>
                   <td class="border border-slate-700 p-3 bg-slate-900/75">{T.edatPreminiBlau}</td>
                   <td class="border border-slate-700 p-3 bg-slate-900/75" set:html={T.horariPreminiBlau} />
                 </tr>
                 <!-- Row 4: Premini Groc -->
                 <tr>
-                  <td class="border border-slate-700 p-3 bg-yellow-500/20 font-bold text-yellow-300">Premini Groc</td>
+                  <td class="border border-slate-700 p-3 bg-yellow-500/20 font-bold text-yellow-300">{nomEquip(idioma, "Premini Groc")}</td>
                   <td class="border border-slate-700 p-3 bg-slate-900/75">{T.edatPreminiGroc}</td>
                   <td class="border border-slate-700 p-3 bg-slate-900/75" rowspan="2" set:html={T.horariPreminiGroc} />
                   <td class="border border-slate-700 p-3 bg-slate-900/75" rowspan="2">
@@ -327,7 +328,7 @@ function esEquipMenors(equipo) {
                 </tr>
                 <!-- Row 5: Mini Blau -->
                 <tr>
-                  <td class="border border-slate-700 p-3 bg-blue-600/30 font-bold text-blue-400">Mini Blau</td>
+                  <td class="border border-slate-700 p-3 bg-blue-600/30 font-bold text-blue-400">{nomEquip(idioma, "Mini Blau")}</td>
                   <td class="border border-slate-700 p-3 bg-slate-900/75">{T.edatMini}</td>
                 </tr>
               </tbody>
@@ -362,12 +363,12 @@ function esEquipMenors(equipo) {
                   <div>
                     {equipo.categoria && (
                       <span class="inline-block bg-amarilloClub text-azulOscuro uppercase tracking-wider text-[10px] font-black px-2.5 py-1 rounded-md shadow-md mb-2.5">
-                        {equipo.categoria}
+                        {nomEquip(idioma, equipo.categoria)}
                       </span>
                     )}
 
                     <h3 class="text-xl font-black text-white uppercase tracking-tight group-hover:text-amarilloClub transition-colors duration-200">
-                      {equipo.nom}
+                      {nomEquip(idioma, equipo.nom)}
                     </h3>
                   </div>
 

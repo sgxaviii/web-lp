@@ -7,6 +7,7 @@ import Container from "@/components/container.astro";
 import Sectionhead from "@/components/sectionhead.astro";
 import { idiomaDe } from "@/i18n";
 
+const idioma = idiomaDe(Astro);
 const T = {
   ca: {
     pagina: "Botiga del club", titol: "Botiga del club", desc: "Equipa't amb els colors del club: fes la teva comanda amb el formulari.",
@@ -20,10 +21,11 @@ const T = {
     pagina: "Club Shop", titol: "Club Shop", desc: "Gear up in the club colours: place your order with the form.",
     comanda: "Online Order", formulari: "Order Form", formulariText: "Fill in the form below with your contact details, the item and the size you need.", carregant: "Loading…",
   },
-}[idiomaDe(Astro)];
+}[idioma];
 
-// Formulari de comanda de Google Forms
-const FORMULARI = "https://docs.google.com/forms/d/e/1FAIpQLSeh38DXJ9ndo4bgIYl4bkijXIgDeF8fMJrdAVXswy4RRvvyuQ/viewform?embedded=true";
+// Formulari de comanda de Google Forms. `hl` posa els botons i avisos de Google en l'idioma de la pàgina
+// (les preguntes les escriu el club al formulari i només són en català)
+const FORMULARI = `https://docs.google.com/forms/d/e/1FAIpQLSeh38DXJ9ndo4bgIYl4bkijXIgDeF8fMJrdAVXswy4RRvvyuQ/viewform?embedded=true&hl=${idioma}`;
 ---
 
 <Layout title={T.pagina}>
@@ -49,9 +51,7 @@ const FORMULARI = "https://docs.google.com/forms/d/e/1FAIpQLSeh38DXJ9ndo4bgIYl4b
           </div>
 
           <div class="w-full overflow-hidden rounded-2xl bg-white border border-slate-700 shadow-inner">
-            <iframe src={FORMULARI} class="w-full h-[1800px] md:h-[2200px] border-0" loading="lazy" title={T.formulari}>
-              {T.carregant}
-            </iframe>
+            <iframe src={FORMULARI} class="w-full h-[1800px] md:h-[2200px] border-0" loading="lazy" title={T.formulari} set:text={T.carregant} />
           </div>
         </div>
       </section>

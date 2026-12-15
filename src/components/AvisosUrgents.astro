@@ -2,9 +2,11 @@
 import { sanityClient } from "sanity:client";
 import { avisosAmagats } from "@/config/bloqueig";
 import { idiomaDe } from "@/i18n";
+import { tradueix } from "@/i18n/contingut";
 
-// Etiqueta de la tira (els avisos de Sanity només existeixen en català)
-const etiqueta = { ca: "Última hora", es: "Última hora", en: "Breaking news" }[idiomaDe(Astro)];
+const idioma = idiomaDe(Astro);
+// Etiqueta de la tira. Els avisos de Sanity són textos puntuals en català: només surten traduïts si són a src/i18n/contingut.ts
+const etiqueta = { ca: "Última hora", es: "Última hora", en: "Breaking news" }[idioma];
 
 // 🏀 Demanem només els avisos que estan actius ordenats pels més recents
 // (menys els amagats temporalment des de src/config/bloqueig.ts)
@@ -58,13 +60,13 @@ if (hiHaAvisos) {
             {avisosRepetits.map((avis) => (
               <div class="flex items-center gap-3 bg-red-900/30 px-4 py-1 rounded-none border border-red-700/40 shadow-inner select-none">
                 <span class="text-amber-400 uppercase font-black tracking-wide text-xs shrink-0">
-                  {avis.titol}
+                  {tradueix(idioma, avis.titol)}
                 </span>
                 {avis.detall && (
                   <>
                     <span class="text-red-400/50 font-light shrink-0">|</span>
                     <span class="text-slate-200 font-semibold whitespace-nowrap">
-                      {avis.detall}
+                      {tradueix(idioma, avis.detall)}
                     </span>
                   </>
                 )}
@@ -77,13 +79,13 @@ if (hiHaAvisos) {
             {avisosRepetits.map((avis) => (
               <div class="flex items-center gap-3 bg-red-900/30 px-4 py-1 rounded-none border border-red-700/40 shadow-inner select-none">
                 <span class="text-amber-400 uppercase font-black tracking-wide text-xs shrink-0">
-                  {avis.titol}
+                  {tradueix(idioma, avis.titol)}
                 </span>
                 {avis.detall && (
                   <>
                     <span class="text-red-400/50 font-light shrink-0">|</span>
                     <span class="text-slate-200 font-semibold whitespace-nowrap">
-                      {avis.detall}
+                      {tradueix(idioma, avis.detall)}
                     </span>
                   </>
                 )}

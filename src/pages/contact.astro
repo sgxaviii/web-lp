@@ -9,9 +9,9 @@ import { idiomaDe } from "@/i18n";
 import { mapsPoliesportiu, fitxaClub, ressenyaClub } from "@/config/google-maps";
 
 const T = {
-  ca: { pagina: "Contacte", titol: "CONTACTE", desc: "Estem aquí per ajudar-te. Troba'ns ràpidament.", contacta: "Contacta amb nosaltres", text: "Tens cap dubte sobre les inscripcions, equips o activitats? Fes servir el formulari o connecta directament a través dels nostres canals oficials.", pavello: "Pavelló", correu: "Correu electrònic", ressenya: "Deixa'ns una ressenya", ressenyaText: "T'agrada el club? Valora'ns a Google: ens ajudes a créixer i a fer que més famílies ens coneguin.", escriure: "Escriure una ressenya", veure: "Veure les ressenyes" },
-  es: { pagina: "Contacto", titol: "CONTACTO", desc: "Estamos aquí para ayudarte. Encuéntranos rápidamente.", contacta: "Contacta con nosotros", text: "¿Tienes alguna duda sobre las inscripciones, equipos o actividades? Usa el formulario o contacta directamente a través de nuestros canales oficiales.", pavello: "Pabellón", correu: "Correo electrónico", ressenya: "Déjanos una reseña", ressenyaText: "¿Te gusta el club? Valóranos en Google: nos ayudas a crecer y a que más familias nos conozcan.", escriure: "Escribir una reseña", veure: "Ver las reseñas" },
-  en: { pagina: "Contact", titol: "CONTACT", desc: "We're here to help. Find us quickly.", contacta: "Get in touch", text: "Any questions about registration, teams or activities? Use the form or reach us directly through our official channels.", pavello: "Sports hall", correu: "Email", ressenya: "Leave us a review", ressenyaText: "Enjoying the club? Rate us on Google: it helps us grow and lets more families find us.", escriure: "Write a review", veure: "See the reviews" },
+  ca: { pagina: "Contacte", titol: "CONTACTE", desc: "Estem aquí per ajudar-te. Troba'ns ràpidament.", contacta: "Contacta amb nosaltres", text: "Tens cap dubte sobre les inscripcions, equips o activitats? Fes servir el formulari o connecta directament a través dels nostres canals oficials.", pavello: "Pavelló", whatsapp: "WhatsApp Club", correu: "Correu electrònic", ressenya: "Deixa'ns una ressenya", ressenyaText: "T'agrada el club? Valora'ns a Google: ens ajudes a créixer i a fer que més famílies ens coneguin.", escriure: "Escriure una ressenya", veure: "Veure les ressenyes" },
+  es: { pagina: "Contacto", titol: "CONTACTO", desc: "Estamos aquí para ayudarte. Encuéntranos rápidamente.", contacta: "Contacta con nosotros", text: "¿Tienes alguna duda sobre las inscripciones, equipos o actividades? Usa el formulario o contacta directamente a través de nuestros canales oficiales.", pavello: "Pabellón", whatsapp: "WhatsApp Club", correu: "Correo electrónico", ressenya: "Déjanos una reseña", ressenyaText: "¿Te gusta el club? Valóranos en Google: nos ayudas a crecer y a que más familias nos conozcan.", escriure: "Escribir una reseña", veure: "Ver las reseñas" },
+  en: { pagina: "Contact", titol: "CONTACT", desc: "We're here to help. Find us quickly.", contacta: "Get in touch", text: "Any questions about registration, teams or activities? Use the form or reach us directly through our official channels.", pavello: "Sports hall", whatsapp: "Club WhatsApp", correu: "Email", ressenya: "Leave us a review", ressenyaText: "Enjoying the club? Rate us on Google: it helps us grow and lets more families find us.", escriure: "Write a review", veure: "See the reviews" },
 }[idiomaDe(Astro)];
 ---
 
@@ -82,7 +82,7 @@ const T = {
               <Icon class="w-5 h-5" name="uil:whatsapp" />
             </div>
             <div class="flex flex-col min-w-0">
-              <span class="text-xs text-slate-500 font-medium uppercase tracking-wider">WhatsApp Club</span>
+              <span class="text-xs text-slate-500 font-medium uppercase tracking-wider">{T.whatsapp}</span>
               <span class="text-sm text-slate-300 font-semibold group-hover:text-white transition truncate">+34 644 27 96 80</span>
             </div>
           </a>

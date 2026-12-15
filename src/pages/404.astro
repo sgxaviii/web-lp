@@ -1,14 +1,23 @@
 ---
 import Container from "@/components/container.astro";
 import Layout from "@/layouts/Layout.astro";
+import { idiomaDe, ruta } from "@/i18n";
+
+const idioma = idiomaDe(Astro);
+const T = {
+  ca: { pagina: "Pàgina no trobada", text: "No hem trobat aquesta pàgina.", tornar: "Tornar a l'inici" },
+  es: { pagina: "Página no encontrada", text: "No hemos encontrado esta página.", tornar: "Volver al inicio" },
+  en: { pagina: "Page not found", text: "We couldn't find this page.", tornar: "Back to home" },
+}[idioma];
 ---
 
-<Layout title="404 Not Found">
+<Layout title={T.pagina}>
   <Container>
     <div class="min-h-[calc(100vh-16rem)] flex items-center justify-center">
       <div class="mt-16 text-center">
         <h1 class="text-4xl lg:text-5xl font-bold lg:tracking-tight">404</h1>
-        <p class="text-lg mt-4 text-slate-600">Page not found.</p>
+        <p class="text-lg mt-4 text-slate-300">{T.text}</p>
+        <a href={ruta(idioma, "/")} class="boto boto-blau mt-8 px-8 py-3.5 text-sm tracking-wider">{T.tornar}</a>
       </div>
     </div>
   </Container>

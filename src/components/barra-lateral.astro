@@ -11,6 +11,7 @@ import { bloqueig } from "@/config/bloqueig";
 
 // Idioma de la pàgina: textos de la barra i prefix dels enllaços (/es/…, /en/…)
 import { idiomaDe, rutaDe, ruta } from "@/i18n";
+import { tradueix, nomEquip } from "@/i18n/contingut";
 const idioma = idiomaDe(Astro);
 const T = {
   ca: {
@@ -51,7 +52,7 @@ const menuitems = [
     path: "/equips",
     icon: "uil:basketball",
     children: equipsBaseDeDades.map((equip) => ({
-      title: equip.nom,
+      title: nomEquip(idioma, equip.nom),
       path: `/equips/${equip.slug}`,
     })),
   },
@@ -60,7 +61,7 @@ const menuitems = [
     path: "/esdeveniments",
     icon: "uil:calendar-alt",
     children: esdevenimentsBaseDeDades.map((activitat) => ({
-      title: activitat.titol,
+      title: tradueix(idioma, activitat.titol),
       path: `/esdeveniments/${activitat.slug}`,
     })),
     bloquejat: bloqueig.esdeveniments,

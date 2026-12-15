@@ -6,9 +6,10 @@ import { bloqueig } from "@/config/bloqueig";
 import Container from "@/components/container.astro";
 import { Icon } from "astro-icon/components";
 import { idiomaDe, ruta } from "@/i18n";
+import { tradueix, nomEquip } from "@/i18n/contingut";
 
 const idioma = idiomaDe(Astro);
-// Textos fixos (dates, lloc, preus, categories i serveis venen de Sanity, en català)
+// Textos fixos (dates, lloc, preus, categories i serveis venen de Sanity i es tradueixen amb src/i18n/contingut.ts)
 const T = {
   ca: {
     pagina: (e) => `${e} Torneig 3x3 d'Estiu - AEB La Palma`, etiqueta: "L'esdeveniment de l'estiu • Inscripcions Obertes", titol: ["Torneig", "3x3 d'Estiu"],
@@ -139,7 +140,7 @@ const googleMapsUrl = linkMaps || `https://www.google.com/maps/search/?api=1&que
           </div>
           <div>
             <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">{T.quan}</h3>
-            <p class="text-sm font-bold text-white mt-1">{dates}</p>
+            <p class="text-sm font-bold text-white mt-1">{tradueix(idioma, dates)}</p>
           </div>
         </div>
 
@@ -159,7 +160,7 @@ const googleMapsUrl = linkMaps || `https://www.google.com/maps/search/?api=1&que
               {T.on}
               <Icon class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-all duration-300 text-azulClaro" name="uil:external-link-alt" />
             </h3>
-            <p class="text-sm font-bold text-white mt-1 leading-tight group-hover:text-azulClaro transition-colors duration-200">{lloc}</p>
+            <p class="text-sm font-bold text-white mt-1 leading-tight group-hover:text-azulClaro transition-colors duration-200">{tradueix(idioma, lloc)}</p>
           </div>
         </a>
 
@@ -170,7 +171,7 @@ const googleMapsUrl = linkMaps || `https://www.google.com/maps/search/?api=1&que
           </div>
           <div>
             <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">{T.preu}</h3>
-            <p class="text-sm font-bold text-white mt-1">{preuInscripcio} <span class="text-xs font-normal text-slate-400">{T.max}</span></p>
+            <p class="text-sm font-bold text-white mt-1">{tradueix(idioma, preuInscripcio)} <span class="text-xs font-normal text-slate-400">{T.max}</span></p>
           </div>
         </div>
 
@@ -190,7 +191,7 @@ const googleMapsUrl = linkMaps || `https://www.google.com/maps/search/?api=1&que
               <Icon name="uil:exclamation-triangle" class="inline-block w-[1.1em] h-[1.1em] align-[-0.15em] mr-1.5" />{T.atencio}
               <Icon class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-all duration-300 text-red-400" name="uil:external-link-alt" />
             </h3>
-            <p class="text-sm font-bold text-white mt-1">{T.limit} <span class="text-amarilloClub">{dataLimitInscripcio}</span></p>
+            <p class="text-sm font-bold text-white mt-1">{T.limit} <span class="text-amarilloClub">{tradueix(idioma, dataLimitInscripcio)}</span></p>
           </div>
         </a>
       </section>
@@ -219,8 +220,8 @@ const googleMapsUrl = linkMaps || `https://www.google.com/maps/search/?api=1&que
                   <Icon class="w-6 h-6" name={cat.icona || "uil:basketball"} />
                 </div>
                 <div>
-                  <h4 class="font-black text-white uppercase text-md leading-tight">{cat.nom}</h4>
-                  <p class="text-xs text-slate-400 mt-1">{cat.edats}</p>
+                  <h4 class="font-black text-white uppercase text-md leading-tight">{nomEquip(idioma, cat.nom)}</h4>
+                  <p class="text-xs text-slate-400 mt-1">{tradueix(idioma, cat.edats)}</p>
                 </div>
               </div>
             ))}
@@ -250,7 +251,7 @@ const googleMapsUrl = linkMaps || `https://www.google.com/maps/search/?api=1&que
                   <div class="bg-amarilloClub/10 text-amarilloClub p-1 rounded-lg mr-3 mt-0.5 shrink-0 border border-amarilloClub/20">
                     <Icon class="w-4 h-4" name="uil:check" />
                   </div>
-                  <span>{servei}</span>
+                  <span>{tradueix(idioma, servei)}</span>
                 </li>
               ))}
             </ul>
@@ -303,7 +304,7 @@ const googleMapsUrl = linkMaps || `https://www.google.com/maps/search/?api=1&que
               }`}>
                 <img
                   src={urlFor(foto.asset).width(800).auto('format').url()}
-                  alt={foto.alt || T.altFoto}
+                  alt={tradueix(idioma, foto.alt) || T.altFoto}
                   loading="lazy"
                   class="w-full h-full object-cover min-h-[140px] sm:min-h-[200px] max-h-[400px] group-hover:scale-105 transition-transform duration-500"
                 />

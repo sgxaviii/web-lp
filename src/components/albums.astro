@@ -2,16 +2,18 @@
 // src/components/albums.astro
 // Àlbums de fotos i vídeos del club (documents «album» de Sanity, enllaçats a Amazon Photos).
 // Abans era la pàgina Multimèdia; ara és una secció de Galeria › Club.
-// El títol, la data, la categoria i la descripció de cada àlbum venen de Sanity, en català.
+// El títol, la data, la categoria i la descripció de cada àlbum venen de Sanity i es tradueixen amb src/i18n/contingut.ts.
 import { Icon } from "astro-icon/components";
 import { sanityClient } from "sanity:client";
 import { idiomaDe } from "@/i18n";
+import { tradueix, nomEquip } from "@/i18n/contingut";
 
+const idioma = idiomaDe(Astro);
 const T = {
   ca: { etiqueta: "Àlbums", titol: ["Fotos i vídeos ", "complets"], text: "Accedeix a totes les nostres carpetes compartides d'Amazon Photos: memòria gràfica dels partits, presentacions, tornejos i activitats del club.", veure: "Veure àlbum", buit: "Aviat hi trobaràs els àlbums del club." },
   es: { etiqueta: "Álbumes", titol: ["Fotos y vídeos ", "completos"], text: "Accede a todas nuestras carpetas compartidas de Amazon Photos: memoria gráfica de los partidos, presentaciones, torneos y actividades del club.", veure: "Ver álbum", buit: "Pronto encontrarás aquí los álbumes del club." },
   en: { etiqueta: "Albums", titol: ["Full photo and ", "video albums"], text: "Browse all our shared Amazon Photos folders: a visual record of the club's games, presentations, tournaments and activities.", veure: "View album", buit: "The club's albums will be here soon." },
-}[idiomaDe(Astro)];
+}[idioma];
 
 let albums = [];
 try {
@@ -72,17 +74,17 @@ albums.sort((a, b) =>
           <div class="relative z-10">
             <div class="flex items-center justify-between gap-3">
               {album.categoria ? (
-                <span class="text-xs max-sm:text-[10px] font-black uppercase tracking-wider bg-slate-900 border border-slate-800 text-white px-3 max-sm:px-2 py-1">{album.categoria}</span>
+                <span class="text-xs max-sm:text-[10px] font-black uppercase tracking-wider bg-slate-900 border border-slate-800 text-white px-3 max-sm:px-2 py-1">{nomEquip(idioma, album.categoria)}</span>
               ) : <span></span>}
               <span class="w-9 h-9 max-sm:w-7 max-sm:h-7 shrink-0 border border-amarilloClub/25 bg-amarilloClub/10 text-amarilloClub flex items-center justify-center" aria-hidden="true">
                 {album.tipus === "videos" ? <Icon class="w-5 h-5" name="uil:video" /> : album.tipus === "mix" ? <Icon class="w-5 h-5" name="uil:scenery" /> : <Icon class="w-5 h-5" name="uil:camera" />}
               </span>
             </div>
             {album.data_esdeveniment && (
-              <span class="text-xs max-sm:text-[10px] font-bold text-slate-400 uppercase tracking-widest block mt-5 max-sm:mt-3">{album.data_esdeveniment}</span>
+              <span class="text-xs max-sm:text-[10px] font-bold text-slate-400 uppercase tracking-widest block mt-5 max-sm:mt-3">{tradueix(idioma, album.data_esdeveniment)}</span>
             )}
-            <h3 class="text-xl max-sm:text-sm font-black text-white uppercase tracking-tight mt-2 max-sm:mt-1 line-clamp-2">{album.titol}</h3>
-            {album.descripcio && <p class="text-slate-300 mt-3 leading-relaxed text-sm line-clamp-3 max-sm:hidden">{album.descripcio}</p>}
+            <h3 class="text-xl max-sm:text-sm font-black text-white uppercase tracking-tight mt-2 max-sm:mt-1 line-clamp-2">{nomEquip(idioma, album.titol)}</h3>
+            {album.descripcio && <p class="text-slate-300 mt-3 leading-relaxed text-sm line-clamp-3 max-sm:hidden">{tradueix(idioma, album.descripcio)}</p>}
           </div>
 
           <div class="relative z-10 flex items-center justify-between">

@@ -1,15 +1,17 @@
 ---
 export const prerender = false; // 👈 AFEGEIX AIXÒ AQUÍ DALT
 
-import { sanityClient } from "sanity:client";
+import { sanityClient } from "sanity:client";
 import { Icon } from "astro-icon/components";
 import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/container.astro";
 import { idiomaDe, ruta } from "@/i18n";
+import { tradueix, nomEquip, llistaNoms } from "@/i18n/contingut";
 import { EQUIPS_SENSE_RESULTATS, ACTIVITATS_SENSE_PARTITS } from "@/config/equips";
 
 const idioma = idiomaDe(Astro);
-// Textos fixos de la fitxa (nom, categoria, horaris, rivals i pistes venen de Sanity, en català)
+// Textos fixos de la fitxa. El que ve de Sanity (nom, categoria, descripció, horaris) es tradueix amb src/i18n/contingut.ts;
+// els clubs rivals i les adreces de les pistes són noms propis i surten tal com són
 const T = {
   ca: { locale: "ca-ES", tornar: "← Tornar a la llista d'equips", entrenador: "Entrenador/a:", horaris: "Horaris d'Entrenament", horarisPendents: "Horaris pendents de confirmar.", plantilla: "Plantilla de Jugadors", capita: "Capità Ⓒ", proxims: "Pròxims Partits", convocatoria: "Veure convocatòria i partit oficial", local: "Local", visitant: "Visitant", capPartit: "No hi ha partits oficials programats pròximament.", resultats: "Resultats Anteriors", acta: "Veure acta i dades oficials a la Federació", capJugat: "Encara no hi ha partits jugats.", veureMes: (n) => `Veure'n ${n} més`, veureMenys: "Veure'n menys", federacio: "A la Federació", federacioText: "Calendari complet i dades oficials de l'equip a la web de la Federació Catalana de Basquetbol.", fitxaFcbq: "Fitxa de l'equip a la FCBQ" },
   es: { locale: "es-ES", tornar: "← Volver a la lista de equipos", entrenador: "Entrenador/a:", horaris: "Horarios de Entrenamiento", horarisPendents: "Horarios pendientes de confirmar.", plantilla: "Plantilla de Jugadores", capita: "Capitán Ⓒ", proxims: "Próximos Partidos", convocatoria: "Ver convocatoria y partido oficial", local: "Local", visitant: "Visitante", capPartit: "No hay partidos oficiales programados próximamente.", resultats: "Resultados Anteriores", acta: "Ver acta y datos oficiales en la Federació", capJugat: "Todavía no hay partidos jugados.", veureMes: (n) => `Ver ${n} más`, veureMenys: "Ver menos", federacio: "En la Federación", federacioText: "Calendario completo y datos oficiales del equipo en la web de la Federació Catalana de Basquetbol.", fitxaFcbq: "Ficha del equipo en la FCBQ" },
@@ -59,7 +61,7 @@ const sensePartits = ACTIVITATS_SENSE_PARTITS.includes(slug);
 const VISIBLES = 2;
 ---
 
-<Layout title={`${equip.nom} - AEB La Palma`}>
+<Layout title={`${nomEquip(idioma, equip.nom)} - AEB La Palma`}>
   <Container>
     <div class="mx-auto max-w-5xl mt-14 max-sm:mt-10 relative z-10">
       
@@ -72,23 +74,23 @@ const VISIBLES = 2;
         {/* 🌟 ETIQUETA CATEGORIA: fons groc de club amb text blau fosc */}
         {equip.categoria && (
           <span class="bg-amarilloClub text-azulOscuro uppercase tracking-wider text-xs font-black px-3 py-1 rounded-none shadow-sm">
-            {equip.categoria}
+            {nomEquip(idioma, equip.categoria)}
           </span>
         )}
         <h1 class="text-4xl max-sm:text-3xl lg:text-5xl font-black text-slate-50 mt-4 max-sm:mt-3 uppercase tracking-tight">
-          {equip.nom}
+          {nomEquip(idioma, equip.nom)}
         </h1>
         
         {equip.entrenador && (
           <p class="text-gray-400 mt-3 font-medium text-lg">
-            {T.entrenador} <span class="text-gray-300">{equip.entrenador}</span>
+            {T.entrenador} <span class="text-gray-300">{llistaNoms(idioma, equip.entrenador)}</span>
           </p>
         )}
 
         {/* 📝 DESCRIPCIÓ DE L'EQUIP */}
         {equip.descripcio && (
           <p class="text-slate-200 mt-4 max-sm:mt-3 text-base max-sm:text-sm leading-relaxed max-w-3xl whitespace-pre-line">
-            {equip.descripcio}
+            {tradueix(idioma, equip.descripcio)}
           </p>
         )}
       </div>
@@ -108,7 +110,7 @@ const VISIBLES = 2;
               <li class="bg-slate-950/80 text-gray-200 p-4 rounded-xl border border-slate-800 shadow-inner flex items-start gap-3">
                 {/* 🌟 ICONA ENTRENAMENT: blau elèctric personalitzat */}
                 <Icon name="uil:basketball" class="w-4 h-4 text-azulClaro mt-0.5 shrink-0" />
-                <span class="font-medium">{horari}</span>
+                <span class="font-medium">{tradueix(idioma, horari)}</span>
               </li>
             ))}
           </ul>

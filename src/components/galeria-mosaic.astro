@@ -11,12 +11,14 @@
 import { Icon } from "astro-icon/components";
 import { sanityClient } from "sanity:client";
 import { idiomaDe } from "@/i18n";
+import { nomEquip } from "@/i18n/contingut";
 
+const idioma = idiomaDe(Astro);
 const T = {
   ca: { fotos: "Fotos del club", obrir: (i) => `Veure la foto ${i} en gran`, visor: "Visor de fotos", anterior: "Foto anterior", seguent: "Foto següent", tancar: "Tancar" },
   es: { fotos: "Fotos del club", obrir: (i) => `Ver la foto ${i} en grande`, visor: "Visor de fotos", anterior: "Foto anterior", seguent: "Foto siguiente", tancar: "Cerrar" },
   en: { fotos: "Club photos", obrir: (i) => `See photo ${i} full size`, visor: "Photo viewer", anterior: "Previous photo", seguent: "Next photo", tancar: "Close" },
-}[idiomaDe(Astro)];
+}[idioma];
 
 let fotos = [];
 try {
@@ -69,7 +71,7 @@ const proporcio = (foto) => Math.min(2.4, Math.max(0.5, Number(foto.proporcio) |
       {galeria.map((foto, index) => (
         <li class="mosaic-cel" style={`--proporcio: ${proporcio(foto)}`}>
           <button type="button" class="mosaic-tessela" data-index={index} aria-label={T.obrir(index + 1)}>
-            <img src={mida(foto.url, 700)} alt={foto.titol || ""} class="mosaic-img" data-imatge-real={reals ? "" : undefined} loading={index < 8 ? "eager" : "lazy"} draggable="false" />
+            <img src={mida(foto.url, 700)} alt={nomEquip(idioma, foto.titol) || ""} class="mosaic-img" data-imatge-real={reals ? "" : undefined} loading={index < 8 ? "eager" : "lazy"} draggable="false" />
           </button>
         </li>
       ))}
@@ -86,7 +88,7 @@ const proporcio = (foto) => Math.min(2.4, Math.max(0.5, Number(foto.proporcio) |
   <div class="visor-pista">
     {galeria.map((foto) => (
       <div class="visor-diapo">
-        <img class="visor-img" src={mida(foto.url, 1800)} alt={foto.titol || ""} data-imatge-real={reals ? "" : undefined} loading="lazy" draggable="false" />
+        <img class="visor-img" src={mida(foto.url, 1800)} alt={nomEquip(idioma, foto.titol) || ""} data-imatge-real={reals ? "" : undefined} loading="lazy" draggable="false" />
       </div>
     ))}
   </div>
