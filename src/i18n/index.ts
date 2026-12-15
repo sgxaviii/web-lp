@@ -2,7 +2,7 @@
 // el castellà i l'anglès porten prefix (/es/equips, /en/equips).
 // src/middleware.ts treu el prefix, desa l'idioma a Astro.locals i serveix la mateixa pàgina.
 // Els textos de cada component són al mateix component: { ca: {...}, es: {...}, en: {...} }[idioma].
-// El contingut que ve de Sanity (equips, esdeveniments, àlbums…) només s'escriu en català: el tradueix src/i18n/contingut.ts.
+// El contingut que ve de Sanity (equips, avisos, esdeveniments, àlbums…) el tradueix src/i18n/contingut.ts.
 
 export const IDIOMES = ["ca", "es", "en"] as const;
 export type Idioma = (typeof IDIOMES)[number];

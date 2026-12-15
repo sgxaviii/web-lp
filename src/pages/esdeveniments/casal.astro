@@ -6,7 +6,7 @@ import { bloqueig } from "@/config/bloqueig";
 import Container from "@/components/container.astro";
 import { Icon } from "astro-icon/components";
 import { idiomaDe, ruta } from "@/i18n";
-import { tradueix } from "@/i18n/contingut";
+import { campTraduit, tradueix } from "@/i18n/contingut";
 
 const idioma = idiomaDe(Astro);
 // Textos fixos (títol, serveis, torns i tarifes venen de Sanity i es tradueixen amb src/i18n/contingut.ts)
@@ -32,7 +32,7 @@ const dadesCasal = await sanityClient.fetch(`*[_type == "casal"][0]{
   "linkInscripcioUrl": documentInscripcio.asset->url,
   serveis[]{
     titol,
-    descripcio,
+    descripcio, descripcioEs, descripcioEn,
     icona,
     enllac
   }
@@ -41,7 +41,7 @@ const dadesCasal = await sanityClient.fetch(`*[_type == "casal"][0]{
 // 🌟 Dades de seguretat (Fallbacks) per si encara no estan definides a Sanity
 const titolHero = tradueix(idioma, dadesCasal?.titolHero || "Casal d'Estiu");
 const subtitolHero = dadesCasal?.subtitolHero || "AEB La Palma";
-const descripcioHero = tradueix(idioma, dadesCasal?.descripcioHero || "El millor estiu es viu a la pista! Un casal esportiu dissenyat per a nens i nenes de 4 a 16 anys que vulguin gaudir del bàsquet.");
+const descripcioHero = campTraduit(idioma, dadesCasal, "descripcioHero") || tradueix(idioma, "El millor estiu es viu a la pista! Un casal esportiu dissenyat per a nens i nenes de 4 a 16 anys que vulguin gaudir del bàsquet.");
 
 const imatgePortada = dadesCasal?.imatgePortada 
   ? urlFor(dadesCasal.imatgePortada).width(800).height(600).fit("crop").url()
@@ -161,7 +161,7 @@ const telefonContacte = dadesCasal?.telefonContacte || "93 000 00 00";
                 </h3>
                 
                 <p class="text-slate-400 text-sm leading-relaxed">
-                  {tradueix(idioma, servei.descripcio)}
+                  {campTraduit(idioma, servei, "descripcio")}
                 </p>
               </Contenidor>
             );

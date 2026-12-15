@@ -6,7 +6,7 @@ import { bloqueig } from "@/config/bloqueig";
 import Container from "@/components/container.astro";
 import { Icon } from "astro-icon/components";
 import { idiomaDe, ruta } from "@/i18n";
-import { tradueix } from "@/i18n/contingut";
+import { campTraduit, tradueix } from "@/i18n/contingut";
 
 const idioma = idiomaDe(Astro);
 // Textos fixos (les activitats venen de Sanity i es tradueixen amb src/i18n/contingut.ts)
@@ -24,10 +24,10 @@ let activitats = [];
 try {
   activitats = await sanityClient.fetch(
     `*[_type == "activitat"] | order(ordre asc, _createdAt desc) {
-      titol,
+      titol, titolEs, titolEn,
       "slug": slug.current,
       ruta,
-      descripcio,
+      descripcio, descripcioEs, descripcioEn,
       categoria,
       icona,
       etiqueta,
@@ -153,13 +153,13 @@ const obtenirEstilEtiqueta = (colorDefinit: any, textEtiqueta: string) => {
                         <Icon class="w-7 h-7" name={act.icona || "uil:apps"} />
                       </div>
                       <h2 class="text-2xl font-black text-slate-50 uppercase tracking-tight leading-tight group-hover:text-amarilloClub transition duration-200">
-                        {tradueix(idioma, act.titol)}
+                        {campTraduit(idioma, act, "titol")}
                       </h2>
                     </div>
 
                     {/* Descripció curta */}
                     <p class="text-slate-400 text-sm leading-relaxed mb-8">
-                      {tradueix(idioma, act.descripcio)}
+                      {campTraduit(idioma, act, "descripcio")}
                     </p>
                   </div>
 
